@@ -25,15 +25,6 @@
     document.body.appendChild(chatbotScript);
   }
 
-  function loadFooterNavigation() {
-    if (document.querySelector('script[data-vs-footer-navigation-script]')) return;
-
-    const navigationScript = document.createElement("script");
-    navigationScript.src = new URL("footer-navigation.js", scriptUrl).href;
-    navigationScript.dataset.vsFooterNavigationScript = "true";
-    document.body.appendChild(navigationScript);
-  }
-
   /* =========================================
      LOAD SHARED HTML PARTIALS
   ========================================= */
@@ -83,13 +74,25 @@
     }
 
     const currentFile = (window.location.pathname.split("/").pop() || "index.html").toLowerCase();
-    navigation.querySelectorAll(".vs-navigation__link").forEach((link) => {
+    const navigationLinks = Array.from(navigation.querySelectorAll("a[href]"));
+    const matchingLinks = navigationLinks.filter((link) => {
       const href = (link.getAttribute("href") || "").split("/").pop().split("#")[0].toLowerCase();
-      if (href && href === currentFile) {
-        link.classList.add("is-active");
-        link.setAttribute("aria-current", "page");
-      }
+      return href === currentFile;
     });
+    const activeLink = matchingLinks.find((link) => link.classList.contains("vs-navigation__link"))
+      || matchingLinks.find((link) => !link.classList.contains("vs-dropdown-panel__eyebrow"));
+
+    if (activeLink) {
+      activeLink.setAttribute("aria-current", "page");
+      if (activeLink.classList.contains("vs-navigation__link")) {
+        activeLink.classList.add("is-active");
+      } else {
+        const parentLink = activeLink.closest("[data-vs-dropdown]")?.querySelector(
+          ".vs-navigation__dropdown-heading .vs-navigation__link"
+        );
+        parentLink?.classList.add("is-active");
+      }
+    }
 
     if (header.dataset.vsInitialized === "true") return;
     header.dataset.vsInitialized = "true";
@@ -376,7 +379,6 @@
       new CustomEvent("vs:components-loaded")
     );
 
-    loadFooterNavigation();
     console.info("V STEEL shared components initialized.");
   }
 

@@ -1,17 +1,17 @@
 <style>
   /* =========================================================
-     V STEEL FOOTER — Navy / Slate / Steel theme
+     VISHAL STEEL FOOTER — Brand red / charcoal theme
      Original logo asset and logo colours remain unchanged.
      ========================================================= */
   .vs-footer {
-    --vsf-navy: #173747;
-    --vsf-navy-deep: #102B39;
-    --vsf-accent: #C79A3E;
-    --vsf-accent-light: #E0B454;
-    --vsf-steel: #DCE3E7;
-    --vsf-silver: #A8B7BE;
-    --vsf-ivory: #F4F5F3;
-    --vsf-muted: #C7D2D8;
+    --vsf-navy: #202124;
+    --vsf-navy-deep: #F3EEE8;
+    --vsf-accent: #B51220;
+    --vsf-accent-light: #8F0D18;
+    --vsf-steel: #202124;
+    --vsf-silver: #6B6D72;
+    --vsf-ivory: #F3EEE8;
+    --vsf-muted: #6B6D72;
     position: relative;
     isolation: isolate;
     display: block;
@@ -19,8 +19,8 @@
     margin: 0;
     padding: 0;
     overflow: hidden;
-    background: var(--vsf-navy-deep);
-    color: #fff;
+    background: var(--vsf-ivory);
+    color: #202124;
     font-family: inherit;
   }
 
@@ -34,10 +34,10 @@
     right: -160px;
     width: 620px;
     height: 620px;
-    border: 1px solid rgba(220, 227, 231, .18);
+    border: 1px solid rgba(32,33,36,.14);
     border-radius: 50%;
-    box-shadow: 0 0 0 65px rgba(220, 227, 231, .055),
-                0 0 0 130px rgba(220, 227, 231, .035);
+    box-shadow: 0 0 0 65px rgba(32,33,36,.035),
+                0 0 0 130px rgba(32,33,36,.025);
     pointer-events: none;
   }
 
@@ -46,10 +46,10 @@
     position: absolute;
     z-index: -1;
     inset: 0;
-    opacity: .045;
+    opacity: .035;
     pointer-events: none;
-    background-image: linear-gradient(rgba(255,255,255,.9) 1px, transparent 1px),
-                      linear-gradient(90deg, rgba(255,255,255,.9) 1px, transparent 1px);
+    background-image: linear-gradient(rgba(32,33,36,.22) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(32,33,36,.22) 1px, transparent 1px);
     background-size: 52px 52px;
     mask-image: linear-gradient(90deg, #000, transparent 85%);
   }
@@ -106,7 +106,7 @@
     justify-content: center;
     width: 39px;
     height: 39px;
-    border: 1px solid rgba(220, 227, 231, .38);
+    border: 1px solid rgba(32, 33, 36, .22);
     border-radius: 50%;
     color: #fff;
     text-decoration: none;
@@ -125,7 +125,7 @@
   .vs-footer-column h2,
   .vs-footer-newsletter h2 {
     margin: 4px 0 24px;
-    color: #fff;
+    color: #202124;
     font-size: 20px;
     font-weight: 700;
     line-height: 1.4;
@@ -148,8 +148,8 @@
     width: fit-content;
     max-width: 100%;
     margin: 0 0 13px;
-    color: #D0DCE1;
-    font-size: 20px;
+    color: #202124;
+    font-size: 18px;
     line-height: 1.55;
     text-decoration: none;
     transition: color .2s ease, transform .2s ease;
@@ -190,14 +190,14 @@
     max-width: 360px;
     min-width: 0;
     padding: 4px;
-    border: 1px solid rgba(220, 227, 231, .42);
-    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(32,33,36,.22);
+    background: rgba(255,255,255,.55);
     transition: border-color .2s ease, background .2s ease;
   }
 
   .vs-footer .vs-newsletter-form:focus-within {
     border-color: var(--vsf-accent-light);
-    background: rgba(255,255,255,.08);
+    background: #FFFFFF;
   }
 
   .vs-footer .vs-newsletter-form input {
@@ -209,13 +209,13 @@
     border: 0;
     outline: 0;
     background: transparent;
-    color: #fff;
+    color: #202124;
     font: inherit;
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .vs-footer .vs-newsletter-form input::placeholder {
-    color: #B9C8CF;
+    color: #6B6D72;
     opacity: 1;
   }
 
@@ -229,7 +229,7 @@
     padding: 0 15px;
     border: 0;
     background: var(--vsf-accent);
-    color: var(--vsf-navy-deep);
+    color: #FFFFFF;
     font: inherit;
     font-size: 10px;
     font-weight: 700;
@@ -265,13 +265,13 @@
     margin: 0;
     padding: 20px max(48px, calc((100% - 1600px) / 2));
     border-top: 1px solid rgba(220, 227, 231, .18);
-    background: #0C2430;
-    color: #B9C8CF;
+    background: #202124;
+    color: #F5F5F5;
   }
 
   .vs-footer-bottom p { margin: 0; font-size: 11px; line-height: 1.6; }
   .vs-legal-links { display: flex; align-items: center; flex-wrap: wrap; gap: 22px; }
-  .vs-legal-links a { color: #D0DCE1; font-size: 11px; text-decoration: none; transition: color .2s ease; }
+  .vs-legal-links a { color: #FFFFFF; font-size: 11px; text-decoration: none; transition: color .2s ease; }
   .vs-legal-links a:hover { color: #fff; }
 
 
@@ -285,7 +285,7 @@
     width: min(1600px, calc(100% - 96px));
     margin: 0 auto;
     padding: 66px 0 54px;
-    border-bottom: 1px solid rgba(220, 227, 231, .2);
+    border-bottom: 1px solid rgba(32,33,36,.16);
   }
   .vs-footer-top::before {
     content: "";
@@ -316,13 +316,13 @@
   .vs-footer-top h2 {
     max-width: 820px;
     margin: 0;
-    color: #fff;
+    color: #202124;
     font-size: clamp(34px, 5vw, 66px);
     line-height: .96;
     letter-spacing: -.065em;
     font-weight: 800;
   }
-  .vs-footer-top h2 span { color: var(--vsf-accent-light); }
+  .vs-footer-top h2 span { color: var(--vsf-accent); }
   .vs-footer-top__action {
     display: inline-flex;
     align-items: center;
@@ -332,7 +332,7 @@
     min-height: 54px;
     padding: 0 18px;
     background: var(--vsf-accent);
-    color: var(--vsf-navy-deep);
+    color: #FFFFFF;
     text-decoration: none;
     font-size: 10px;
     font-weight: 800;
@@ -429,6 +429,31 @@
     .vs-footer *,
     .vs-footer *::before,
     .vs-footer *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+  }
+
+  /* Ivory footer contrast + responsive safety overrides */
+  .vs-footer .vs-footer-column h2,
+  .vs-footer .vs-footer-newsletter h2,
+  .vs-footer .vs-footer-top h2 { color: #202124 !important; }
+  .vs-footer .vs-footer-column a { color: #202124 !important; }
+  .vs-footer .vs-footer-column a:hover { color: #B51220 !important; }
+  .vs-footer .vs-footer-company > p,
+  .vs-footer .vs-newsletter-note { color: #6B6D72 !important; }
+  .vs-footer .vs-social-links a { color: #202124 !important; border-color: rgba(32,33,36,.24) !important; }
+  .vs-footer .vs-social-links a:hover { color: #FFFFFF !important; }
+  .vs-footer .vs-newsletter-form { border-color: rgba(32,33,36,.24) !important; background: rgba(255,255,255,.55) !important; }
+  .vs-footer .vs-newsletter-form input { color: #202124 !important; }
+  .vs-footer .vs-newsletter-form input::placeholder { color: #6B6D72 !important; }
+  .vs-footer .vs-footer-top__eyebrow { color: #B51220; }
+  @media (max-width: 760px) {
+    .vs-footer .vs-footer-main { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+    .vs-footer .vs-footer-company,
+    .vs-footer .vs-footer-newsletter { grid-column: 1 / -1 !important; }
+    .vs-footer .vs-footer-column { grid-column: auto !important; }
+  }
+  @media (max-width: 420px) {
+    .vs-footer .vs-footer-main { grid-template-columns: 1fr !important; }
+    .vs-footer .vs-footer-column { grid-column: 1 / -1 !important; }
   }
 </style>
 
