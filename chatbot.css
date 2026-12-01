@@ -6,8 +6,8 @@
 #vs-chatbot {
   --chat-deep: #202124;
   --chat-navy: #202124;
-  --chat-gold: #B51220;
-  --chat-light-gold: #B51220;
+  --chat-gold: #F3EEE8F0;
+  --chat-light-gold: #F3EEE8F0;
   --chat-ivory: #F5F5F5;
   --chat-ink: #202124;
   --chat-muted: #6b6d72;
@@ -185,7 +185,7 @@
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: #B51220;
+  background: #399722;
   content: "";
 }
 
