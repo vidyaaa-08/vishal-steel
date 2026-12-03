@@ -3,289 +3,390 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Steel filing, industrial and technical storage cabinets by Vishal Steel Products.">
-<meta name="theme-color" content="#202124">
+<meta name="description" content="Steel filing, storage, tool, wardrobe and technical cabinets by Vishal Steel Products.">
+<meta name="theme-color" content="#B51220">
 <title>Steel Cabinets | V STEEL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="./includes.js" defer></script>
 <style>
-:root{--navy:#202124;--deep:#202124;--slate:#6b6d72;--gold:#B51220;--ivory:#F5F5F5;--ink:#202a30;--muted:#63727a;--line:#F5F5F5;--white:#fff}
+:root{
+  /* Primary Colors */
+  --primary-red:#B51220;--dark-red:#8F0D18;
+  /* Background Colors */
+  --cream:#F3EEE8;--taupe:#D8CFC5;--charcoal:#202124;
+  /* Text Colors */
+  --text-dark:#202124;--text-light:#F3EEE8;--text-muted:#5A554F;
+  /* UI Colors */
+  --border-color:#D8CFC5;--button-bg:#B51220;--button-hover:#8F0D18;
+  --font:"Barlow",Arial,sans-serif;--ease:cubic-bezier(.7,0,.15,1);--soft:cubic-bezier(.22,.7,.2,1);--nav:76px;
+}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:#fff}
-img{display:block;max-width:100%}
-a{color:inherit}
-.navbar-placeholder,.footer-placeholder{width:100%}
-.vs-page--cabinets{overflow:clip}
-.container{width:min(1320px,calc(100% - 64px));margin-inline:auto}
-.eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 18px;color:#98712d;font-size:11px;font-weight:700;letter-spacing:.18em;text-transform:uppercase}
-.eyebrow:before{content:"";width:34px;height:1px;background:var(--gold)}
-/* HERO / AUTO BANNER */
-.cab-hero{position:relative;min-height:min(760px,calc(100svh - 82px));height:720px;max-height:820px;isolation:isolate;background:#e9eff1;overflow:hidden}
-.cab-slides,.cab-slide{position:absolute;inset:0}
-.cab-slide{opacity:0;visibility:hidden;transition:opacity 1s ease,visibility 1s ease}
-.cab-slide.is-active{opacity:1;visibility:visible}
-.cab-slide img{width:100%;height:100%;object-fit:cover;object-position:center;transform:scale(1.015);transition:transform 7s ease}
-.cab-slide.is-active img{transform:scale(1.07)}
-.cab-slide:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.9) 0%,rgba(255,255,255,.72) 30%,rgba(255,255,255,.18) 56%,transparent 76%);pointer-events:none}
-.hero-content{position:absolute;z-index:2;left:max(32px,calc((100% - 1320px)/2));top:50%;width:min(540px,44%);padding:clamp(26px,4vw,54px);background:rgba(255,255,255,.82);border:1px solid rgba(32, 33, 36,.12);box-shadow:0 18px 55px rgba(32, 33, 36,.08);transform:translateY(-50%);backdrop-filter:blur(7px);animation:heroIn .9s both}
-.hero-content h1{margin:0 0 20px;color:var(--navy);font-size:clamp(54px,7.2vw,100px);line-height:.86;letter-spacing:-.075em;font-weight:800}
-.hero-content h1 span{display:block}
-.hero-content h1 em{color:var(--gold);font-style:normal}
-.hero-lead{margin:0 0 12px;color:#294b5a;font-size:clamp(18px,2vw,25px);line-height:1.35}
-.hero-copy{max-width:420px;margin:0;color:#63727a;font-size:14px;line-height:1.8}
-.hero-cta{display:inline-flex;align-items:center;gap:24px;margin-top:28px;padding:14px 18px;background:var(--navy);color:#fff;text-decoration:none;font-size:12px;font-weight:700;letter-spacing:.04em;transition:background .25s,transform .25s}
-.hero-cta:hover{background:var(--gold);transform:translateY(-3px)}
-.hero-cta span{font-size:18px}
-.hero-controls{position:absolute;z-index:3;right:max(32px,calc((100% - 1320px)/2));bottom:28px;display:flex;align-items:center;gap:14px;padding:10px 14px;background:rgba(255,255,255,.9);border:1px solid rgba(32, 33, 36,.14);backdrop-filter:blur(8px)}
-.hero-count{min-width:55px;color:var(--navy);font-size:11px;font-weight:700;letter-spacing:.12em}
-.hero-dots{display:flex;gap:7px}
-.hero-dot{width:24px;height:3px;border:0;background:#b9c4c9;padding:0;cursor:pointer;transition:width .25s,background .25s}
-.hero-dot[aria-current=true]{width:38px;background:var(--gold)}
-.hero-arrow{width:34px;height:34px;border:1px solid #cbd5d9;background:#fff;color:var(--navy);font-size:20px;cursor:pointer;transition:.2s}
-.hero-arrow:hover{background:var(--navy);color:#fff;border-color:var(--navy)}
-.hero-progress{position:absolute;z-index:3;left:0;right:0;bottom:0;height:3px;background:rgba(32, 33, 36,.12)}
-.hero-progress span{display:block;width:0;height:100%;background:var(--gold)}
-/* INTRO BAND */
-.intro-band{padding:92px 0 76px;background:var(--ivory)}
-.intro-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px;align-items:end}
-.intro-grid h2{max-width:470px;margin:0;color:var(--navy);font-size:clamp(36px,5vw,62px);line-height:1;letter-spacing:-.055em}
-.intro-grid p{max-width:680px;margin:0;color:var(--muted);font-size:15px;line-height:1.9}
-/* SOLUTIONS */
-.solutions{padding:100px 0 110px}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:35px;margin-bottom:42px}
-.section-head h2{max-width:680px;margin:0;color:var(--navy);font-size:clamp(36px,5vw,62px);line-height:.98;letter-spacing:-.06em}
-.section-head>p{max-width:380px;margin:0;color:var(--muted);font-size:14px;line-height:1.8}
-.solution-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.solution-card{min-width:0;border:1px solid var(--line);background:#fff;transition:transform .35s,box-shadow .35s,border-color .35s}
-.solution-card:hover{transform:translateY(-7px);border-color:rgba(181, 18, 32,.55);box-shadow:0 18px 40px rgba(32, 33, 36,.09)}
-.solution-photo{position:relative;aspect-ratio:1.22;overflow:hidden;background:#e8eef0}
-.solution-photo img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.solution-card:hover .solution-photo img{transform:scale(1.055)}
-.solution-body{padding:25px 24px 28px}
-.solution-index{margin:0 0 13px;color:var(--gold);font-size:10px;font-weight:700;letter-spacing:.15em}
-.solution-body h3{margin:0 0 12px;color:var(--navy);font-size:22px;letter-spacing:-.035em}
-.solution-body p{margin:0;color:var(--muted);font-size:13px;line-height:1.8}
-/* COLLECTION */
-.collection{padding:100px 0;background:#f3f6f7}
-.collection-head{max-width:760px;margin-bottom:42px}
-.collection-head h2{margin:0 0 16px;color:var(--navy);font-size:clamp(38px,5vw,64px);line-height:.98;letter-spacing:-.06em}
-.collection-head>p:last-child{max-width:680px;margin:0;color:var(--muted);font-size:14px;line-height:1.85}
-.collection-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.collection-item{padding:25px 22px;background:#fff;border:1px solid #e0e7ea;transition:transform .3s,border-color .3s}
-.collection-item:hover{transform:translateY(-5px);border-color:var(--gold)}
-.collection-item .num{display:block;margin-bottom:28px;color:var(--gold);font-size:12px;font-weight:700;letter-spacing:.12em}
-.collection-item h3{margin:0 0 10px;color:var(--navy);font-size:18px}
-.collection-item p{margin:0;color:var(--muted);font-size:13px;line-height:1.75}
-/* PRODUCT DETAILS */
-.details{padding:105px 0}
-.details-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
-.details-photo{position:relative;min-height:480px;background:#e7edef;overflow:hidden}
-.details-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s}
-.details-photo:hover img{transform:scale(1.04)}
-.details-copy h2{margin:0 0 24px;color:var(--navy);font-size:clamp(38px,4.5vw,58px);line-height:.98;letter-spacing:-.06em}
-.spec-list{margin:0;padding:0;list-style:none;border-top:1px solid var(--line)}
-.spec-list li{display:grid;grid-template-columns:155px 1fr;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:13px;line-height:1.6}
-.spec-list strong{color:var(--navy)}
-.spec-list span{color:var(--muted)}
-/* ABOUT / CTA */
-.about-strip{display:grid;grid-template-columns:1fr 1fr;background:var(--navy);color:#fff}
-.about-visual{min-height:430px;background:#dfe7ea}
-.about-visual img{width:100%;height:100%;min-height:430px;object-fit:cover}
-.about-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(38px,7vw,100px)}
-.about-copy .eyebrow{color:#B51220}
-.about-copy h2{max-width:560px;margin:0 0 20px;font-size:clamp(34px,4.5vw,58px);line-height:1;letter-spacing:-.055em}
-.about-copy p{max-width:570px;margin:0;color:rgba(255,255,255,.78);font-size:14px;line-height:1.9}
-.about-copy a{display:inline-flex;gap:22px;align-items:center;margin-top:26px;padding:14px 18px;border:1px solid rgba(255,255,255,.65);color:#fff;text-decoration:none;font-size:12px;font-weight:700;transition:.25s}
-.about-copy a:hover{background:#fff;color:var(--navy)}
-/* FAQ */
-.faq{padding:100px 0}
-.faq-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:70px}
-.faq-title h2{margin:0;color:var(--navy);font-size:clamp(38px,5vw,62px);line-height:.98;letter-spacing:-.06em}
-.faq-list{border-top:1px solid var(--line)}
-.faq-list details{border-bottom:1px solid var(--line)}
-.faq-list summary{position:relative;padding:21px 42px 21px 0;color:var(--navy);font-size:15px;font-weight:700;cursor:pointer;list-style:none}
-.faq-list summary::-webkit-details-marker{display:none}
-.faq-list summary:after{content:"+";position:absolute;right:4px;top:16px;color:var(--gold);font-size:24px;font-weight:400}
-.faq-list details[open] summary:after{content:"−"}
-.faq-list details p{max-width:680px;margin:0;padding:0 35px 22px 0;color:var(--muted);font-size:13px;line-height:1.8}
-.back-top{position:fixed;right:22px;bottom:22px;z-index:900;width:46px;height:46px;border:0;border-radius:50%;background:var(--navy);color:#fff;font-size:20px;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
-.back-top.visible{opacity:1;visibility:visible;transform:none}
-.reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.reveal.in-view{opacity:1;transform:none}
-@keyframes heroIn{from{opacity:0;transform:translate(-16px,-46%)}to{opacity:1;transform:translate(0,-50%)}}
-@media(max-width:900px){
- .cab-hero{height:680px;min-height:650px}
- .hero-content{left:24px;top:auto;bottom:85px;width:min(550px,calc(100% - 48px));transform:none}
- .hero-content h1{font-size:clamp(52px,10vw,78px)}
- .cab-slide:after{background:linear-gradient(0deg,rgba(255,255,255,.9),rgba(255,255,255,.46) 55%,rgba(255,255,255,.08))}
- .hero-controls{right:22px;bottom:18px}
- .intro-grid,.faq-grid{grid-template-columns:1fr;gap:24px}
- .solution-grid{grid-template-columns:1fr 1fr}
- .collection-grid{grid-template-columns:1fr 1fr}
- .details-grid{gap:35px}
-}
-@media(max-width:600px){
- .container{width:calc(100% - 36px)}
- .cab-hero{height:650px;min-height:620px}
- .hero-content{left:18px;bottom:86px;width:calc(100% - 36px);padding:22px}
- .hero-content h1{font-size:clamp(46px,13vw,66px)}
- .hero-lead{font-size:18px}
- .hero-copy{font-size:12px}
- .hero-controls{right:18px;bottom:16px;gap:8px;padding:8px}
- .hero-count{min-width:45px;font-size:10px}
- .hero-arrow{width:30px;height:30px}
- .intro-band,.solutions,.collection,.details,.faq{padding:68px 0}
- .section-head{display:block}
- .section-head>p{margin-top:18px}
- .solution-grid,.collection-grid,.details-grid,.about-strip{grid-template-columns:1fr}
- .solution-photo{aspect-ratio:1.35}
- .details-photo{min-height:320px}
- .spec-list li{grid-template-columns:115px 1fr;gap:12px}
- .about-visual,.about-visual img{min-height:280px}
- .about-copy{padding:36px 22px 44px}
+body{margin:0;background:var(--cream);color:var(--text-dark);font:400 18px/1.65 var(--font)}
+.pg h1,.pg h2,.pg h3,.pg p,.pg ul,.pg ol{margin:0;padding:0}
+.pg h1,.pg h2,.pg h3{font-weight:600;letter-spacing:-.03em;line-height:.95}
+.pg img{display:block}
+.pg h1,.pg h2,.pg h3{font-family:var(--font);text-transform:none}
+.pg :focus-visible{outline:3px solid var(--primary-red);outline-offset:3px}
+.wrap{width:min(1280px,calc(100% - 48px));margin-inline:auto}
+.pill{display:inline-block;position:relative;overflow:hidden;isolation:isolate;padding:16px 32px;border-radius:40px;background:var(--button-bg);color:var(--text-light);font:600 16px var(--font);text-decoration:none;will-change:transform}
+.pill::before{content:"";position:absolute;inset:0;background:var(--charcoal);transform:translateY(102%);border-radius:50% 50% 0 0;transition:transform .5s var(--ease),border-radius .5s var(--ease);z-index:-1}
+.pill:hover::before{transform:none;border-radius:0}
+.link{position:relative;display:inline-block;padding-bottom:3px;color:inherit;font-weight:600;text-decoration:none}
+.link::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:currentColor;transform-origin:right;transition:transform .5s var(--ease)}
+.link:hover::after{transform:scaleX(0)}
+.bar{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--primary-red);transform-origin:left;transform:scaleX(0);z-index:3000;pointer-events:none}
+.pinned{position:relative}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden}
+
+/* 1. Hero: background slider */
+.hero{position:relative;min-height:max(640px,100svh);display:flex;align-items:center;overflow:hidden;color:var(--text-light);background:var(--charcoal);padding:calc(var(--nav) + 30px) 0 140px}
+.bs{position:absolute;inset:0}
+.bs-s{position:absolute;inset:0;opacity:0;transition:opacity 1.8s ease}
+.bs-s.on{opacity:1}
+.bs-s img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 10s linear}
+.bs-s.on img{transform:scale(1)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,33,36,.84),rgba(32,33,36,.46) 55%,rgba(32,33,36,.18)),linear-gradient(0deg,rgba(32,33,36,.75),transparent 38%)}
+.hero-in{position:relative;z-index:2}
+.hero h1{font-size:clamp(60px,12vw,200px);line-height:.86;letter-spacing:-.045em}
+.hero h1 .ln{display:block;overflow:hidden;padding:.05em .04em .08em}
+.hero h1 .ln:nth-child(2){color:var(--taupe)}
+.ch{display:inline-block;animation:rise 1.1s var(--ease) both;animation-delay:calc(var(--d)*45ms + .1s)}
+.hero-sub{margin-top:30px;animation:fade 1s 1s both}
+.hero-sub p{max-width:28em;margin:0 0 26px;font-size:20px;color:var(--taupe)}
+.hero-sub div{display:flex;gap:12px 28px;flex-wrap:wrap;align-items:center}
+.hero .link{color:var(--cream)}
+.bs-ui{position:absolute;z-index:3;left:0;right:0;bottom:34px;margin-inline:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.bs-ticks{display:flex;gap:12px;flex:1;max-width:660px}
+.bs-ticks button{flex:1;padding:0;border:0;background:none;color:rgba(243,238,232,.6);text-align:left;font:500 14px var(--font);cursor:pointer;transition:color .4s}
+.bs-ticks i{display:block;position:relative;overflow:hidden;height:3px;margin-bottom:10px;background:rgba(243,238,232,.28)}
+.bs-ticks i::after{content:"";position:absolute;inset:0;background:var(--cream);transform:scaleX(0);transform-origin:left}
+.bs-ticks button.on{color:var(--cream)}
+.bs-ticks button.on i::after{animation:fill var(--dur,6s) linear forwards}
+.bs-ticks button.done i::after{transform:none}
+.bs-arrows{display:flex;gap:10px}
+.bs-arrows button{width:48px;height:48px;border:2px solid rgba(243,238,232,.6);border-radius:50%;background:transparent;color:var(--cream);font-size:20px;cursor:pointer;transition:background .3s,color .3s}
+.bs-arrows button:hover{background:var(--cream);color:var(--charcoal)}
+@keyframes fill{to{transform:scaleX(1)}}
+
+/* 2. Marquee */
+.mq{padding:46px 0;background:var(--primary-red);color:var(--text-light);overflow:hidden}
+.mq-row{display:flex;width:max-content;will-change:transform}
+.mq-row span{padding-right:.45em;white-space:nowrap;font:700 clamp(54px,9vw,140px)/1.05 var(--font);letter-spacing:-.04em;text-transform:uppercase}
+.mq-row:nth-child(even) span{color:transparent;-webkit-text-stroke:2px var(--cream)}
+
+/* 3. Statement with image chips */
+.say{padding:clamp(90px,12vw,190px) 0;background:var(--cream)}
+.say p{font:600 clamp(34px,5.4vw,84px)/1.12 var(--font);letter-spacing:-.035em}
+.say .w{opacity:.13;transition:opacity .35s}
+.say .w.lit{opacity:1}
+.say .hot{color:var(--primary-red)}
+.chip{display:inline-block;width:0;height:.82em;margin:0;vertical-align:-.1em;border-radius:.2em;overflow:hidden;background:var(--taupe);transition:width .9s var(--ease),margin .9s var(--ease)}
+.chip.lit{width:1.7em;margin:0 .12em}
+.chip img{width:100%;height:100%;object-fit:cover}
+
+/* 4. Horizontal range */
+.hs{background:var(--charcoal);color:var(--text-light)}
+.hs .stick{display:flex;align-items:center;padding-top:var(--nav)}
+.track{display:flex;align-items:center;gap:6vw;padding:0 8vw;will-change:transform}
+.hintro{flex:none;width:min(42vw,560px)}
+.hintro h2{font-size:clamp(48px,7vw,110px)}
+.hintro p{margin-top:22px;color:var(--taupe);max-width:22em}
+.hcard{flex:none}
+.hcard .im{background:var(--taupe);border-radius:4px;overflow:hidden}
+.hcard img{height:50vh;width:auto;max-width:none;transition:transform 1.2s var(--soft)}
+.hcard:hover img{transform:scale(1.04)}
+.hcard h3{margin-top:20px;font-size:clamp(30px,3.2vw,48px)}
+.hcard p{max-width:21em;margin:8px 0 12px;color:var(--taupe);font-size:17px}
+.hcard .link{color:var(--cream)}
+.hbar{position:absolute;left:8vw;right:8vw;bottom:5vh;height:2px;background:rgba(243,238,232,.2)}
+.hbar i{display:block;height:100%;background:var(--primary-red);transform-origin:left;transform:scaleX(0)}
+
+/* 5. Where they work: scroll-driven swap */
+.ev{background:color-mix(in srgb,var(--taupe) 45%,var(--cream))}
+.ev .stick{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:var(--nav) max(24px,calc((100% - 1280px)/2)) 0}
+.ev h2{font-size:clamp(40px,5vw,76px);margin-bottom:34px}
+.ev li{list-style:none;border-top:2px solid var(--charcoal);cursor:pointer}
+.ev li:last-child{border-bottom:2px solid var(--charcoal)}
+.ev li b{display:block;padding:14px 0;font:600 clamp(28px,3.6vw,56px)/1 var(--font);letter-spacing:-.03em;color:rgba(32,33,36,.35);transition:color .4s,padding .5s var(--soft)}
+.ev li.on b{color:var(--primary-red);padding-left:14px}
+.ev li div{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.ev li.on div{grid-template-rows:1fr}
+.ev li div p{overflow:hidden;max-width:26em;color:var(--text-muted)}
+.ev li.on div p{padding-bottom:16px}
+.evi{position:relative;height:calc(100vh - var(--nav) - 60px);max-height:720px;border-radius:4px;overflow:hidden;background:var(--taupe)}
+.evi>div{position:absolute;inset:0;background:var(--taupe)}
+.evi img{width:100%;height:100%;object-fit:contain}
+
+/* 6. FAQ */
+.faq{padding:clamp(80px,10vw,150px) 0;background:var(--cream)}
+.faq .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:60px}
+.faq h2{font-size:clamp(40px,5vw,76px);position:sticky;top:calc(var(--nav) + 20px);align-self:start}
+.fq{border-top:2px solid var(--charcoal)}
+.fq:last-child{border-bottom:2px solid var(--charcoal)}
+.fq button{display:flex;justify-content:space-between;align-items:center;gap:20px;width:100%;padding:24px 0;border:0;background:none;color:inherit;text-align:left;font:600 clamp(22px,2.3vw,32px)/1.15 var(--font);letter-spacing:-.02em;cursor:pointer;transition:color .3s}
+.fq button:hover{color:var(--primary-red)}
+.fq button::after{content:"+";font-size:42px;line-height:1;transition:transform .5s var(--ease)}
+.fq.open button::after{transform:rotate(135deg)}
+.fq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s var(--ease)}
+.fq.open .fq-a{grid-template-rows:1fr}
+.fq-a>div{overflow:hidden}
+.fq-a p{max-width:34em;padding-bottom:26px;color:var(--text-muted)}
+
+/* 7. Closing */
+.end{padding:clamp(100px,14vw,220px) 0;background:var(--primary-red);color:var(--text-light);text-align:center;overflow:hidden}
+.end h2{font-size:clamp(58px,12vw,200px);line-height:.88;letter-spacing:-.05em}
+.end h2 .ln{display:block;overflow:hidden;padding:.04em 0 .08em}
+.end h2 .ln span{display:block;transform:translateY(110%);transition:transform 1.2s var(--ease)}
+.end.in h2 .ln span{transform:none}
+.end h2 .ln:nth-child(2) span{transition-delay:.15s}
+.end p{max-width:28em;margin:30px auto 40px;font-size:20px}
+.end .pill{background:var(--cream);color:var(--text-dark)}
+.end .pill::before{background:var(--charcoal)}
+.end .pill:hover{color:var(--text-light)}
+.end .link{margin-left:28px}
+
+@keyframes rise{from{transform:translateY(110%) rotate(5deg)}}
+@keyframes fade{from{opacity:0;transform:translateY(18px)}}
+@keyframes bob{to{transform:translateY(-14px) rotate(.6deg)}}
+
+@media(max-width:800px){
+  :root{--nav:64px}
+  .bs-arrows{display:none}
+  .bs-ticks button span{display:none}
+  .hero{padding-bottom:40px}
+  .hintro{width:78vw}
+  .hcard img{height:40vh}
+  .ev .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:36vh auto;gap:16px;align-content:start}
+  .evi{order:-1;height:36vh}
+  .ev h2{margin-bottom:14px;font-size:36px}
+  .ev li b{font-size:26px;padding:10px 0}
+  .faq .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
+  .faq h2{position:static}
 }
 @media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
- .reveal{opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .pg *,.pg *::before,.pg *::after{animation:none!important;transition-duration:.01ms!important}
+  .end h2 .ln span{transform:none}
 }
+.rm .hs{height:auto!important}
+.rm .hs .stick{position:static;height:auto;padding:80px 0;overflow-x:auto}
+.rm .ev{height:auto!important}
+.rm .ev .stick{position:static;height:auto;padding-bottom:80px}
+.rm .ev li div{grid-template-rows:1fr}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
 </head>
 <body>
+<div class="bar" id="bar"></div>
 <div id="navbar-placeholder" class="navbar-placeholder"></div>
-<main class="vs-page--cabinets">
-<section class="cab-hero" aria-label="Steel cabinet collection banner">
- <div class="cab-slides">
-  <div class="cab-slide is-active"><img src="assets/images/Modern Locker Display with Potted Greenery.png" alt="Steel filing cabinet collection" fetchpriority="high"></div>
-  <div class="cab-slide"><img src="assets/images/bannercab.png" alt="Industrial steel storage cabinets" loading="lazy"></div>
-  <div class="cab-slide"><img src="assets/images/bannercab2.png" alt="Technical steel cabinets" loading="lazy"></div>
- </div>
- <div class="hero-content">
-  <p class="eyebrow">V STEEL / STORAGE SYSTEMS</p>
-  <h2><span>STEEL</span><span>CABINETS<em>.</em></span></h2
-  <p class="hero-lead">Storage with engineering at its core.</p>
-  <p class="hero-copy">Industrial steel storage, shaped around the way work moves.</p>
-  <a class="hero-cta" href="./contact.html">Discuss Your Requirement <span>↗</span></a>
- </div>
- <div class="hero-controls" aria-label="Banner controls">
-  <span class="hero-count" id="heroCount">01 / 03</span>
-  <div class="hero-dots">
-   <button class="hero-dot" aria-label="Show slide 1" aria-current="true"></button>
-   <button class="hero-dot" aria-label="Show slide 2" aria-current="false"></button>
-   <button class="hero-dot" aria-label="Show slide 3" aria-current="false"></button>
+
+<main class="pg">
+
+<section class="hero" id="hero">
+  <div class="bs" id="bs">
+    <div class="bs-s on"><img src="assets/images/Steel filing cabinet.png" alt="Steel filing cabinets" fetchpriority="high"></div>
+    <div class="bs-s"><img src="assets/images/Filing cabinet drawer.png" alt="" loading="eager"></div>
+    <div class="bs-s"><img src="assets/images/Industrial Utility Carts Workshop Banner.png" alt="" loading="eager"></div>
+    <div class="bs-s"><img src="assets/images/Laboratory and Technical Cabinets.png" alt="" loading="eager"></div>
   </div>
-  <button class="hero-arrow" id="heroPrev" aria-label="Previous banner">‹</button>
-  <button class="hero-arrow" id="heroNext" aria-label="Next banner">›</button>
- </div>
- <div class="hero-progress"><span id="heroProgress"></span></div>
+  <div class="hero-shade"></div>
+  <div class="wrap hero-in">
+    <h1 id="h1"><span class="ln">Steel</span><span class="ln">cabinets</span></h1>
+    <div class="hero-sub">
+      <p>Filing, storage, tool and wardrobe cabinets from Vishal Steel Products, planned around the way you work.</p>
+      <div><a class="pill mag" href="./contact.html">Request a quote</a><a class="link" href="#range">See the range</a></div>
+    </div>
+  </div>
+  <div class="bs-ui wrap">
+    <div class="bs-ticks" id="bsTicks" style="--dur:6s">
+      <button type="button" class="on" aria-label="Show slide 1"><i></i><span>Filing</span></button>
+      <button type="button" aria-label="Show slide 2"><i></i><span>Drawers</span></button>
+      <button type="button" aria-label="Show slide 3"><i></i><span>Workshop</span></button>
+      <button type="button" aria-label="Show slide 4"><i></i><span>Laboratory</span></button>
+    </div>
+    <div class="bs-arrows"><button type="button" id="bsPrev" aria-label="Previous slide">&larr;</button><button type="button" id="bsNext" aria-label="Next slide">&rarr;</button></div>
+  </div>
 </section>
 
-<section class="intro-band">
- <div class="container intro-grid">
-  <div class="reveal"><p class="eyebrow">BUILT FOR EVERY WORKSPACE</p><h2>Storage that works as hard as you do.</h2></div>
-  <p class="reveal">From organized office filing to demanding industrial environments, V STEEL cabinets bring practical storage, dependable construction and a considered finish to the spaces where work happens.</p>
- </div>
+<section class="mq" aria-hidden="true">
+  <div class="mq-row"><span>Filing / Storage / Tool / Wardrobe / Technical /&nbsp;</span></div>
+  <div class="mq-row"><span>Offices / Schools / Workshops / Warehouses / Laboratories /&nbsp;</span></div>
 </section>
 
-<section class="solutions">
- <div class="container">
-  <div class="section-head reveal">
-   <div><p class="eyebrow">OUR EXPERTISE</p><h2>Professional storage solutions.</h2></div>
-   <p>Explore cabinet categories designed around different storage environments and day-to-day requirements.</p>
-  </div>
-  <div class="solution-grid">
-   <article class="solution-card reveal"><div class="solution-photo"><img src="assets/images/cab1.png" alt="Steel filing cabinets" loading="lazy"></div><div class="solution-body"><p class="solution-index">01 / FILE SYSTEMS</p><h3>Steel Filing Cabinets</h3><p>Steel filing solutions for organized workspaces, with practical drawer layouts and secure document storage.</p></div></article>
-   <article class="solution-card reveal"><div class="solution-photo"><img src="assets/images/cab4.png" alt="Industrial steel storage cabinets" loading="lazy"></div><div class="solution-body"><p class="solution-index">02 / INDUSTRIAL STORAGE</p><h3>Industrial Storage Cabinets</h3><p>Storage cabinets for factories, workshops and warehouses where robust, accessible organization matters.</p></div></article>
-   <article class="solution-card reveal"><div class="solution-photo"><img src="assets/images/cab6.png" alt="Laboratory and technical cabinets" loading="lazy"></div><div class="solution-body"><p class="solution-index">03 / TECHNICAL STORAGE</p><h3>Laboratory &amp; Technical Cabinets</h3><p>Purpose-oriented cabinet solutions for technical spaces, equipment storage and specialist work areas.</p></div></article>
-  </div>
- </div>
+<section class="say">
+  <div class="wrap"><p id="say">We make steel *cabinets* [0] for offices, [1] schools and *workshops*, [2] built to be *dependable* and finished with care.</p></div>
 </section>
 
-<section class="collection">
- <div class="container">
-  <div class="collection-head reveal"><p class="eyebrow">OUR CABINET COLLECTION</p><h2>One collection. Multiple ways to organize.</h2><p>Vishal Steel Products offers a range of steel cabinets for different storage needs across offices, industrial spaces and specialist environments.</p></div>
-  <div class="collection-grid">
-   <article class="collection-item reveal"><span class="num">01</span><h3>Filing Cabinets</h3><p>Document storage for organized office environments, with configurable drawer arrangements.</p></article>
-   <article class="collection-item reveal"><span class="num">02</span><h3>Storage Cabinets</h3><p>General-purpose storage with shelving and layout options to suit the workspace.</p></article>
-   <article class="collection-item reveal"><span class="num">03</span><h3>Tool Cabinets</h3><p>Workshop storage for tools, accessories and equipment, in mobile or stationary formats.</p></article>
-   <article class="collection-item reveal"><span class="num">04</span><h3>Wardrobe Cabinets</h3><p>Personal storage for clothing and belongings, with practical internal arrangements.</p></article>
+<section class="hs pinned" id="range">
+  <div class="stick">
+    <div class="track" id="track">
+      <div class="hintro"><h2>The range</h2><p>Five kinds of cabinet, each planned around its room. Keep scrolling.</p></div>
+      <article class="hcard"><div class="im"><img src="assets/images/cabinet.png" alt="Steel filing cabinets"></div><h3>Filing cabinets</h3><p>Drawer layouts for records, files and everyday paperwork.</p><a class="link" href="./contact.html">Ask about filing</a></article>
+      <article class="hcard"><div class="im"><img src="assets/images/Steel Filing Cabinets.jpg" alt="Steel storage cabinets"></div><h3>Storage cabinets</h3><p>Shelved storage for supplies, equipment and shared spaces.</p><a class="link" href="./contact.html">Ask about storage</a></article>
+      <article class="hcard"><div class="im"><img src="assets/images/Industrial Utility Carts Workshop Banner.png" alt="Workshop tool cabinets"></div><h3>Tool cabinets</h3><p>Workshop storage for tools, accessories and maintenance equipment.</p><a class="link" href="./contact.html">Ask about tool cabinets</a></article>
+      <article class="hcard"><div class="im"><img src="assets/images/Laboratory and Technical Cabinets.png" alt="Technical cabinets"></div><h3>Wardrobe cabinets</h3><p>Personal storage for clothing and belongings.</p><a class="link" href="./contact.html">Ask about wardrobes</a></article>
+      <article class="hcard"><div class="im"><img src="assets/images/project-Metal-Storage-Cabinets.png" alt="Laboratory and technical cabinets"></div><h3>Laboratory and technical</h3><p>Equipment storage for specialist work areas.</p><a class="link" href="./contact.html">Ask about technical</a></article>
+    </div>
+    <div class="hbar"><i id="hbar"></i></div>
   </div>
- </div>
 </section>
 
-<section class="details">
- <div class="container details-grid">
-  <div class="details-photo reveal"><img src="assets/images/cab7.png" alt="Steel cabinet product detail" loading="lazy"></div>
-  <div class="details-copy reveal"><p class="eyebrow">PRODUCT DETAILS</p><h2>Made around your storage needs.</h2>
-   <ul class="spec-list">
-    <li><strong>Product</strong><span>File cabinets and cupboards</span></li>
-    <li><strong>Manufacturer</strong><span>Vishal Steel Products</span></li>
-    <li><strong>Material</strong><span>Steel</span></li>
-    <li><strong>Units</strong><span>Configurable to project requirements</span></li>
-    <li><strong>Applications</strong><span>Offices, schools, colleges and workplaces</span></li>
-    <li><strong>Colour options</strong><span>Multiple colour options can be discussed for the requirement</span></li>
-   </ul>
-   <a class="hero-cta" href="./contact.html">Request Product Information <span>↗</span></a>
+<section class="ev pinned" id="ev">
+  <div class="stick">
+    <div>
+      <h2>Where they work</h2>
+      <ul id="evList">
+        <li class="on"><b>Offices</b><div><p>Document filing, personal belongings and secure compartments for organised workspaces.</p></div></li>
+        <li><b>Schools and colleges</b><div><p>School bags and books, individual compartments and shared facility storage.</p></div></li>
+        <li><b>Workshops</b><div><p>Tools and accessories, maintenance equipment and staff storage.</p></div></li>
+        <li><b>Warehouses</b><div><p>Inventory supplies and equipment, kept organised and accessible.</p></div></li>
+        <li><b>Laboratories</b><div><p>Equipment storage and specialist work areas, planned with the technical team.</p></div></li>
+      </ul>
+    </div>
+    <div class="evi" id="evi">
+      <div><img src="assets/images/Steel filing cabinet.png" alt="Cabinets for offices"></div>
+      <div><img src="assets/images/client1.png" alt="Cabinets for schools and colleges"></div>
+      <div><img src="assets/images/Industrial Utility Carts Workshop Banner.png" alt="Cabinets for workshops"></div>
+      <div><img src="assets/images/project-Metal-Storage-Cabinets.png" alt="Cabinets for warehouses"></div>
+      <div><img src="assets/images/Laboratory and Technical Cabinets.png" alt="Cabinets for laboratories"></div>
+    </div>
   </div>
- </div>
-</section>
-
-<section class="about-strip">
- <div class="about-visual"><img src="assets/images/cab8.png" alt="Steel cabinet storage in a modern workspace" loading="lazy"></div>
- <div class="about-copy reveal"><p class="eyebrow">ABOUT OUR CABINETS</p><h2>Thoughtful storage. Dependable construction.</h2><p>At Vishal Steel Products, we focus on practical cabinet solutions for everyday use. Security, useful internal layouts and design choices help create storage that fits different workspaces and requirements.</p><a href="./contact.html">Talk to Our Team <span>↗</span></a></div>
 </section>
 
 <section class="faq">
- <div class="container faq-grid">
-  <div class="faq-title reveal"><p class="eyebrow">FAQ</p><h2>Steel cabinet essentials.</h2></div>
-  <div class="faq-list reveal">
-   <details><summary>What types of steel cabinets are available?</summary><p>The range includes filing cabinets, general storage cabinets, tool cabinets and wardrobe cabinets. Configurations can be discussed based on the intended application.</p></details>
-   <details><summary>Where can these cabinets be used?</summary><p>Cabinets can be considered for offices, schools, colleges, workshops, warehouses and other work environments.</p></details>
-   <details><summary>Can I discuss a specific size or configuration?</summary><p>Yes. Contact the V STEEL team with your application and requirements to discuss a suitable configuration.</p></details>
-   <details><summary>How do I request product information?</summary><p>Use the contact link on this page to share your requirement with Vishal Steel Products.</p></details>
+  <div class="wrap">
+    <h2>Questions, answered</h2>
+    <div id="faq">
+      <div class="fq open"><button type="button" aria-expanded="true">What types of steel cabinets are available?</button><div class="fq-a"><div><p>The range includes filing cabinets, general storage cabinets, tool cabinets and wardrobe cabinets. Configurations can be discussed based on the intended application.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">Where can these cabinets be used?</button><div class="fq-a"><div><p>Cabinets can be considered for offices, schools, colleges, workshops, warehouses and other work environments.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">Can I discuss a specific size or configuration?</button><div class="fq-a"><div><p>Yes. Contact the V STEEL team with your application and requirements to discuss a suitable configuration.</p></div></div></div>
+      <div class="fq"><button type="button" aria-expanded="false">How do I request product information?</button><div class="fq-a"><div><p>Use the contact link on this page to share your requirement with Vishal Steel Products.</p></div></div></div>
+    </div>
   </div>
- </div>
 </section>
+
+<section class="end" id="end">
+  <div class="wrap">
+    <h2><span class="ln"><span>Let us build</span></span><span class="ln"><span>your storage.</span></span></h2>
+    <p>Share your application and requirements. The V STEEL team will suggest a suitable configuration.</p>
+    <div><a class="pill mag" href="./contact.html">Start an enquiry</a><a class="link" href="#hero">Back to top</a></div>
+  </div>
+</section>
+
 </main>
+
 <div id="footer-placeholder" class="footer-placeholder"></div>
-<button class="back-top" id="backTop" aria-label="Back to top">↑</button>
+
 <script>
-/* Auto-advancing, accessible banner */
 (() => {
- const slides=[...document.querySelectorAll(".cab-slide")];
- const dots=[...document.querySelectorAll(".hero-dot")];
- const count=document.getElementById("heroCount");
- const progress=document.getElementById("heroProgress");
- if(!slides.length)return;
- const delay=6500;let index=0,timer=null,start=0,raf=0;
- const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
- function paintProgress(){if(reduced)return;const elapsed=performance.now()-start;const pct=Math.min(100,elapsed/delay*100);progress.style.width=pct+"%";if(pct<100)raf=requestAnimationFrame(paintProgress);}
- function show(next){index=(next+slides.length)%slides.length;slides.forEach((s,i)=>s.classList.toggle("is-active",i===index));dots.forEach((d,i)=>d.setAttribute("aria-current",String(i===index)));count.textContent=String(index+1).padStart(2,"0")+" / "+String(slides.length).padStart(2,"0");cancelAnimationFrame(raf);progress.style.width="0%";start=performance.now();if(!reduced)raf=requestAnimationFrame(paintProgress);restart();}
- function restart(){clearInterval(timer);if(!reduced)timer=setInterval(()=>show(index+1),delay);}
- dots.forEach((d,i)=>d.addEventListener("click",()=>show(i)));
- document.getElementById("heroPrev")?.addEventListener("click",()=>show(index-1));
- document.getElementById("heroNext")?.addEventListener("click",()=>show(index+1));
- const hero=document.querySelector(".cab-hero");
- hero?.addEventListener("mouseenter",()=>{clearInterval(timer);cancelAnimationFrame(raf);});
- hero?.addEventListener("mouseleave",restart);
- hero?.addEventListener("focusin",()=>{clearInterval(timer);});
- hero?.addEventListener("focusout",restart);
- document.addEventListener("visibilitychange",()=>{if(document.hidden){clearInterval(timer);cancelAnimationFrame(raf);}else restart();});
- show(0);
-})();
-/* Scroll reveal and back-to-top */
-(() => {
- const items=document.querySelectorAll(".reveal");
- if("IntersectionObserver"in window){
-  const io=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("in-view");io.unobserve(entry.target);}}),{threshold:.12});
-  items.forEach(item=>io.observe(item));
- }else items.forEach(item=>item.classList.add("in-view"));
- const top=document.getElementById("backTop");
- const update=()=>top?.classList.toggle("visible",window.scrollY>500);
- window.addEventListener("scroll",update,{passive:true});update();
- top?.addEventListener("click",()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"}));
+  const $ = (s, c = document) => c.querySelector(s), $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = n => Math.max(0, Math.min(1, n));
+  const ease = t => t < .5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3) / 2;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduced) document.documentElement.classList.add("rm");
+  const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / (el.offsetHeight - innerHeight)); };
+
+  /* hero: split letters */
+  let c = 0;
+  $$("#h1 .ln").forEach(ln => {
+    ln.innerHTML = [...ln.textContent].map(ch => `<span class="ch" style="--d:${c++}">${ch}</span>`).join("");
+  });
+
+  /* statement: words + image chips */
+  const say = $("#say");
+  const chipImgs = ["Steel filing cabinet.png","client1.png","Filing cabinet drawer.png"];
+  say.innerHTML = say.textContent.trim().split(/\s+/).map(w => {
+    const m = w.match(/^\[(\d)\]$/);
+    if (m) return `<span class="chip"><img src="assets/images/${chipImgs[m[1]]}" alt=""></span>`;
+    return `<span class="w${w.startsWith("*") ? " hot" : ""}">${w.replace(/\*/g,"")}</span>`;
+  }).join(" ");
+  const items = $$(".w,.chip", say);
+
+  /* horizontal range */
+  const hs = $("#range"), track = $("#track"), hbar = $("#hbar");
+  function sizeHs(){ if (!reduced) hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + "px"; }
+  /* where they work */
+  const ev = $("#ev"), lis = $$("#evList li"), evi = $$("#evi>div");
+  lis.forEach((li, i) => li.addEventListener("click", () => {
+    const r = ev.getBoundingClientRect(), span = ev.offsetHeight - innerHeight;
+    scrollTo({top: scrollY + r.top + span * (i + .5) / lis.length, behavior: reduced ? "auto" : "smooth"});
+  }));
+  /* hero background slider */
+  const bsS = $$(".bs-s"), ticks = $$("#bsTicks button"); let cur = 0, timer;
+  function go(n){
+    cur = (n + bsS.length) % bsS.length;
+    bsS.forEach((x, i) => x.classList.toggle("on", i === cur));
+    ticks.forEach((t, i) => { t.classList.toggle("on", i === cur); t.classList.toggle("done", i < cur); });
+  }
+  function play(){ clearInterval(timer); if (!reduced && !document.hidden) timer = setInterval(() => go(cur + 1), 6000); }
+  ticks.forEach((t, i) => t.addEventListener("click", () => { go(i); play(); }));
+  $("#bsPrev").addEventListener("click", () => { go(cur - 1); play(); });
+  $("#bsNext").addEventListener("click", () => { go(cur + 1); play(); });
+  document.addEventListener("visibilitychange", play);
+  if (reduced) $("#bsTicks").classList.add("static");
+  play();
+  /* marquee rows driven by scroll speed */
+  const rows = $$(".mq-row");
+  rows.forEach(r => { r.firstElementChild.insertAdjacentHTML("afterend", r.innerHTML + r.innerHTML); });
+  const pos = rows.map(() => 0); let last = scrollY, vel = 0;
+
+  function frame(){
+    const max = document.documentElement.scrollHeight - innerHeight;
+    $("#bar").style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+
+    const sr = say.getBoundingClientRect();
+    const sp = reduced ? 1 : clamp((innerHeight * .85 - sr.top) / (sr.height + innerHeight * .25));
+    items.forEach((w, i) => w.classList.toggle("lit", i < sp * items.length));
+
+    if (!reduced){
+      const hp = prog(hs), dist = track.scrollWidth - innerWidth;
+      track.style.transform = `translateX(${-hp * dist}px)`;
+      hbar.style.transform = `scaleX(${hp})`;
+
+      const ep = prog(ev), n = lis.length, idx = Math.min(n - 1, Math.floor(ep * n));
+      lis.forEach((l, i) => l.classList.toggle("on", i === idx));
+      evi.forEach((d, i) => { if (i) d.style.clipPath = `inset(${(1 - ease(clamp((ep * n - i) / .5))) * 100}% 0 0 0)`; });
+    } else evi.forEach((d, i) => { d.style.display = i ? "none" : "block"; });
+
+    const e = $("#end").getBoundingClientRect();
+    if (e.top < innerHeight * .75) $("#end").classList.add("in");
+  }
+  let ticking = false;
+  addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } }, {passive:true});
+  addEventListener("resize", () => { sizeHs(); frame(); });
+  addEventListener("load", () => { sizeHs(); frame(); });
+  sizeHs(); frame();
+
+  /* continuous loop: floating images + marquee */
+  function loop(){
+    vel += ((scrollY - last) - vel) * .12; last = scrollY;
+    if (!reduced){
+      rows.forEach((r, i) => {
+        const half = r.scrollWidth / 3, dir = i % 2 ? 1 : -1;
+        pos[i] += dir * (.8 + Math.abs(vel) * .35);
+        if (pos[i] <= -half) pos[i] += half; if (pos[i] > 0) pos[i] -= half;
+        r.style.transform = `translateX(${pos[i]}px) skewX(${Math.max(-8, Math.min(8, -vel * .4))}deg)`;
+      });
+    }
+    requestAnimationFrame(loop);
+  }
+  loop();
+
+  /* FAQ */
+  const fqs = $$("#faq .fq");
+  fqs.forEach(f => f.firstElementChild.addEventListener("click", () => {
+    const open = !f.classList.contains("open");
+    fqs.forEach(x => { x.classList.remove("open"); x.firstElementChild.setAttribute("aria-expanded", "false"); });
+    f.classList.toggle("open", open); f.firstElementChild.setAttribute("aria-expanded", open);
+  }));
+
+  /* magnetic buttons */
+  if (!reduced && matchMedia("(pointer:fine)").matches) $$(".mag").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+    b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+  });
 })();
 </script>
 </body>

@@ -6,597 +6,334 @@
 <meta name="description" content="Explore V STEEL's precision-engineered industrial, laboratory, electronics and modular workbench solutions.">
 <meta name="theme-color" content="#202124">
 <title>Steel Workbenches | V STEEL</title>
-<!-- Shared navbar/footer styles: keep the navbar + footer CSS from your original file in style.css -->
+<link rel="preload" as="image" href="assets/images/workbanner1.png">
 <link rel="stylesheet" href="./style.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-/* V STEEL — Steel Workbenches page. Navbar/footer styles stay in style.css. */
-.wb-page{
-  --navy:#202124; --navy-2:#163b4c; --gold:#B51220; --gold-l:#B51220;
-  --ink:#202a30; --muted:#5d6a70; --soft:#f3f5f5; --line:#dce2e3;
-  color:var(--ink); background:#fff; overflow-x:clip;
-  font-family:Arial,Helvetica,sans-serif;
-}
-.wb-page *{box-sizing:border-box}
-.wb-page img{max-width:100%;display:block}
-.wb-page section{scroll-margin-top:100px}
-html{scroll-behavior:smooth}
-.wb-container{width:min(100% - 72px,1320px);margin-inline:auto}
+/* Workbench page v4 — scoped under .wb */
+.wb{--k:#202124;--c:#F2EEE9;--t:#D8CFC5;--r:#B51220;--hh:0px;font-family:Arial,Helvetica,sans-serif;color:var(--k);background:var(--c);overflow-x:clip}
+.wb *{box-sizing:border-box}.wb img,.wb video{display:block;width:100%;height:100%;object-fit:cover}
+.wb h1,.wb h2,.wb h3,.wb p,.wb ul,.wb ol{margin:0;padding:0}.wb p{line-height:1.7}.wb ul,.wb ol{list-style:none}
+.wb a{color:inherit;text-decoration:none}
+.wb .wrap{width:min(100% - 56px,1360px);margin-inline:auto}
+.wb .kick{display:flex;gap:12px;align-items:center;font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.wb .kick::before{content:"";width:26px;height:2px;background:currentColor}
+.wb .big{font-weight:900;letter-spacing:-.06em;line-height:.9;text-transform:uppercase}
+.wb .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .02em .1em;margin:-.04em -.02em -.1em}.wb .w>span{display:inline-block}
+.wb .vm{position:absolute;left:0;top:0;z-index:6;width:98px;height:98px;border-radius:50%;background:var(--r);color:#fff;display:grid;place-items:center;font-size:10px;font-weight:800;letter-spacing:.14em;text-align:center;pointer-events:none}
+.wb [data-vm]{position:relative;overflow:hidden}
 
-.wb-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 20px;color:#8F0D18;
-  font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.wb-eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-.wb-page h1,.wb-page h2{margin:0;font-weight:800;letter-spacing:-.05em;line-height:1.02}
-.wb-page h2{font-size:clamp(38px,5vw,66px);text-wrap:balance}
-.wb-page p{line-height:1.85}
+/* 1 — hero: headline is a window onto the photo (blend knock-out), zooms open on scroll */
+.wb .hero{position:relative;height:calc(100svh - var(--hh));min-height:540px;background:var(--k);overflow:hidden}
+.wb .hero-img{position:absolute;inset:0}
+.wb .hero-ov{position:absolute;inset:0;z-index:2;display:grid;place-items:center;background:var(--c);mix-blend-mode:screen;color:#000;text-align:center}
+.wb .hero-t{font-size:clamp(44px,10.4vw,205px);line-height:.84}
+.wb .hl{display:block;overflow:hidden;padding-bottom:.06em}
+.wb .hl>span{display:block;transform:translateY(112%);animation:up 1.2s cubic-bezier(.2,.8,.2,1) .2s forwards}
+.wb .hl:nth-child(2)>span{animation-delay:.35s}
+@keyframes up{to{transform:none}}
+.wb .hero-cap{position:absolute;z-index:3;left:0;right:0;bottom:clamp(24px,5vh,56px);color:var(--k);opacity:0;animation:fadeu 1s 1.1s forwards}
+.wb .hero-cap .wrap{display:flex;justify-content:space-between;align-items:end;gap:30px}
+.wb .hero-cap h1{font-size:clamp(14px,1.5vw,20px);font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.wb .hero-cap p{max-width:380px;font-size:13px}
+@keyframes fadeu{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 
-/* Scroll progress */
-.wb-scroll-progress{position:fixed;inset:0 auto auto 0;z-index:1100;width:100%;height:3px;pointer-events:none}
-.wb-scroll-progress span{display:block;height:100%;background:var(--gold);transform:scaleX(0);transform-origin:left}
+/* 2 — statement + figures */
+.wb .stm{padding:clamp(80px,11vw,170px) 0}
+.wb .stm .big{font-size:clamp(34px,6vw,96px);max-width:15ch;margin-top:24px}
+.wb .sg{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;margin-top:clamp(60px,8vw,120px)}
+.wb .sx strong{display:block;font-size:clamp(44px,6vw,100px);font-weight:900;letter-spacing:-.07em;line-height:.95}
+.wb .sx strong em{font-style:normal;color:var(--r)}
+.wb .sx p{margin-top:14px;max-width:230px;font-size:13px;color:#5A554F}
 
-/* Photos */
-.wb-photo{position:relative;margin:0;overflow:hidden;background:#e5e9e9;box-shadow:0 24px 65px rgba(32, 33, 36,.12)}
-.wb-photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.wb-photo:hover img{transform:scale(1.035)}
-.wb-photo::before{content:"";position:absolute;inset:12px;z-index:2;border:1px solid rgba(255,255,255,.55);pointer-events:none}
-.wb-photo__label{position:absolute;z-index:3;right:20px;bottom:20px;padding:9px 11px;
-  background:rgba(32, 33, 36,.82);color:#fff;font-size:9px;font-weight:700;letter-spacing:.11em;text-transform:uppercase}
-.wb-photo__label span{color:var(--gold-l);margin-right:6px}
+/* 3 — product chapters: sticky text, scrolling photos, page colour morphs */
+.wb .chs{background:#202124;color:#F2EEE9}
+.wb .ch{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,100px);padding:0 max(28px,calc((100vw - 1360px)/2))}
+.wb .ch-l{position:sticky;top:var(--hh);align-self:start;height:calc(100svh - var(--hh));display:flex;flex-direction:column;justify-content:center}
+.wb .ch-n{font-size:clamp(110px,17vw,300px);font-weight:900;letter-spacing:-.08em;line-height:.8;color:transparent;-webkit-text-stroke:2px currentColor}
+.wb .ch-l h2{font-size:clamp(34px,4.6vw,76px);margin:22px 0 14px}
+.wb .ch-l p{max-width:400px;font-size:14px;opacity:.85}
+.wb .ch-l a{display:inline-flex;gap:14px;margin-top:28px;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border-bottom:2px solid currentColor;padding-bottom:6px;width:max-content;transition:gap .3s}
+.wb .ch-l a:hover{gap:28px}
+.wb .ch-r{padding:18vh 0;display:grid;gap:14vh}
+.wb .ch-r figure{margin:0;width:80%;aspect-ratio:4/5;box-shadow:0 30px 70px rgba(0,0,0,.35)}
+.wb .ch-r figure:nth-child(even){width:94%;margin-left:auto;aspect-ratio:3/2}
+.wb .ch-r img{transform:scale(1.2)}
 
-/* Hero */
-.wb-hero{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);position:relative;
-  min-height:clamp(600px,calc(100svh - 88px),790px);background:var(--navy);color:#fff;overflow:hidden}
-.wb-hero__copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(54px,7vw,112px) clamp(28px,6vw,92px);
-  background:linear-gradient(135deg,var(--navy),var(--navy-2))}
-.wb-hero .wb-eyebrow{color:var(--gold-l)}
-.wb-hero h1{font-size:clamp(54px,6.7vw,92px);line-height:.91;letter-spacing:-.075em;margin-bottom:28px}
-.wb-hero h1 span{display:block}
-.wb-hero h1 span:last-child{color:var(--gold-l)}
-.wb-hero__typing{display:flex;flex-wrap:wrap;align-items:center;gap:9px;min-height:31px;margin:0;color:#e4edf0;font-weight:500}
-.wb-hero__typing-label{color:var(--gold-l);font-size:10px;font-weight:800;letter-spacing:.14em}
-.wb-hero__caret{width:2px;height:18px;background:var(--gold);animation:blink .76s steps(2,start) infinite}
-@keyframes blink{to{visibility:hidden}}
-.wb-hero__link{display:inline-flex;align-items:center;gap:20px;width:max-content;max-width:100%;min-height:52px;margin-top:36px;padding:0 22px;
-  background:#B51220;color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.1em;text-decoration:none;transition:.28s}
-.wb-hero__link:hover{background:#fff;transform:translateY(-3px)}
-.wb-hero__stage{position:relative;min-height:600px;overflow:hidden;background:#e7ebec}
-.wb-hero__slide{position:absolute;inset:0;margin:0;opacity:0;visibility:hidden;transition:opacity .9s,visibility .9s}
-.wb-hero__slide.is-active{opacity:1;visibility:visible;z-index:1}
-.wb-hero__slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.055);transition:transform 5.8s cubic-bezier(.2,.65,.25,1)}
-.wb-hero__slide.is-active img{transform:scale(1)}
-.wb-hero__tag{position:absolute;z-index:2;top:24px;right:26px;font-size:10px;font-weight:800;letter-spacing:.16em;text-shadow:0 1px 8px rgba(0,0,0,.35)}
-.wb-hero__ui{position:absolute;z-index:4;inset:auto clamp(18px,3vw,42px) 64px;display:flex;align-items:center;gap:16px}
-.wb-hero__count{font-size:11px;font-weight:800;letter-spacing:.12em;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.wb-hero__progress{flex:1;height:2px;background:rgba(255,255,255,.48);overflow:hidden}
-.wb-hero__progress span{display:block;width:0;height:100%;background:var(--gold)}
-.wb-hero__progress.is-running span{animation:fill 4.8s linear forwards}
-@keyframes fill{to{width:100%}}
-.wb-hero__arrows{display:flex;gap:7px}
-.wb-hero__arrows button{width:38px;height:38px;border:1px solid rgba(255,255,255,.65);background:rgba(32, 33, 36,.35);color:#fff;font-size:17px;cursor:pointer;transition:.2s}
-.wb-hero__arrows button:hover{background:var(--gold);border-color:var(--gold);color:var(--navy)}
-.wb-hero__bottom{grid-column:1/-1;display:flex;justify-content:space-between;gap:16px;padding:16px clamp(24px,4vw,58px);
-  background:#0b222d;color:#c8d5da;font-size:9px;font-weight:700;letter-spacing:.14em}
+/* 4 — assembly film: frame opens from a window to full-bleed while it scrubs */
+.wb .vid{position:relative;height:calc(100svh - var(--hh));min-height:520px;background:#0b0c0d;color:#fff;overflow:hidden}
+.wb .vid video{position:absolute;inset:0;object-fit:contain;clip-path:inset(16% 24% 16% 24%)}
+.wb .vid-top{position:absolute;z-index:3;top:clamp(18px,3.5vh,40px);left:0;right:0;pointer-events:none}
+.wb .vid-top .big{font-size:clamp(30px,5vw,80px);margin-top:12px}
+.wb .vid-ui{position:absolute;z-index:3;inset:auto 0 clamp(16px,4vh,38px);pointer-events:none}
+.wb .vid-row{display:flex;align-items:center;gap:22px;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+.wb .vid-bar{flex:1;height:2px;background:rgba(255,255,255,.3)}.wb .vid-bar i{display:block;height:100%;background:#ff4a56;transform:scaleX(0);transform-origin:left}
+.wb .vid-pct{min-width:3ch;text-align:right;color:#ff6a73}
+.wb .vid-msg{position:absolute;z-index:4;top:50%;left:0;right:0;text-align:center;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
 
-/* Showcases */
-.wb-showcase{padding:clamp(70px,8vw,120px) 0;background:#fff}
-.wb-showcase__layout{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr);align-items:center;gap:clamp(34px,6vw,88px)}
-.wb-showcase__copy h2{font-size:clamp(42px,5.1vw,72px);margin-bottom:8px}
-.wb-showcase__sub{margin:14px 0 0;color:#8F0D18;font-size:13px;font-weight:700}
-.wb-showcase__desc{max-width:520px;margin:18px 0 0;color:var(--muted);font-size:15px}
-.wb-showcase__photo{height:clamp(380px,42vw,580px)}
-.wb-showcase--research{background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff}
-.wb-showcase--research .wb-showcase__layout{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
-.wb-showcase--research .wb-showcase__copy{order:2}
-.wb-showcase--research .wb-eyebrow{color:var(--gold-l)}
-.wb-showcase--research .wb-showcase__desc{color:#c6d0d4}
-.wb-showcase--technical{background:var(--soft)}
+/* 5 — ranges as expanding panels */
+.wb .rng{background:var(--c)}
+.wb .rng-h{padding:clamp(70px,9vw,130px) 0 40px}
+.wb .rng-h .big{font-size:clamp(40px,7vw,112px);margin-top:18px}
+.wb .acc{display:flex;height:calc(100svh - var(--hh));min-height:540px}
+.wb .ap{position:relative;flex:1;overflow:hidden;background:#202124;color:#fff;cursor:pointer;transition:flex .9s cubic-bezier(.7,0,.2,1);border-left:1px solid rgba(255,255,255,.14)}
+.wb .ap.on{flex:6}
+.wb .ap img{position:absolute;inset:0;mix-blend-mode:luminosity;opacity:.5;transition:opacity .8s,transform 1.4s}
+.wb .ap.on img{opacity:.85;transform:scale(1.04)}
+.wb .ap::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,33,36,.92),rgba(32,33,36,.2) 70%)}
+.wb .ap-v{position:absolute;z-index:2;left:50%;bottom:24px;transform:translateX(-50%) rotate(180deg);writing-mode:vertical-rl;font-size:13px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;white-space:nowrap;transition:opacity .3s}
+.wb .ap.on .ap-v{opacity:0}
+.wb .ap-c{position:absolute;z-index:2;left:clamp(20px,3vw,44px);right:clamp(20px,3vw,44px);bottom:clamp(22px,4vh,46px);opacity:0;transform:translateY(20px);transition:opacity .5s,transform .6s}
+.wb .ap.on .ap-c{opacity:1;transform:none;transition-delay:.45s}
+.wb .ap-c b{font-size:12px;letter-spacing:.2em;color:#ff6a73}
+.wb .ap-c h3{font-size:clamp(28px,4.2vw,68px);letter-spacing:-.05em;line-height:.95;text-transform:uppercase;margin:10px 0 14px}
+.wb .ap-c p{max-width:460px;font-size:13px;color:#e4dfd8}
 
-/* Categories */
-.wb-categories{padding:clamp(64px,7vw,100px) 0;background:#F5F5F5}
-.wb-categories__heading{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(250px,.7fr);align-items:end;gap:34px;margin-bottom:38px}
-.wb-categories__heading h2{color:var(--navy)}
-.wb-categories__heading p:last-child{margin:0;padding-left:20px;border-left:2px solid var(--gold);color:#58666c;font-size:14px}
-.wb-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.wb-category{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(110px,.9fr);grid-template-rows:auto 1fr auto;
-  gap:8px;min-height:365px;padding:23px 22px 18px;overflow:hidden;background:#fff;border:1px solid var(--line);border-radius:3px;
-  transition:transform .35s,border-color .35s,box-shadow .35s}
-.wb-category::after{content:"";position:absolute;left:0;bottom:0;width:34%;height:3px;background:var(--gold);transition:width .45s}
-.wb-category:hover,.wb-category:focus-visible{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 18px 38px rgba(32, 33, 36,.11);outline:none}
-.wb-category:hover::after,.wb-category:focus-visible::after{width:100%}
-.wb-category__num{grid-column:1;margin:0;color:#8F0D18;font-size:11px;font-weight:800;letter-spacing:.12em}
-.wb-category__num span{color:#899398}
-.wb-category__visual{grid-column:2;grid-row:1/3;margin:0;height:200px;align-self:center;background:#fff;border-radius:2px;overflow:hidden}
-.wb-category__visual img{width:100%;height:100%;object-fit:contain;transition:transform .55s}
-.wb-category:hover .wb-category__visual img{transform:scale(1.07)}
-.wb-category h3{grid-column:1;grid-row:2;align-self:start;margin:0;color:var(--navy);font-size:clamp(19px,1.65vw,25px);letter-spacing:-.045em;line-height:1.1}
-.wb-category__text{grid-column:1/-1;grid-row:3;margin:0;color:#59686e;font-size:12px;line-height:1.65}
-.wb-category ul{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 12px;margin:6px 0 0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;font-size:11px;color:#405158}
-.wb-category li{position:relative;padding-left:13px}
-.wb-category li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:2px;background:var(--gold)}
-.wb-category--01{background:var(--navy);border-color:var(--gold)}
-.wb-category--01 h3{color:#fff}
-.wb-category--01 .wb-category__num{color:var(--gold-l)}
-.wb-category--01 .wb-category__text,.wb-category--01 ul{color:#d0dadd;border-color:rgba(255,255,255,.2)}
+/* 6 — process: horizontal journey */
+.wb .prc{background:var(--t);height:calc(100svh - var(--hh));min-height:560px;overflow:hidden;display:flex;align-items:center}
+.wb .prc-tr{display:flex;gap:clamp(24px,3vw,48px);padding:0 max(28px,calc((100vw - 1360px)/2));width:max-content;will-change:transform}
+.wb .pp0{flex:none;width:min(34vw,420px);display:flex;flex-direction:column;justify-content:center}
+.wb .pp0 .big{font-size:clamp(40px,6vw,96px);margin-top:18px}
+.wb .pp0 p{margin-top:18px;font-size:14px;color:#5A554F}
+.wb .pp{flex:none;width:min(46vw,640px);display:grid;grid-template-rows:min(46svh,420px) auto;gap:18px}
+.wb .pp-i{background:#c9bfb3}
+.wb .pp-n{display:flex;gap:18px;align-items:baseline}
+.wb .pp-n b{font-size:clamp(46px,6vw,96px);font-weight:900;letter-spacing:-.07em;line-height:.8;color:transparent;-webkit-text-stroke:2px var(--k)}
+.wb .pp-n h3{font-size:clamp(20px,2.4vw,36px);letter-spacing:-.04em;text-transform:uppercase;line-height:1}
+.wb .pp p{font-size:13px;color:#5A554F;max-width:420px}
 
-/* Details */
-.wb-details{padding:clamp(70px,8vw,120px) 0;background:var(--soft)}
-.wb-details__layout{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(36px,7vw,100px)}
-.wb-details__photo{height:clamp(290px,32vw,430px);margin-top:30px}
-.wb-details__specs{padding:clamp(26px,4vw,48px);background:#fff;box-shadow:0 18px 48px rgba(32, 33, 36,.07)}
-.wb-details__specs h3{margin:0 0 14px;font-size:23px;letter-spacing:-.03em}
-.wb-details__specs dl{margin:0}
-.wb-spec{padding:18px 0;border-bottom:1px solid #e7ebec}
-.wb-spec:last-child{border:0}
-.wb-spec dt{color:#8F0D18;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
-.wb-spec dd{margin:7px 0 0;color:#59666c;font-size:13px;line-height:1.75}
+/* 7 — contact: cursor spotlight */
+.wb .cta{position:relative;background:var(--k);color:#F2EEE9;overflow:hidden;padding:clamp(90px,12vw,190px) 0}
+.wb .cta .big{font-size:clamp(46px,10.5vw,175px);max-width:10ch}
+.wb .cta .kick{color:#ff6a73;margin-bottom:26px}
+.wb .cta-top{position:absolute;inset:0;background:var(--r);color:#fff;padding:clamp(90px,12vw,190px) 0;-webkit-mask-image:radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),#000 98%,transparent);mask-image:radial-gradient(circle 230px at var(--mx,50%) var(--my,50%),#000 98%,transparent);pointer-events:none}
+.wb .cta-top .kick{color:#fff}
+.wb .cta-in{position:relative}
+.wb .cta p.s{max-width:460px;margin-top:30px;color:#cfc8bf;position:relative;z-index:2}
+.wb .acts{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px;position:relative;z-index:3}
+.wb .btn{display:inline-flex;align-items:center;gap:18px;padding:22px 32px;background:var(--r);color:#fff;font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--r);transition:background .3s,color .3s,gap .3s}
+.wb .btn:hover{background:#fff;color:var(--k);gap:30px}
+.wb .btn.gh{background:transparent;border-color:rgba(255,255,255,.6)}
 
-/* Overview / Premium / Features */
-.wb-overview,.wb-premium,.wb-features{padding:clamp(70px,8vw,120px) 0}
-.wb-overview__layout,.wb-premium__layout,.wb-features__layout{display:grid;align-items:center;gap:clamp(36px,7vw,96px)}
-.wb-overview__layout{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
-.wb-premium__layout{grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr)}
-.wb-features__layout{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
-.wb-overview .wb-photo,.wb-premium .wb-photo,.wb-features .wb-photo{height:clamp(360px,40vw,540px)}
-.wb-overview p:not(.wb-eyebrow),.wb-features__copy>p{color:var(--muted);font-size:15px}
-.wb-premium{background:var(--navy);color:#fff}
-.wb-premium .wb-eyebrow{color:var(--gold-l)}
-.wb-premium p:not(.wb-eyebrow){color:#c5d0d4;font-size:15px}
-.wb-features{background:var(--soft)}
-.wb-feature-list{margin:20px 0 0;padding:0;list-style:none}
-.wb-feature-list li{position:relative;padding:14px 0 14px 28px;border-bottom:1px solid var(--line);color:#46545a;font-size:13px;line-height:1.65}
-.wb-feature-list li::before{content:"";position:absolute;top:22px;left:0;width:9px;height:9px;border:2px solid var(--gold);transform:rotate(45deg)}
-
-/* Why */
-.wb-why{padding:clamp(70px,8vw,120px) 0;background:#fff}
-.wb-why__copy{max-width:900px;margin-inline:auto;text-align:center}
-.wb-why__copy .wb-eyebrow{justify-content:center}
-.wb-why-list{margin:30px auto 0;padding:0;list-style:none;text-align:left}
-.wb-why-list li{display:flex;align-items:center;gap:28px;padding:20px 24px;border-bottom:1px solid #e2e7e8;transition:background .25s,transform .25s}
-.wb-why-list li:hover{background:#f5f7f7;transform:translateX(5px)}
-.wb-why-list span{color:var(--gold);font-size:24px;font-weight:800}
-.wb-why-list p{margin:0;color:#445158;font-size:14px;line-height:1.6}
-
-/* CTA */
-.wb-cta{padding:clamp(76px,9vw,120px) 0;background:linear-gradient(120deg,var(--gold),var(--gold-l));color:var(--navy)}
-.wb-cta .wb-eyebrow{color:#202124}
-.wb-cta h2{max-width:800px;font-size:clamp(42px,6vw,76px)}
-.wb-cta__button{display:inline-flex;align-items:center;gap:18px;min-height:54px;margin-top:30px;padding:0 24px;background:var(--navy);color:#fff;
-  font-size:12px;font-weight:800;letter-spacing:.08em;text-decoration:none;border:1px solid var(--navy);transition:.25s}
-.wb-cta__button:hover{background:#fff;color:var(--navy);transform:translateY(-3px)}
-
-/* Focus */
-.wb-page a:focus-visible,.wb-page button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
-
-/* Scroll reveal (single system; only active when JS adds .wb-js) */
-.wb-js [data-rv]{opacity:0;transform:translateY(32px);transition:opacity .8s cubic-bezier(.22,.72,.18,1),transform .9s cubic-bezier(.22,.72,.18,1)}
-.wb-js [data-rv].is-in{opacity:1;transform:none}
-
-@media(max-width:1000px){
-  .wb-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-}
-@media(max-width:760px){
-  .wb-container{width:calc(100% - 40px)}
-  .wb-hero{grid-template-columns:1fr;min-height:0}
-  .wb-hero__copy{padding:56px 24px 44px}
-  .wb-hero__stage{min-height:0;height:clamp(340px,72vw,520px)}
-  .wb-hero__ui{bottom:18px}
-  .wb-hero__bottom span:nth-child(2){display:none}
-  .wb-showcase__layout,.wb-showcase--research .wb-showcase__layout,.wb-details__layout,.wb-overview__layout,.wb-premium__layout,.wb-features__layout,.wb-categories__heading{grid-template-columns:1fr}
-  .wb-showcase--research .wb-showcase__copy{order:0}
-  .wb-showcase__photo,.wb-overview .wb-photo,.wb-premium .wb-photo,.wb-features .wb-photo{height:clamp(300px,68vw,460px)}
-  .wb-category-grid{grid-template-columns:1fr}
-  .wb-category{min-height:0}
-  .wb-why-list li{gap:16px;padding:17px 12px;align-items:flex-start}
-  .wb-cta__button{width:100%;justify-content:space-between}
+@media(max-width:860px){
+ .wb .wrap{width:calc(100% - 40px)}
+ .wb .sg{grid-template-columns:1fr 1fr}
+ .wb .vm{display:none}
+ .wb .ch{grid-template-columns:1fr;gap:0;padding:0 20px}
+ .wb .ch-l{position:static;height:auto;padding:70px 0 0}
+ .wb .ch-r{padding:34px 0 70px;gap:28px}.wb .ch-r figure,.wb .ch-r figure:nth-child(even){width:100%}
+ .wb .acc{flex-direction:column;height:92svh}
+ .wb .ap{border-left:0;border-top:1px solid rgba(255,255,255,.14)}
+ .wb .ap-v{writing-mode:horizontal-tb;transform:none;left:20px;bottom:50%;translate:0 50%}
+ .wb .prc{height:auto;display:block;padding:70px 0}
+ .wb .prc-tr{display:grid;width:auto;padding:0 20px;gap:40px}
+ .wb .pp0,.wb .pp{width:auto}.wb .pp{grid-template-rows:56vw auto}
+ .wb .cta-top{display:none}
+ .wb .hero-cap .wrap{flex-direction:column;align-items:flex-start;gap:8px}
 }
 @media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .wb-page *,.wb-page *::before,.wb-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-  .wb-js [data-rv]{opacity:1;transform:none}
-}
-
-/* ===== Visual polish ===== */
-.wb-hero__copy{background:
-  linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
-  linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px) 0 0/48px 48px,
-  linear-gradient(135deg,var(--navy),var(--navy-2))}
-.wb-hero__stage{border-left:4px solid var(--gold)}
-.wb-strip{background:#fff;border-bottom:1px solid var(--line)}
-.wb-strip__grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.wb-strip__item{padding:30px 26px;border-left:1px solid var(--line)}
-.wb-strip__item:first-child{border-left:0;padding-left:0}
-.wb-strip__item strong{display:block;color:var(--navy);font-size:clamp(22px,2.6vw,34px);letter-spacing:-.045em}
-.wb-strip__item span{display:block;margin-top:4px;color:var(--muted);font-size:12px;line-height:1.5}
-.wb-showcase__photo{box-shadow:16px 16px 0 var(--gold),0 30px 70px rgba(32, 33, 36,.18)}
-.wb-showcase--research .wb-showcase__photo{box-shadow:-16px 16px 0 var(--gold),0 30px 70px rgba(0,0,0,.3)}
-.wb-category__visual{background:radial-gradient(circle at 50% 62%,#e9eeee,#fff 72%)}
-.wb-category--01 .wb-category__visual{background:radial-gradient(circle at 50% 62%,#dfe7ea,#fff 75%)}
-.wb-details__specs{border-top:4px solid var(--gold)}
-.wb-premium{background:radial-gradient(ellipse at 88% 8%,rgba(181, 18, 32,.22),transparent 46%),var(--navy)}
-.wb-why-list span{display:grid;place-items:center;flex:0 0 46px;height:46px;border:1.5px solid var(--gold);border-radius:50%;font-size:15px;transition:.25s}
-.wb-why-list li:hover span{background:var(--gold);color:#fff}
-.wb-cta{background:
-  repeating-linear-gradient(120deg,transparent 0 135px,rgba(255,255,255,.14) 136px 137px),
-  linear-gradient(120deg,var(--gold),var(--gold-l))}
-@media(max-width:760px){
-  .wb-strip__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .wb-strip__item{padding:20px 16px;border-top:1px solid var(--line)}
-  .wb-strip__item:nth-child(odd){border-left:0;padding-left:0}
-  .wb-strip__item:nth-child(-n+2){border-top:0}
-  .wb-hero__stage{border-left:0;border-top:4px solid var(--gold)}
-  .wb-showcase__photo,.wb-showcase--research .wb-showcase__photo{box-shadow:8px 8px 0 var(--gold)}
+ .wb .hero-ov{display:none}.wb .hero-cap{color:#fff;opacity:1;animation:none}
+ .wb .hl>span{animation:none;transform:none}.wb .ch-r img{transform:none}.wb .vid video{clip-path:none}.wb .cta-top{display:none}
 }
 </style>
 <script defer src="./chatbot.js"></script>
-<!-- includes.js: shared navbar/footer loader (same as your original block) -->
 <script defer src="./includes.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js"></script>
 </head>
 <body class="vs-page vs-page--workbench">
 <div id="navbar-placeholder"></div>
+<main class="wb">
 
-<main class="wb-page">
-
-<section class="wb-hero" aria-labelledby="wb-hero-title">
-  <div class="wb-hero__copy">
-    <p class="wb-eyebrow">Industrial Precision Workbenches</p>
-    <h1 id="wb-hero-title"><span>STEEL</span><span>WORKBENCHES.</span></h1>
-    <p class="wb-hero__typing">
-      <span class="wb-hero__typing-label">V STEEL /</span>
-      <span data-typing>Industrial Workbenches</span>
-      <span class="wb-hero__caret" aria-hidden="true"></span>
-    </p>
-    <a class="wb-hero__link" href="#wb-solutions">EXPLORE WORKBENCH SOLUTIONS <span aria-hidden="true">↗</span></a>
-  </div>
-  <div class="wb-hero__stage" data-hero aria-label="Steel workbench image carousel">
-    <figure class="wb-hero__slide is-active" data-slide>
-      <img src="assets/images/workbanner1.png" alt="Steel workbench product" width="1639" height="960" fetchpriority="high">
-      <figcaption class="wb-hero__tag">V STEEL / WORKBENCH RANGE</figcaption>
-    </figure>
-    <figure class="wb-hero__slide" data-slide>
-      <img src="assets/images/workbanner2.png" alt="Laboratory workbench product" width="1639" height="960" loading="lazy">
-      <figcaption class="wb-hero__tag">V STEEL / WORKBENCH RANGE</figcaption>
-    </figure>
-    <figure class="wb-hero__slide" data-slide>
-      <img src="assets/images/workbanner3.png" alt="Electronics workbench product" width="1639" height="960" loading="lazy">
-      <figcaption class="wb-hero__tag">V STEEL / WORKBENCH RANGE</figcaption>
-    </figure>
-    <div class="wb-hero__ui">
-      <span class="wb-hero__count" data-count>01 / 03</span>
-      <div class="wb-hero__progress is-running" data-progress aria-hidden="true"><span></span></div>
-      <div class="wb-hero__arrows">
-        <button type="button" data-prev aria-label="Previous image">‹</button>
-        <button type="button" data-next aria-label="Next image">›</button>
-      </div>
-    </div>
-  </div>
-  <div class="wb-hero__bottom" aria-hidden="true">
-    <span>ENGINEERED WORKSPACE</span><span>PRECISION / FUNCTION / FORM</span><span>V STEEL</span>
-  </div>
+<section class="hero" aria-label="V STEEL steel workbenches">
+  <div class="hero-img"><img src="assets/images/workbanner1.png" alt="V STEEL steel workbench" fetchpriority="high"></div>
+  <div class="hero-ov" aria-hidden="true"><div class="hero-t big"><span class="hl"><span>Steel</span></span><span class="hl"><span>Workbenches</span></span></div></div>
+  <div class="hero-cap"><div class="wrap"><h1>Engineered for the way you work.</h1><p>Industrial and laboratory furniture solutions designed for demanding workspaces.</p></div></div>
 </section>
 
-<section class="wb-strip" aria-label="Highlights">
-  <div class="wb-container wb-strip__grid" data-rv>
-    <div class="wb-strip__item"><strong>6</strong><span>Workbench ranges for industry, labs and electronics</span></div>
-    <div class="wb-strip__item"><strong>4–8 ft</strong><span>Standard lengths, custom sizes on request</span></div>
-    <div class="wb-strip__item"><strong>ISO</strong><span>Certified manufacturing and design processes</span></div>
-    <div class="wb-strip__item"><strong>Powder-coated</strong><span>Corrosion-resistant, high load-bearing finish</span></div>
-  </div>
-</section>
-
-<section class="wb-showcase" id="wb-solutions" aria-labelledby="wb-industrial-title">
-  <div class="wb-showcase__layout wb-container">
-    <div class="wb-showcase__copy" data-rv>
-      <p class="wb-eyebrow">Industrial Precision Workbenches</p>
-      <h2 id="wb-industrial-title">Steel Workbenches</h2>
-      <p class="wb-showcase__sub">Industrial Precision Workbenches</p>
-      <p class="wb-showcase__desc">Transform your industrial workspace with our meticulously engineered workbenches. Designed for maximum productivity, these robust steel workstations offer unparalleled durability, ergonomic design, and customizable configurations to meet the most demanding manufacturing and technical environments.</p>
-    </div>
-    <figure class="wb-photo wb-showcase__photo" data-rv>
-      <img src="assets/images/workbe4.png" alt="Industrial precision steel workbench" width="832" height="1248" loading="lazy" decoding="async">
-      <figcaption class="wb-photo__label"><span>01</span>Industrial precision</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="wb-showcase wb-showcase--research" aria-labelledby="wb-research-title">
-  <div class="wb-showcase__layout wb-container">
-    <div class="wb-showcase__copy" data-rv>
-      <p class="wb-eyebrow">Advanced Scientific Workspace</p>
-      <h2 id="wb-research-title">Laboratory Research Workbenches</h2>
-      <p class="wb-showcase__desc">Elevate scientific research with our cutting-edge laboratory workbenches. Engineered with precision, these workstations feature chemical-resistant surfaces, anti-static properties, and specialized compartments. Designed to protect sensitive equipment, facilitate complex research, and maintain a sterile, organized scientific environment.</p>
-    </div>
-    <figure class="wb-photo wb-showcase__photo" data-rv>
-      <img src="assets/images/workbe5.png" alt="Laboratory research workbench" width="2509" height="2560" loading="lazy" decoding="async">
-      <figcaption class="wb-photo__label"><span>02</span>Scientific workspace</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="wb-showcase wb-showcase--technical" aria-labelledby="wb-technical-title">
-  <div class="wb-showcase__layout wb-container">
-    <div class="wb-showcase__copy" data-rv>
-      <p class="wb-eyebrow">Specialized Technical Solutions</p>
-      <h2 id="wb-technical-title">Electronics and Assembly Workbenches</h2>
-      <p class="wb-showcase__desc">Revolutionize your electronics and assembly processes with our specialized workbenches. Featuring integrated power outlets, ESD protection, precision tool storage, and ergonomic design, these workstations are engineered to enhance productivity, ensure component safety, and optimize workflow efficiency in high-precision manufacturing environments.</p>
-    </div>
-    <figure class="wb-photo wb-showcase__photo" data-rv>
-      <img src="assets/images/workbe6.png" alt="Electronics and assembly workbench" width="832" height="1248" loading="lazy" decoding="async">
-      <figcaption class="wb-photo__label"><span>03</span>Technical assembly</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="wb-categories" aria-labelledby="wb-categories-title">
-  <div class="wb-container">
-    <header class="wb-categories__heading" data-rv>
-      <div>
-        <p class="wb-eyebrow">Designed around the work</p>
-        <h2 id="wb-categories-title">Comprehensive Steel Workbench Solutions</h2>
-      </div>
-      <p>Vishal Steel Products offers a diverse range of high-performance steel workbenches engineered to meet complex industrial, scientific, and technical workspace requirements. Our workbenches combine precision engineering, durability, and innovative design to provide optimal productivity and efficiency.</p>
-    </header>
-    <div class="wb-category-grid">
-      <article class="wb-category wb-category--01" data-rv tabindex="0">
-        <p class="wb-category__num">01<span> / 06</span></p>
-        <figure class="wb-category__visual"><img src="assets/images/workbe1.png" alt="Industrial precision steel workbench" loading="lazy" decoding="async"></figure>
-        <h3>Industrial Precision Workbenches</h3>
-        <p class="wb-category__text">Robust workstations for demanding manufacturing and technical environments.</p>
-        <ul><li>Heavy-duty steel construction</li><li>Maximum load-bearing capacity</li><li>Ergonomic design</li><li>Customizable configuration</li></ul>
-      </article>
-      <article class="wb-category wb-category--02" data-rv tabindex="0">
-        <p class="wb-category__num">02<span> / 06</span></p>
-        <figure class="wb-category__visual"><img src="assets/images/workbe2.png" alt="Laboratory research workbench" loading="lazy" decoding="async"></figure>
-        <h3>Laboratory Research Workbenches</h3>
-        <p class="wb-category__text">Precision-engineered workstations for scientific and research settings.</p>
-        <ul><li>Chemical-resistant surfaces</li><li>Anti-static properties</li><li>Specialized compartment design</li><li>Sterile environment compatibility</li></ul>
-      </article>
-      <article class="wb-category wb-category--03" data-rv tabindex="0">
-        <p class="wb-category__num">03<span> / 06</span></p>
-        <figure class="wb-category__visual"><img src="assets/images/workbe3.png" alt="Technical assembly workbench" loading="lazy" decoding="async"></figure>
-        <h3>Technical Assembly Workbenches</h3>
-        <p class="wb-category__text">Advanced workstations for precision assembly and technical manufacturing.</p>
-        <ul><li>Integrated power outlets</li><li>ESD protection</li><li>Precision tool storage</li><li>Modular workspace design</li></ul>
-      </article>
-      <article class="wb-category wb-category--04" data-rv tabindex="0">
-        <p class="wb-category__num">04<span> / 06</span></p>
-        <figure class="wb-category__visual"><img src="assets/images/workbe4.png" alt="Electronics assembly workbench" loading="lazy" decoding="async"></figure>
-        <h3>Electronics Assembly Workbenches</h3>
-        <p class="wb-category__text">Specialized workstations for electronics manufacturing and component handling.</p>
-        <ul><li>Static-free surfaces</li><li>Precision alignment features</li><li>Component protection design</li><li>Integrated cable management</li></ul>
-      </article>
-      <article class="wb-category wb-category--05" data-rv tabindex="0">
-        <p class="wb-category__num">05<span> / 06</span></p>
-        <figure class="wb-category__visual"><img src="assets/images/workbe5.png" alt="Medical research workbench" loading="lazy" decoding="async"></figure>
-        <h3>Medical Research Workbenches</h3>
-        <p class="wb-category__text">High-precision workstations for medical research and clinical environments.</p>
-        <ul><li>Antimicrobial surfaces</li><li>Sterile workspace design</li><li>Contamination prevention</li><li>Ergonomic instrument layout</li></ul>
-      </article>
-      <article class="wb-category wb-category--06" data-rv tabindex="0">
-        <p class="wb-category__num">06<span> / 06</span></p>
-        <figure class="wb-category__visual"><img src="assets/images/workbe6.png" alt="Modular workshop workbench" loading="lazy" decoding="async"></figure>
-        <h3>Modular Workshop Workbenches</h3>
-        <p class="wb-category__text">Adaptable workstations for versatile industrial and technical applications.</p>
-        <ul><li>Quick reconfiguration</li><li>Scalable workspace design</li><li>Multi-purpose functionality</li><li>Customizable accessory integration</li></ul>
-      </article>
+<section class="stm" id="wb-solutions">
+  <div class="wrap">
+    <p class="kick" style="color:var(--r)">Vishal Steel Products</p>
+    <h2 class="big" data-split>High-performance steel for serious work.</h2>
+    <div class="sg">
+      <div class="sx"><strong><span data-n="6">6</span></strong><p>Workbench ranges for industry, labs and electronics</p></div>
+      <div class="sx"><strong><span data-n="4">4</span>–<span data-n="8">8</span><em>ft</em></strong><p>Standard lengths, custom sizes on request</p></div>
+      <div class="sx"><strong>ISO</strong><p>Certified manufacturing and design processes</p></div>
+      <div class="sx"><strong style="font-size:clamp(26px,3.2vw,52px);padding-top:.5em">Powder-coated</strong><p>Corrosion-resistant, high load-bearing finish</p></div>
     </div>
   </div>
 </section>
 
-<section class="wb-details" aria-labelledby="wb-details-title">
-  <div class="wb-details__layout wb-container">
-    <div data-rv>
-      <p class="wb-eyebrow">Built with purpose</p>
-      <h2 id="wb-details-title">Product Details</h2>
-      <figure class="wb-photo wb-details__photo">
-        <img src="assets/images/workbe2.png" alt="Workbench construction detail" width="832" height="1248" loading="lazy" decoding="async">
-        <figcaption class="wb-photo__label"><span>Detail</span>Construction</figcaption>
-      </figure>
-    </div>
-    <div class="wb-details__specs" data-rv>
-      <h3>Industrial Workbench Solutions</h3>
-      <dl>
-        <div class="wb-spec"><dt>Construction</dt><dd>Heavy-duty steel frame with reinforced joints and precision-engineered surfaces</dd></div>
-        <div class="wb-spec"><dt>Dimensions</dt><dd>Customizable sizes with standard options ranging from 4ft to 8ft in length</dd></div>
-        <div class="wb-spec"><dt>Features</dt><dd>Integrated storage, adjustable height, modular design, and specialized work surfaces</dd></div>
-        <div class="wb-spec"><dt>Applications</dt><dd>Suitable for manufacturing, assembly, laboratory, and technical workshop environments</dd></div>
-        <div class="wb-spec"><dt>Durability</dt><dd>Powder-coated finish, corrosion-resistant materials, and high load-bearing capacity</dd></div>
-      </dl>
-    </div>
+<section class="chs" id="chs" aria-label="Product capabilities">
+  <article class="ch" data-bg="#202124" data-fg="#F2EEE9">
+    <div class="ch-l"><p class="ch-n">01</p><h2 class="big">Steel Workbenches</h2><p>Industrial, laboratory and electronics workstations.</p><a href="./workbench.html#wb-solutions">Explore <span>→</span></a></div>
+    <div class="ch-r"><figure data-vm><img src="assets/images/workbanner1.png" alt="Steel workbench" loading="lazy"></figure><figure data-vm><img src="assets/images/workbanner3.png" alt="Electronics workbench" loading="lazy"></figure></div>
+  </article>
+  <article class="ch" data-bg="#B51220" data-fg="#ffffff">
+    <div class="ch-l"><p class="ch-n">02</p><h2 class="big">Laboratory Cabinets</h2><p>Cabinetry and technical furniture for lab spaces.</p><a href="./cabinets.html">Explore <span>→</span></a></div>
+    <div class="ch-r"><figure data-vm><img src="assets/images/Laboratory%20and%20Technical%20Cabinets.png" alt="Laboratory cabinets" loading="lazy"></figure><figure data-vm><img src="assets/images/workbe5.png" alt="Laboratory workbench" loading="lazy"></figure></div>
+  </article>
+  <article class="ch" data-bg="#D8CFC5" data-fg="#202124">
+    <div class="ch-l"><p class="ch-n">03</p><h2 class="big">Steel Lockers</h2><p>Storage for shared, staff and changing spaces.</p><a href="./lockers.html">Explore <span>→</span></a></div>
+    <div class="ch-r"><figure data-vm><img src="assets/images/Bright%20Locker%20Showroom%20with%20Plants.png" alt="Steel lockers" loading="lazy"></figure><figure data-vm><img src="assets/images/locker1.png" alt="Red steel lockers" loading="lazy"></figure></div>
+  </article>
+  <article class="ch" data-bg="#202124" data-fg="#F2EEE9">
+    <div class="ch-l"><p class="ch-n">04</p><h2 class="big">Storage Systems</h2><p>Structured storage and organization for demanding environments.</p><a href="./cabinets.html">Explore <span>→</span></a></div>
+    <div class="ch-r"><figure data-vm><img src="assets/images/steel-storage.png" alt="Storage systems" loading="lazy"></figure><figure data-vm><img src="assets/images/fabrication3.png" alt="Steel profiles in storage" loading="lazy"></figure></div>
+  </article>
+  <article class="ch" data-bg="#F2EEE9" data-fg="#202124">
+    <div class="ch-l"><p class="ch-n">05</p><h2 class="big">Industrial Furniture</h2><p>Steel furniture designed for practical work environments.</p><a href="./Industry-Steel-Furniture.html">Explore <span>→</span></a></div>
+    <div class="ch-r"><figure data-vm><img src="assets/images/workbanner2.png" alt="Industrial furniture" loading="lazy"></figure><figure data-vm><img src="assets/images/installation1.png" alt="On-site installation" loading="lazy"></figure></div>
+  </article>
+</section>
+
+<section class="vid" aria-label="Workbench assembly film">
+  <!-- No autoplay / loop: currentTime is driven by scroll -->
+  <video muted playsinline preload="auto" poster="assets/images/workbanner1.png" src="assets/images/workbench-video.mp4" aria-label="Workbench assembly video"></video>
+  <p class="vid-msg" role="status"></p>
+  <div class="vid-top"><div class="wrap"><p class="kick" style="color:#ff6a73">Assembly film</p><h2 class="big">Built, frame by frame.</h2></div></div>
+  <div class="vid-ui"><div class="wrap"><div class="vid-row"><span>Scroll to assemble</span><div class="vid-bar"><i></i></div><span class="vid-pct">0%</span></div></div></div>
+</section>
+
+<section class="rng" aria-labelledby="rng-t">
+  <div class="rng-h"><div class="wrap"><p class="kick" style="color:var(--r)">Workbench ranges</p><h2 class="big" id="rng-t" data-split>Six ways to work.</h2></div></div>
+  <div class="acc">
+    <article class="ap on"><img src="assets/images/workbe1.png" alt="" loading="lazy"><span class="ap-v">01 Industrial Precision</span><div class="ap-c"><b>01</b><h3>Industrial Precision</h3><p>Heavy-duty steel construction, maximum load-bearing capacity, ergonomic design, customizable configuration.</p></div></article>
+    <article class="ap"><img src="assets/images/workbe2.png" alt="" loading="lazy"><span class="ap-v">02 Laboratory Research</span><div class="ap-c"><b>02</b><h3>Laboratory Research</h3><p>Chemical-resistant surfaces, anti-static properties, specialized compartments, sterile environment compatibility.</p></div></article>
+    <article class="ap"><img src="assets/images/workbe3.png" alt="" loading="lazy"><span class="ap-v">03 Technical Assembly</span><div class="ap-c"><b>03</b><h3>Technical Assembly</h3><p>Integrated power outlets, ESD protection, precision tool storage, modular workspace design.</p></div></article>
+    <article class="ap"><img src="assets/images/workbe4.png" alt="" loading="lazy"><span class="ap-v">04 Electronics Assembly</span><div class="ap-c"><b>04</b><h3>Electronics Assembly</h3><p>Static-free surfaces, precision alignment features, component protection, integrated cable management.</p></div></article>
+    <article class="ap"><img src="assets/images/workbe5.png" alt="" loading="lazy"><span class="ap-v">05 Medical Research</span><div class="ap-c"><b>05</b><h3>Medical Research</h3><p>Antimicrobial surfaces, sterile workspace design, contamination prevention, ergonomic instrument layout.</p></div></article>
+    <article class="ap"><img src="assets/images/workbe6.png" alt="" loading="lazy"><span class="ap-v">06 Modular Workshop</span><div class="ap-c"><b>06</b><h3>Modular Workshop</h3><p>Quick reconfiguration, scalable workspace design, multi-purpose functionality, accessory integration.</p></div></article>
   </div>
 </section>
 
-<section class="wb-overview" aria-labelledby="wb-overview-title">
-  <div class="wb-overview__layout wb-container">
-    <figure class="wb-photo" data-rv>
-      <img src="assets/images/workbe3.png" alt="Industrial workbench in use" width="800" height="900" loading="lazy" decoding="async">
-      <figcaption class="wb-photo__label"><span>Overview</span>Workbench in use</figcaption>
-    </figure>
-    <div data-rv>
-      <p class="wb-eyebrow">A platform for precision</p>
-      <h2 id="wb-overview-title">Product Overview</h2>
-      <p>Our industrial workbenches are engineered for maximum efficiency and durability in demanding work environments. Each workbench combines ergonomic design with robust construction to provide a stable, versatile platform for various industrial applications. From precision assembly to heavy manufacturing, our workbenches deliver exceptional performance and reliability.</p>
+<section class="prc" aria-label="From plan to place">
+  <div class="prc-tr">
+    <div class="pp0"><p class="kick" style="color:var(--r)">From plan to place</p><h2 class="big">How it comes together.</h2><p>Five stages take a workspace from idea to installation.</p></div>
+    <div class="pp"><div class="pp-i" data-vm><img src="assets/images/workbe1.png" alt="Design and planning" loading="lazy"></div><div><div class="pp-n"><b>01</b><h3>Design and planning</h3></div><p>Requirements and workspace layout are reviewed before work begins.</p></div></div>
+    <div class="pp"><div class="pp-i" data-vm><img src="assets/images/fabrication3.png" alt="Steel fabrication" loading="lazy"></div><div><div class="pp-n"><b>02</b><h3>Steel fabrication</h3></div><p>Steel is cut, formed and joined into the workbench frame.</p></div></div>
+    <div class="pp"><div class="pp-i" data-vm><img src="assets/images/workbe3.png" alt="Assembly and finishing" loading="lazy"></div><div><div class="pp-n"><b>03</b><h3>Assembly and finishing</h3></div><p>Components are assembled and given a powder-coated finish.</p></div></div>
+    <div class="pp"><div class="pp-i" data-vm><img src="assets/images/workbe5.png" alt="Quality inspection" loading="lazy"></div><div><div class="pp-n"><b>04</b><h3>Quality inspection</h3></div><p>Each unit is inspected before dispatch.</p></div></div>
+    <div class="pp"><div class="pp-i" data-vm><img src="assets/images/installation1.png" alt="Final installation" loading="lazy"></div><div><div class="pp-n"><b>05</b><h3>Final installation</h3></div><p>Workbenches are delivered and installed at your site.</p></div></div>
+  </div>
+</section>
+
+<section class="cta" id="contact" aria-labelledby="cta-t">
+  <div class="wrap cta-in">
+    <p class="kick">V STEEL / Get in touch</p>
+    <h2 class="big" id="cta-t">Let's build a better workspace.</h2>
+    <p class="s">Discuss your laboratory furniture and industrial storage requirements with V STEEL.</p>
+    <div class="acts">
+      <a class="btn" data-mag href="./contact.html">Enquire Now <span aria-hidden="true">↗</span></a>
+      <!-- Replace 91XXXXXXXXXX with the real WhatsApp number -->
+      <a class="btn gh" data-mag href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
     </div>
   </div>
+  <div class="cta-top" aria-hidden="true"><div class="wrap"><p class="kick">V STEEL / Get in touch</p><div class="big" style="font-size:clamp(46px,10.5vw,175px);max-width:10ch">Let's build a better workspace.</div></div></div>
 </section>
-
-<section class="wb-premium" aria-labelledby="wb-premium-title">
-  <div class="wb-premium__layout wb-container">
-    <div data-rv>
-      <p class="wb-eyebrow">Precision workspace / V STEEL</p>
-      <h2 id="wb-premium-title">Premium Industrial Steel Workbenches</h2>
-      <p>Engineered for maximum productivity and precision, our steel workbenches provide robust workspace solutions for manufacturing, research, technical, and industrial environments. Designed to optimize workflow, enhance efficiency, and support complex technical operations.</p>
-    </div>
-    <figure class="wb-photo" data-rv>
-      <img src="assets/images/workbe4.png" alt="Premium industrial steel workbench" width="832" height="1248" loading="lazy" decoding="async">
-      <figcaption class="wb-photo__label"><span>Workspace</span>Industrial steel</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="wb-features" aria-labelledby="wb-features-title">
-  <div class="wb-features__layout wb-container">
-    <div class="wb-features__copy" data-rv>
-      <p class="wb-eyebrow">Technical specification</p>
-      <h2 id="wb-features-title">Key Features &amp; Specifications</h2>
-      <p>Our industrial steel workbenches offer:</p>
-      <ul class="wb-feature-list">
-        <li>High-grade steel construction with superior structural integrity</li>
-        <li>Ergonomic design for optimal workspace comfort and efficiency</li>
-        <li>Multiple configuration options to suit diverse industrial requirements</li>
-        <li>Precision-engineered surfaces for specialized technical applications</li>
-        <li>Modular and adaptable workspace solutions</li>
-      </ul>
-    </div>
-    <figure class="wb-photo" data-rv>
-      <img src="assets/images/workbe5.png" alt="Workbench technical features" width="2509" height="2560" loading="lazy" decoding="async">
-      <figcaption class="wb-photo__label"><span>Detail</span>Technical features</figcaption>
-    </figure>
-  </div>
-</section>
-
-<section class="wb-why" aria-labelledby="wb-why-title">
-  <div class="wb-container">
-    <div class="wb-why__copy">
-      <div data-rv>
-        <p class="wb-eyebrow">The V STEEL approach</p>
-        <h2 id="wb-why-title">Why Choose Vishal Steel Workbenches?</h2>
-        <p>We stand out through:</p>
-      </div>
-      <ol class="wb-why-list">
-        <li data-rv><span>01</span><p>Advanced engineering with stringent quality control</p></li>
-        <li data-rv><span>02</span><p>Customizable solutions tailored to specific industry needs</p></li>
-        <li data-rv><span>03</span><p>Competitive pricing without compromising on precision</p></li>
-        <li data-rv><span>04</span><p>Comprehensive technical support and workspace consultation</p></li>
-        <li data-rv><span>05</span><p>ISO-certified manufacturing and design processes</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="wb-cta" aria-labelledby="wb-cta-title">
-  <div class="wb-container">
-    <p class="wb-eyebrow">V STEEL / Industrial workspace</p>
-    <h2 id="wb-cta-title">Need a Workbench for Your Industry?</h2>
-    <!-- Replace 91XXXXXXXXXX with the real WhatsApp number -->
-    <a class="wb-cta__button" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp Enquiry <span aria-hidden="true">↗</span></a>
-  </div>
-</section>
-
 </main>
-
 <div id="footer-placeholder"></div>
+
 <script>
-/* V STEEL — Workbench page interactions (no GSAP needed) */
-(() => {
-  const root = document.querySelector(".wb-page");
-  if (!root) return;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.addEventListener('load',()=>{
+if(window.__vsWb)return;window.__vsWb=1;
+const root=document.querySelector('.wb'),H=document.documentElement,nav=document.getElementById('navbar-placeholder');
+if(!root)return;
+if(!window.gsap||!window.ScrollTrigger){H.classList.remove('js');console.warn('GSAP failed to load');return}
+gsap.registerPlugin(ScrollTrigger);
+const q=(s,c=root)=>[...c.querySelectorAll(s)];
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const hh=()=>Math.round(nav?nav.getBoundingClientRect().height:0);
+const setH=()=>H.style.setProperty('--hh',hh()+'px');setH();
+if(nav&&window.ResizeObserver)new ResizeObserver(()=>{setH();ScrollTrigger.refresh()}).observe(nav);
+const top=()=>`top top+=${hh()}`;
 
-  /* Scroll progress bar */
-  const bar = document.createElement("div");
-  bar.className = "wb-scroll-progress";
-  bar.setAttribute("aria-hidden", "true");
-  bar.innerHTML = "<span></span>";
-  document.body.appendChild(bar);
-  const fill = bar.firstElementChild;
-  const updateBar = () => {
-    const max = document.documentElement.scrollHeight - innerHeight;
-    fill.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
-  };
-  addEventListener("scroll", updateBar, { passive: true });
-  addEventListener("resize", updateBar);
-  updateBar();
+/* video: never autoplay */
+const vid=q('.vid video')[0],msg=q('.vid-msg')[0];
+vid.autoplay=false;vid.loop=false;vid.pause();
+vid.addEventListener('error',()=>{msg.textContent='Assembly video could not be loaded.';console.error('workbench-video failed:',vid.src)});
+const count=el=>{const n=+el.dataset.n,o={v:0};gsap.to(o,{v:n,duration:1.5,ease:'power2.out',onUpdate:()=>el.textContent=Math.round(o.v)})};
+q('.ap').forEach((p,i)=>{const on=()=>{q('.ap').forEach(x=>x.classList.toggle('on',x===p))};p.addEventListener('click',on);if(fine)p.addEventListener('pointerenter',on)});
+if(rm){H.classList.remove('js');vid.controls=true;return}
 
-  /* Hero slider */
-  const stage = root.querySelector("[data-hero]");
-  const slides = [...root.querySelectorAll("[data-slide]")];
-  const count = root.querySelector("[data-count]");
-  const prog = root.querySelector("[data-progress]");
-  let index = 0, timer = 0, paused = false;
+/* smooth scroll */
+let lenis=null;
+if(window.Lenis){lenis=new Lenis({lerp:.085});lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+q('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t&&lenis){e.preventDefault();lenis.scrollTo(t,{offset:-hh()})}}));
 
-  const restartProgress = () => {
-    if (!prog) return;
-    prog.classList.remove("is-running");
-    void prog.offsetWidth;
-    if (!reduced && !paused) prog.classList.add("is-running");
-  };
-  const show = (i) => {
-    index = (i + slides.length) % slides.length;
-    slides.forEach((s, n) => {
-      s.classList.toggle("is-active", n === index);
-      s.setAttribute("aria-hidden", String(n !== index));
-    });
-    if (count) count.textContent = `${String(index + 1).padStart(2, "0")} / ${String(slides.length).padStart(2, "0")}`;
-    restartProgress();
-  };
-  const schedule = () => {
-    clearTimeout(timer);
-    if (reduced || paused || slides.length < 2) return;
-    timer = setTimeout(() => { show(index + 1); schedule(); }, 4800);
-  };
-  const move = (step) => { show(index + step); schedule(); };
+/* text reveals (below the fold) */
+q('[data-split]').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w"><span>${w}</span></span>`).join(' ')});
+gsap.set(q('.w>span'),{yPercent:120});
+q('[data-split]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 88%',once:true,onEnter:()=>gsap.to(q('.w>span',el),{yPercent:0,duration:1.1,stagger:.07,ease:'power4.out'})}));
+q('[data-n]').forEach(el=>ScrollTrigger.create({trigger:el,start:'top 90%',once:true,onEnter:()=>count(el)}));
 
-  root.querySelector("[data-prev]")?.addEventListener("click", () => move(-1));
-  root.querySelector("[data-next]")?.addEventListener("click", () => move(1));
-  if (stage && slides.length > 1) {
-    const pause = () => { paused = true; clearTimeout(timer); prog?.classList.remove("is-running"); };
-    const resume = () => { paused = false; restartProgress(); schedule(); };
-    stage.addEventListener("pointerenter", pause);
-    stage.addEventListener("pointerleave", resume);
-    stage.addEventListener("focusin", pause);
-    stage.addEventListener("focusout", (e) => { if (!stage.contains(e.relatedTarget)) resume(); });
-    let startX = 0;
-    stage.addEventListener("touchstart", (e) => { startX = e.changedTouches[0].clientX; }, { passive: true });
-    stage.addEventListener("touchend", (e) => {
-      const d = e.changedTouches[0].clientX - startX;
-      if (Math.abs(d) > 45) move(d < 0 ? 1 : -1);
-    }, { passive: true });
-  }
-  show(0);
-  schedule();
+/* hero: headline window zooms open */
+{const ov=q('.hero-ov')[0],cap=q('.hero-cap')[0],img=q('.hero-img img')[0];
+ gsap.timeline({scrollTrigger:{trigger:'.hero',start:top,end:()=>`+=${innerHeight*1.1}`,pin:true,scrub:.6,invalidateOnRefresh:true}})
+  .fromTo(img,{scale:1.25},{scale:1,ease:'none',duration:1},0)
+  .fromTo(ov,{scale:1},{scale:2.6,ease:'power2.in',duration:1},0)
+  .to(ov,{opacity:0,ease:'none',duration:.4},.6)
+  .to(cap,{color:'#fff',ease:'none',duration:.3},.4)}
 
-  /* Typing effect */
-  const target = root.querySelector("[data-typing]");
-  const terms = ["Industrial Workbenches", "Laboratory Workbenches", "Research Workbenches",
-    "Electronics Workbenches", "Assembly Workbenches", "Technical Workstations", "Modular Workbenches"];
-  if (target) {
-    target.textContent = terms[0];
-    if (!reduced) {
-      let w = 0, c = terms[0].length, deleting = true;
-      const tick = () => {
-        if (deleting) {
-          c--;
-          target.textContent = terms[w].slice(0, c);
-          if (c === 0) { w = (w + 1) % terms.length; deleting = false; return setTimeout(tick, 230); }
-          return setTimeout(tick, 42);
-        }
-        c++;
-        target.textContent = terms[w].slice(0, c);
-        if (c === terms[w].length) { deleting = true; return setTimeout(tick, 1150); }
-        setTimeout(tick, 62);
-      };
-      setTimeout(tick, 1500);
-    }
-  }
+/* chapters: page colour morphs per product, photos reveal + drift */
+{const chs=q('.chs')[0];
+ q('.ch').forEach(ch=>{
+  const to=()=>gsap.to(chs,{backgroundColor:ch.dataset.bg,color:ch.dataset.fg,duration:.7,ease:'power2.out',overwrite:true});
+  ScrollTrigger.create({trigger:ch,start:'top 55%',end:'bottom 55%',onEnter:to,onEnterBack:to});
+  q('figure',ch).forEach(f=>{
+   gsap.fromTo(f,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.3,ease:'expo.out',scrollTrigger:{trigger:f,start:'top 88%',once:true}});
+   gsap.fromTo(q('img',f)[0],{yPercent:-9},{yPercent:9,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})})})}
 
-  /* Scroll reveal: one system (IntersectionObserver + CSS) */
-  if (!reduced && "IntersectionObserver" in window) {
-    root.classList.add("wb-js");
-    const items = [...root.querySelectorAll("[data-rv]")];
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add("is-in");
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
-    items.forEach((el, i) => {
-      if (el.parentElement?.classList.contains("wb-category-grid") || el.matches("li")) {
-        el.style.transitionDelay = `${(i % 3) * 80}ms`;
-      }
-      io.observe(el);
-    });
-  }
-})();
+/* scroll-scrubbed video + opening frame */
+{const pct=q('.vid-pct')[0],bar=q('.vid-bar i')[0];
+ let target=0,cur=0,raf=0,blobTried=false;
+ const tick=()=>{raf=requestAnimationFrame(tick);if(!vid.duration||vid.seeking||vid.readyState<2)return;
+  cur+=(target-cur)*.2;if(Math.abs(cur-vid.currentTime)>.035)vid.currentTime=cur};
+ const ensureSeekable=async()=>{
+  if(blobTried||!vid.duration)return;
+  const s=vid.seekable;if(s.length&&s.end(s.length-1)>=vid.duration-.05)return;
+  blobTried=true;
+  try{const r=await fetch(vid.currentSrc);if(!r.ok)throw 0;vid.src=URL.createObjectURL(await r.blob());vid.load()}catch(e){console.error('Could not prepare video for seeking')}};
+ vid.addEventListener('loadedmetadata',()=>{vid.currentTime=0;ensureSeekable();ScrollTrigger.refresh()});
+ ScrollTrigger.create({trigger:'.vid',start:top,end:()=>`+=${Math.max(innerHeight*3,(vid.duration||8)*260)}`,pin:true,scrub:true,invalidateOnRefresh:true,
+  onToggle:s=>{cancelAnimationFrame(raf);if(s.isActive)tick()},
+  onUpdate:s=>{
+   target=Math.max(0,(vid.duration||0)*s.progress-.04);
+   const p=Math.min(1,s.progress/.22),e=1-Math.pow(1-p,3);
+   vid.style.clipPath=`inset(${16*(1-e)}% ${24*(1-e)}% ${16*(1-e)}% ${24*(1-e)}%)`;
+   pct.textContent=Math.round(s.progress*100)+'%';bar.style.transform=`scaleX(${s.progress})`}})}
+
+/* process: horizontal journey (desktop) */
+gsap.matchMedia().add('(min-width:861px)',()=>{
+  const tr=q('.prc-tr')[0],dist=()=>Math.max(0,tr.scrollWidth-innerWidth+40);
+  gsap.to(tr,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'.prc',start:top,end:()=>`+=${dist()}`,pin:true,scrub:true,invalidateOnRefresh:true}});
+});
+
+/* contact: spotlight follows the cursor */
+if(fine){
+  const cta=q('.cta')[0],top2=q('.cta-top')[0];
+  cta.addEventListener('pointermove',e=>{const b=cta.getBoundingClientRect();gsap.to(top2,{'--mx':(e.clientX-b.left)+'px','--my':(e.clientY-b.top)+'px',duration:.5,ease:'power3'})});
+}else{q('.cta-top')[0].style.display='none'}
+
+/* View More (image containers only, fine pointers) */
+if(fine)q('[data-vm]').forEach(c=>{
+  const v=document.createElement('span');v.className='vm';v.textContent='VIEW MORE';c.appendChild(v);
+  gsap.set(v,{xPercent:-50,yPercent:-50,scale:0});
+  const qx=gsap.quickTo(v,'x',{duration:.5,ease:'power3'}),qy=gsap.quickTo(v,'y',{duration:.5,ease:'power3'});
+  c.addEventListener('pointerenter',e=>{const b=c.getBoundingClientRect();gsap.set(v,{x:e.clientX-b.left,y:e.clientY-b.top});gsap.to(v,{scale:1,duration:.4,ease:'power3.out'})});
+  c.addEventListener('pointermove',e=>{const b=c.getBoundingClientRect();qx(e.clientX-b.left);qy(e.clientY-b.top)});
+  c.addEventListener('pointerleave',()=>gsap.to(v,{scale:0,duration:.3,ease:'power3.in'}));
+});
+
+/* magnetic buttons */
+if(fine)q('[data-mag]').forEach(b=>{
+  const x=gsap.quickTo(b,'x',{duration:.5,ease:'power3'}),y=gsap.quickTo(b,'y',{duration:.5,ease:'power3'});
+  b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();x((e.clientX-r.left-r.width/2)*.3);y((e.clientY-r.top-r.height/2)*.4)});
+  b.addEventListener('pointerleave',()=>{x(0);y(0)});
+});
+});
 </script>
 </body>
 </html>

@@ -455,9 +455,93 @@
     .vs-footer .vs-footer-main { grid-template-columns: 1fr !important; }
     .vs-footer .vs-footer-column { grid-column: 1 / -1 !important; }
   }
+
+  /* FULL-FOOTER VIDEO BACKGROUND */
+  .vs-footer {
+    background: #111315 !important;
+    color: #fff !important;
+  }
+  .vs-footer .vs-footer-video {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 55%;
+    pointer-events: none;
+  }
+  .vs-footer::after {
+    z-index: -1;
+    opacity: 1;
+    background-image:
+      linear-gradient(110deg, rgba(12,14,16,.91), rgba(12,14,16,.78) 52%, rgba(12,14,16,.88)),
+      linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px);
+    background-size: cover, 52px 52px, 52px 52px;
+    mask-image: none;
+  }
+  .vs-footer .vs-footer-top,
+  .vs-footer .vs-footer-main {
+    position: relative;
+    z-index: 1;
+  }
+  .vs-footer .vs-footer-top { border-bottom-color: rgba(255,255,255,.22); }
+  .vs-footer .vs-footer-top h2,
+  .vs-footer .vs-footer-column h2,
+  .vs-footer .vs-footer-newsletter h2,
+  .vs-footer .vs-footer-column a,
+  .vs-footer .vs-footer-company > p,
+  .vs-footer .vs-newsletter-note {
+    color: #fff !important;
+  }
+  .vs-footer .vs-footer-top__eyebrow,
+  .vs-footer .vs-footer-top h2 span { color: #ff5965 !important; }
+  .vs-footer .vs-footer-column a:hover { color: #ff7a83 !important; }
+  .vs-footer .vs-social-links a {
+    color: #fff !important;
+    border-color: rgba(255,255,255,.42) !important;
+  }
+  .vs-footer .vs-social-links a:hover {
+    color: #fff !important;
+    background: #B51220;
+    border-color: #B51220 !important;
+  }
+  .vs-footer .vs-newsletter-form {
+    border-color: rgba(255,255,255,.42) !important;
+    background: rgba(255,255,255,.10) !important;
+  }
+  .vs-footer .vs-newsletter-form:focus-within {
+    background: rgba(255,255,255,.16) !important;
+    border-color: #ff5965 !important;
+  }
+  .vs-footer .vs-newsletter-form input { color: #fff !important; }
+  .vs-footer .vs-newsletter-form input::placeholder { color: rgba(255,255,255,.72) !important; }
+  .vs-footer .vs-footer-bottom {
+    position: relative;
+    z-index: 1;
+    background: rgba(8,10,12,.72);
+    border-top-color: rgba(255,255,255,.2);
+  }
+  .vs-footer .vs-footer-bottom p,
+  .vs-footer .vs-legal-links a { color: #fff; }
+  @media (max-width: 640px) {
+    .vs-footer .vs-footer-video { object-position: center; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .vs-footer .vs-footer-video { display: none; }
+  }
+
 </style>
 
 <footer class="vs-footer">
+  <!-- Background video: add your industrial footage at assets/videos/footer-industrial.mp4 -->
+  <video class="vs-footer-video" autoplay muted loop playsinline preload="metadata"
+         poster="assets/images/fabrication3.png" aria-hidden="true" tabindex="-1">
+    <source src="assets/images/footervideo.mp4" type="video/mp4">
+  </video>
+
 
 
   <div class="vs-footer-main">

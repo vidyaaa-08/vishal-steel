@@ -101,7 +101,7 @@
       header.querySelectorAll("[data-vs-dropdown]")
     );
 
-    const mobileQuery = window.matchMedia("(max-width: 1100px)");
+    const mobileQuery = window.matchMedia("(max-width: 1024px)");
 
     function closeDropdowns(except = null) {
       dropdowns.forEach((dropdown) => {
@@ -124,6 +124,8 @@
 
       menuToggle.setAttribute("aria-expanded", "false");
       menuToggle.setAttribute("aria-label", "Open navigation menu");
+      document.documentElement.classList.remove("vs-navigation-open");
+      document.body.classList.remove("vs-navigation-open");
 
       closeDropdowns();
     }
@@ -140,6 +142,14 @@
       menuToggle.setAttribute(
         "aria-label",
         isOpen ? "Open navigation menu" : "Close navigation menu"
+      );
+      document.documentElement.classList.toggle(
+        "vs-navigation-open",
+        !isOpen && mobileQuery.matches
+      );
+      document.body.classList.toggle(
+        "vs-navigation-open",
+        !isOpen && mobileQuery.matches
       );
 
       if (isOpen) {
@@ -188,17 +198,29 @@
     document.addEventListener("click", (event) => {
       if (!header.contains(event.target)) {
         closeDropdowns();
+      }
 
-        if (mobileQuery.matches) {
-          closeNavigation();
-        }
+      if (
+        mobileQuery.matches &&
+        navigation.classList.contains("is-open") &&
+        !navigation.contains(event.target) &&
+        !menuToggle.contains(event.target)
+      ) {
+        closeNavigation();
       }
     });
 
     /* Escape key support */
 
-    header.addEventListener("keydown", (event) => {
+    document.addEventListener("keydown", (event) => {
       if (event.key === "Escape") {
+        if (
+          !header.contains(event.target) &&
+          !(mobileQuery.matches && navigation.classList.contains("is-open"))
+        ) {
+          return;
+        }
+
         closeNavigation();
         menuToggle.focus();
       }
