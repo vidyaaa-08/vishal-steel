@@ -1,2048 +1,628 @@
 <!doctype html>
 <html lang="en" class="vs-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Multi-material manufacturing solutions in steel, metal and wood from Vishal Steel Products.">
-  <meta name="theme-color" content="#202124">
-  <title>Custom Fabrication &amp; Manufacturing | V STEEL</title>
-  
-  
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./includes.js" defer></script>
-  <style>
-    :root {
-      color-scheme: light;
-      --cf-red: #6b6d72;
-      --cf-dark-red: #202124;
-      --cf-charcoal: #202124;
-      --cf-white: #fff;
-      --cf-grey: #f5f5f5;
-      --cf-muted: #696b6f;
-      --cf-line: rgba(32, 33, 36, 0.15);
-      --cf-gutter: clamp(22px, 6vw, 94px);
-    }
-
-    html {
-      scroll-behavior: smooth;
-      scroll-padding-top: 100px;
-    }
-
-    body.cf-page {
-      margin: 0;
-      overflow-x: clip;
-      background: var(--cf-white);
-      color: var(--cf-charcoal);
-      font-family: Arial, Helvetica, sans-serif;
-    }
-
-    .cf-page *,
-    .cf-page *::before,
-    .cf-page *::after {
-      box-sizing: border-box;
-    }
-
-
-
-    .cf-main {
-      overflow: clip;
-    }
-
-    .cf-eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      margin: 0 0 22px;
-      color: var(--cf-red);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.19em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    .cf-eyebrow::before {
-      width: 31px;
-      height: 1px;
-      flex: 0 0 auto;
-      background: currentColor;
-      content: "";
-    }
-
-    .cf-section-title {
-      max-width: 1000px;
-      margin: 0;
-      font-size: clamp(2.5rem, 5.6vw, 5.8rem);
-      font-weight: 750;
-      letter-spacing: -0.08em;
-      line-height: 0.96;
-      text-wrap: balance;
-    }
-
-    .cf-section-copy {
-      max-width: 720px;
-      margin: 24px 0 0;
-      color: var(--cf-muted);
-      font-size: clamp(14px, 1.15vw, 16px);
-      line-height: 1.85;
-    }
-
-    .cf-button {
-      display: inline-flex;
-      min-height: 52px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 0 19px;
-      border: 1px solid var(--cf-charcoal);
-      background: var(--cf-charcoal);
-      color: #fff !important;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.045em;
-      text-decoration: none;
-      transition: background-color 240ms ease, border-color 240ms ease, color 240ms ease, transform 240ms ease;
-    }
-
-    .cf-button span {
-      font-size: 17px;
-      font-weight: 400;
-      transition: transform 240ms ease;
-    }
-
-    .cf-button:hover {
-      transform: translateY(-2px);
-      border-color: var(--cf-red);
-      background: var(--cf-red);
-    }
-
-    .cf-button:hover span {
-      transform: translate(2px, -2px);
-    }
-
-    .cf-button--red {
-      border-color: var(--cf-red);
-      background: var(--cf-red);
-    }
-
-    .cf-button--red:hover {
-      border-color: var(--cf-dark-red);
-      background: var(--cf-dark-red);
-    }
-
-    .cf-text-link {
-      display: inline-flex;
-      min-height: 42px;
-      align-items: center;
-      gap: 17px;
-      color: var(--cf-charcoal);
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.045em;
-      text-decoration: none;
-    }
-
-    .cf-text-link span {
-      display: inline-grid;
-      width: 27px;
-      height: 27px;
-      place-items: center;
-      border: 1px solid rgba(32, 33, 36, 0.26);
-      border-radius: 50%;
-      color: var(--cf-red);
-      font-size: 15px;
-      transition: color 220ms ease, background-color 220ms ease, border-color 220ms ease, transform 220ms ease;
-    }
-
-    .cf-text-link:hover span {
-      transform: translate(2px, -2px);
-      border-color: var(--cf-red);
-      background: var(--cf-red);
-      color: #fff;
-    }
-
-    :focus-visible {
-      outline: 3px solid rgba(181, 18, 32, 0.75);
-      outline-offset: 4px;
-    }
-
-    .cf-hero {
-      position: relative;
-      display: grid;
-      min-height: min(850px, calc(100svh - 88px));
-      grid-template-columns: minmax(0, 0.96fr) minmax(0, 1.04fr);
-      align-items: center;
-      gap: clamp(36px, 6vw, 90px);
-      padding: clamp(55px, 8vw, 112px) var(--cf-gutter) clamp(68px, 9vw, 122px);
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 2% 5%, rgba(181, 18, 32, 0.24), transparent 38%),
-        radial-gradient(ellipse at 78% 72%, rgba(181, 18, 32, 0.1), transparent 36%),
-        var(--cf-charcoal);
-      color: #fff;
-      isolation: isolate;
-    }
-
-    .cf-hero::before {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: repeating-linear-gradient(90deg, transparent 0, transparent 115px, rgba(255, 255, 255, 0.022) 116px, transparent 117px);
-      content: "";
-      pointer-events: none;
-    }
-
-    .cf-hero__copy {
-      position: relative;
-      z-index: 2;
-      max-width: 740px;
-    }
-
-    .cf-hero .cf-eyebrow {
-      color: #B51220;
-    }
-
-    .cf-hero__title {
-      max-width: 790px;
-      margin: 0;
-      font-size: clamp(3.2rem, 6.4vw, 7.2rem);
-      font-weight: 760;
-      letter-spacing: -0.09em;
-      line-height: 0.91;
-      text-wrap: balance;
-    }
-
-    .cf-hero__title-line {
-      display: block;
-      overflow: hidden;
-      padding: 0.035em 0.04em 0.105em 0;
-    }
-
-    .cf-hero__title-line:last-child {
-      color: #B51220;
-    }
-
-    .cf-hero__title-line span {
-      display: block;
-    }
-
-    .cf-hero__description {
-      max-width: 650px;
-      margin: 27px 0 0;
-      color: rgba(255, 255, 255, 0.76);
-      font-size: clamp(14px, 1.25vw, 17px);
-      line-height: 1.8;
-    }
-
-    .cf-hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 13px;
-      margin-top: 32px;
-    }
-
-    .cf-hero__call {
-      display: inline-flex;
-      min-height: 52px;
-      flex-direction: column;
-      justify-content: center;
-      gap: 4px;
-      padding: 0 5px 0 11px;
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      text-decoration: none;
-    }
-
-    .cf-hero__call small {
-      color: rgba(255, 255, 255, 0.58);
-      font-size: 9px;
-      font-weight: 400;
-      letter-spacing: 0.08em;
-    }
-
-    .cf-hero__visual-wrap {
-      position: relative;
-      min-width: 0;
-      perspective: 1300px;
-    }
-
-    .cf-hero__visual {
-      position: relative;
-      min-height: 520px;
-      aspect-ratio: 0.94 / 1;
-      margin: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 67% 26%, rgba(181, 18, 32, 0.4), transparent 22%),
-        radial-gradient(ellipse at 50% 70%, rgba(181, 18, 32, 0.45), transparent 46%),
-        linear-gradient(143deg, #202124, #111214 62%, #242629);
-      box-shadow: 0 36px 100px rgba(0, 0, 0, 0.4);
-      isolation: isolate;
-      transform-style: preserve-3d;
-    }
-
-    .cf-hero__visual::before,
-    .cf-media::before {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      background:
-        linear-gradient(120deg, transparent 0 43%, rgba(255, 255, 255, 0.11) 43.1%, transparent 43.4%),
-        repeating-linear-gradient(0deg, transparent 0 47px, rgba(255, 255, 255, 0.07) 48px, transparent 49px),
-        repeating-linear-gradient(90deg, transparent 0 47px, rgba(255, 255, 255, 0.07) 48px, transparent 49px);
-      content: "";
-      opacity: 0.48;
-      pointer-events: none;
-    }
-
-    .cf-hero__visual::after {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background:
-        linear-gradient(180deg, transparent 52%, rgba(12, 13, 15, 0.62)),
-        radial-gradient(ellipse at 50% 50%, transparent 35%, rgba(0, 0, 0, 0.18));
-      content: "";
-      pointer-events: none;
-    }
-
-    .cf-hero__visual-frame {
-      position: absolute;
-      z-index: 3;
-      inset: 18px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      pointer-events: none;
-    }
-
-    .cf-hero__visual-frame::before,
-    .cf-hero__visual-frame::after {
-      position: absolute;
-      width: 44px;
-      height: 44px;
-      border-color: rgba(181, 18, 32, 0.9);
-      border-style: solid;
-      content: "";
-    }
-
-    .cf-hero__visual-frame::before {
-      top: -1px;
-      left: -1px;
-      border-width: 1px 0 0 1px;
-    }
-
-    .cf-hero__visual-frame::after {
-      right: -1px;
-      bottom: -1px;
-      border-width: 0 1px 1px 0;
-    }
-
-    .cf-hero__visual-label {
-      position: absolute;
-      right: 38px;
-      bottom: 34px;
-      left: 38px;
-      z-index: 4;
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 18px;
-      color: #fff;
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.17em;
-      text-transform: uppercase;
-    }
-
-    .cf-hero__visual-label span:last-child {
-      color: #B51220;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-    }
-
-    .cf-hero__scroll {
-      position: absolute;
-      right: var(--cf-gutter);
-      bottom: 29px;
-      display: inline-flex;
-      align-items: center;
-      gap: 12px;
-      color: rgba(255, 255, 255, 0.62);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.16em;
-      text-decoration: none;
-      text-transform: uppercase;
-    }
-
-    .cf-hero__scroll span {
-      width: 34px;
-      height: 1px;
-      background: #B51220;
-      transform-origin: left center;
-      animation: cf-scroll-pulse 1.8s ease-in-out infinite;
-    }
-
-    @keyframes cf-scroll-pulse {
-      0%, 100% { transform: scaleX(0.35); opacity: 0.45; }
-      55% { transform: scaleX(1); opacity: 1; }
-    }
-
-    .cf-service-menu {
-      padding: 0 var(--cf-gutter);
-      background: var(--cf-grey);
-    }
-
-    .cf-service-menu__grid {
-      display: grid;
-      max-width: 1680px;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      margin: 0 auto;
-      border-right: 1px solid rgba(32, 33, 36, 0.13);
-      border-left: 1px solid rgba(32, 33, 36, 0.13);
-    }
-
-    .cf-service {
-      position: relative;
-      display: flex;
-      min-height: 275px;
-      flex-direction: column;
-      align-items: flex-start;
-      padding: 34px clamp(18px, 2.2vw, 32px) 28px;
-      border-right: 1px solid rgba(32, 33, 36, 0.13);
-      color: var(--cf-charcoal);
-      text-decoration: none;
-      transition: background-color 300ms ease, color 300ms ease, transform 300ms ease;
-    }
-
-    .cf-service:last-child {
-      border-right: 0;
-    }
-
-    .cf-service::before {
-      position: absolute;
-      top: 0;
-      right: 100%;
-      left: 0;
-      height: 2px;
-      background: var(--cf-red);
-      content: "";
-      transition: right 350ms ease;
-    }
-
-    .cf-service:hover {
-      transform: translateY(-5px);
-      background: #fff;
-    }
-
-    .cf-service:hover::before {
-      right: 0;
-    }
-
-    .cf-service__number {
-      margin-bottom: 32px;
-      color: var(--cf-red);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.14em;
-    }
-
-    .cf-service__title {
-      max-width: 245px;
-      margin: 0;
-      font-size: clamp(18px, 1.65vw, 24px);
-      font-weight: 700;
-      letter-spacing: -0.045em;
-      line-height: 1.08;
-    }
-
-    .cf-service__description {
-      margin: 14px 0 0;
-      color: var(--cf-muted);
-      font-size: 12px;
-      line-height: 1.7;
-    }
-
-    .cf-service__arrow {
-      margin-top: auto;
-      padding-top: 20px;
-      color: var(--cf-red);
-      font-size: 17px;
-      transition: transform 240ms ease;
-    }
-
-    .cf-service:hover .cf-service__arrow {
-      transform: translate(3px, -3px);
-    }
-
-    .cf-expertise-intro {
-      display: grid;
-      grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
-      align-items: end;
-      gap: clamp(36px, 8vw, 120px);
-      padding: clamp(94px, 12vw, 170px) var(--cf-gutter) clamp(68px, 8vw, 110px);
-      background: #fff;
-    }
-
-    .cf-expertise-intro__heading {
-      max-width: 760px;
-    }
-
-    .cf-expertise-intro__copy {
-      max-width: 660px;
-      padding-bottom: 4px;
-    }
-
-    .cf-expertise-intro__copy p {
-      margin: 0;
-      color: var(--cf-muted);
-      font-size: clamp(14px, 1.15vw, 16px);
-      line-height: 1.85;
-    }
-
-    .cf-expertise-intro__copy .cf-text-link {
-      margin-top: 20px;
-    }
-
-    .cf-manufacturing-note {
-      position: relative;
-      display: grid;
-      min-height: 390px;
-      grid-template-columns: minmax(0, 1.1fr) minmax(240px, 0.9fr);
-      align-items: center;
-      gap: 45px;
-      padding: clamp(52px, 7vw, 100px) var(--cf-gutter);
-      overflow: hidden;
-      background: var(--cf-charcoal);
-      color: #fff;
-      isolation: isolate;
-    }
-
-    .cf-manufacturing-note::before {
-      position: absolute;
-      top: -40%;
-      right: -5%;
-      z-index: -1;
-      width: min(65vw, 820px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      border-radius: 50%;
-      box-shadow: 0 0 0 42px rgba(255, 255, 255, 0.018), 0 0 0 84px rgba(181, 18, 32, 0.065);
-      content: "";
-    }
-
-    .cf-manufacturing-note .cf-eyebrow {
-      color: #B51220;
-    }
-
-    .cf-manufacturing-note h2 {
-      max-width: 780px;
-      margin: 0;
-      font-size: clamp(2.6rem, 5.8vw, 5.5rem);
-      font-weight: 750;
-      letter-spacing: -0.08em;
-      line-height: 0.97;
-      text-wrap: balance;
-    }
-
-    .cf-manufacturing-note__copy p {
-      max-width: 650px;
-      margin: 0;
-      color: rgba(255, 255, 255, 0.74);
-      font-size: clamp(14px, 1.15vw, 16px);
-      line-height: 1.85;
-    }
-
-    .cf-manufacturing-note__copy .cf-button {
-      margin-top: 25px;
-    }
-
-    .cf-expertise-list {
-      padding: 0 var(--cf-gutter) clamp(90px, 11vw, 150px);
-      background: #fff;
-    }
-
-    .cf-expertise-list__inner {
-      max-width: 1680px;
-      margin: 0 auto;
-    }
-
-    .cf-expertise-item {
-      display: grid;
-      min-height: 590px;
-      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
-      align-items: center;
-      gap: clamp(42px, 8vw, 120px);
-      padding: clamp(56px, 8vw, 112px) 0;
-      border-top: 1px solid var(--cf-line);
-    }
-
-    .cf-expertise-item--reverse .cf-media {
-      order: 2;
-    }
-
-    .cf-expertise-item--reverse .cf-expertise-item__copy {
-      order: 1;
-    }
-
-    .cf-expertise-item__copy {
-      max-width: 580px;
-      padding: 20px 0;
-    }
-
-    .cf-expertise-item__index {
-      display: inline-block;
-      margin-bottom: 28px;
-      color: var(--cf-red);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.18em;
-    }
-
-    .cf-expertise-item__title {
-      max-width: 560px;
-      margin: 0;
-      font-size: clamp(2.7rem, 5.4vw, 5.4rem);
-      font-weight: 750;
-      letter-spacing: -0.085em;
-      line-height: 0.94;
-      text-wrap: balance;
-    }
-
-    .cf-expertise-item__description {
-      max-width: 540px;
-      margin: 23px 0 22px;
-      color: var(--cf-muted);
-      font-size: clamp(14px, 1.1vw, 16px);
-      line-height: 1.85;
-    }
-
-    .cf-media {
-      position: relative;
-      display: block;
-      min-width: 0;
-      min-height: 300px;
-      aspect-ratio: 1.12 / 1;
-      margin: 0;
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 72% 25%, rgba(181, 18, 32, 0.38), transparent 31%),
-        linear-gradient(142deg, #383a3d, #1d1e20 57%, #424448);
-      isolation: isolate;
-    }
-
-    .cf-hero__visual {
-      aspect-ratio: 0.94 / 1;
-    }
-
-    .cf-media::before {
-      z-index: 1;
-      opacity: 0.32;
-    }
-
-    .cf-media::after {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      background:
-        linear-gradient(145deg, transparent 0 65%, rgba(181, 18, 32, 0.19)),
-        radial-gradient(ellipse at 50% 50%, transparent 38%, rgba(0, 0, 0, 0.27));
-      content: "";
-      pointer-events: none;
-    }
-
-    .cf-media__image {
-      position: absolute;
-      inset: 0;
-      z-index: 0;
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .cf-media.has-image::before {
-      opacity: 0.12;
-    }
-
-    .cf-media.has-image-error .cf-media__image {
-      display: none;
-    }
-
-    .cf-expertise-item:nth-child(2) {
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-    }
-
-    .cf-expertise-item:nth-child(2) .cf-media {
-      aspect-ratio: 1 / 1.08;
-    }
-
-    .cf-expertise-item:nth-child(3) {
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: clamp(34px, 6vw, 88px);
-    }
-
-    .cf-expertise-item:nth-child(3) .cf-media {
-      aspect-ratio: 1.26 / 1;
-    }
-
-    .cf-expertise-item:nth-child(4) {
-      margin-right: calc(var(--cf-gutter) * -1);
-      margin-left: calc(var(--cf-gutter) * -1);
-      padding: clamp(62px, 8vw, 112px) var(--cf-gutter);
-      background: var(--cf-charcoal);
-      color: #fff;
-    }
-
-    .cf-expertise-item:nth-child(4) .cf-media {
-      order: 2;
-      aspect-ratio: 1.02 / 1;
-    }
-
-    .cf-expertise-item:nth-child(4) .cf-expertise-item__copy {
-      order: 1;
-    }
-
-    .cf-expertise-item:nth-child(4) .cf-expertise-item__description {
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .cf-expertise-item:nth-child(5) .cf-media {
-      aspect-ratio: 1.2 / 1;
-    }
-
-    .cf-expertise-item:nth-child(6) {
-      grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-    }
-
-    .cf-expertise-item:nth-child(6) .cf-media {
-      aspect-ratio: 1.28 / 1;
-    }
-
-    .cf-portfolio {
-      padding: clamp(88px, 11vw, 150px) var(--cf-gutter) clamp(92px, 11vw, 150px);
-      background: var(--cf-grey);
-    }
-
-    .cf-portfolio__intro {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(260px, 0.62fr);
-      align-items: end;
-      gap: 44px;
-      max-width: 1680px;
-      margin: 0 auto clamp(48px, 7vw, 90px);
-    }
-
-    .cf-portfolio__intro .cf-section-copy {
-      margin-top: 0;
-    }
-
-    .cf-project-grid {
-      display: grid;
-      max-width: 1680px;
-      grid-template-columns: repeat(12, minmax(0, 1fr));
-      align-items: start;
-      gap: clamp(28px, 5vw, 70px) clamp(18px, 2.5vw, 38px);
-      margin: 0 auto;
-    }
-
-    .cf-project {
-      min-width: 0;
-    }
-
-    .cf-project--wide {
-      grid-column: span 7;
-    }
-
-    .cf-project--narrow {
-      grid-column: span 5;
-      margin-top: 78px;
-    }
-
-    .cf-project--offset {
-      grid-column: 2 / span 5;
-      margin-top: -28px;
-    }
-
-    .cf-project--offset-wide {
-      grid-column: 7 / span 6;
-      margin-top: 42px;
-    }
-
-    .cf-project--last-wide {
-      grid-column: span 7;
-      margin-top: -22px;
-    }
-
-    .cf-project--last-narrow {
-      grid-column: span 5;
-      margin-top: 52px;
-    }
-
-    .cf-project__media {
-      min-height: 310px;
-      aspect-ratio: 1.3 / 1;
-      background:
-        radial-gradient(ellipse at 78% 24%, rgba(181, 18, 32, 0.34), transparent 30%),
-        linear-gradient(135deg, #383a3d, #202124 58%, #4a4b4d);
-      transition: box-shadow 350ms ease, transform 350ms ease;
-    }
-
-    .cf-project--narrow .cf-project__media,
-    .cf-project--last-narrow .cf-project__media {
-      aspect-ratio: 0.96 / 1;
-    }
-
-    .cf-project--offset-wide .cf-project__media {
-      aspect-ratio: 1.45 / 1;
-    }
-
-    .cf-project:hover .cf-project__media {
-      transform: translateY(-4px);
-      box-shadow: 0 25px 55px rgba(32, 33, 36, 0.19);
-    }
-
-    .cf-project .cf-media__image {
-      transition: transform 850ms cubic-bezier(0.2, 0.65, 0.25, 1);
-    }
-
-    .cf-project:hover .cf-media__image {
-      transform: scale(1.055);
-    }
-
-    .cf-project__meta {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      margin-top: 18px;
-    }
-
-    .cf-project__category {
-      margin: 0;
-      color: var(--cf-red);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.15em;
-      line-height: 1.5;
-      text-transform: uppercase;
-    }
-
-    .cf-project__number {
-      color: rgba(32, 33, 36, 0.55);
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-    }
-
-    .cf-project__title {
-      max-width: 580px;
-      margin: 9px 0 0;
-      font-size: clamp(1.45rem, 2.5vw, 2.5rem);
-      font-weight: 700;
-      letter-spacing: -0.06em;
-      line-height: 1.05;
-      text-wrap: balance;
-    }
-
-    .cf-faq {
-      display: grid;
-      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-      gap: clamp(44px, 8vw, 120px);
-      padding: clamp(90px, 11vw, 152px) var(--cf-gutter);
-      background: #fff;
-    }
-
-    .cf-faq__intro {
-      position: sticky;
-      top: 135px;
-      align-self: start;
-      max-width: 560px;
-    }
-
-    .cf-faq__intro .cf-section-copy {
-      max-width: 510px;
-    }
-
-    .cf-faq__list {
-      max-width: 850px;
-      border-top: 1px solid var(--cf-line);
-    }
-
-    .cf-faq__item {
-      border-bottom: 1px solid var(--cf-line);
-    }
-
-    .cf-faq__question {
-      display: flex;
-      width: 100%;
-      min-height: 82px;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      padding: 19px 0;
-      border: 0;
-      background: transparent;
-      color: var(--cf-charcoal);
-      cursor: pointer;
-      font: inherit;
-      text-align: left;
-    }
-
-    .cf-faq__question-text {
-      max-width: 680px;
-      font-size: clamp(15px, 1.5vw, 20px);
-      font-weight: 700;
-      letter-spacing: -0.035em;
-      line-height: 1.35;
-    }
-
-    .cf-faq__icon {
-      position: relative;
-      display: block;
-      width: 34px;
-      height: 34px;
-      flex: 0 0 auto;
-      border: 1px solid rgba(32, 33, 36, 0.2);
-      border-radius: 50%;
-      transition: transform 280ms ease, border-color 280ms ease, background-color 280ms ease;
-    }
-
-    .cf-faq__icon::before,
-    .cf-faq__icon::after {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      width: 11px;
-      height: 1px;
-      background: currentColor;
-      content: "";
-      transform: translate(-50%, -50%);
-      transition: transform 280ms ease;
-    }
-
-    .cf-faq__icon::after {
-      transform: translate(-50%, -50%) rotate(90deg);
-    }
-
-    .cf-faq__question[aria-expanded="true"] .cf-faq__icon {
-      transform: rotate(45deg);
-      border-color: var(--cf-red);
-      background: var(--cf-red);
-      color: #fff;
-    }
-
-    .cf-faq__answer {
-      padding: 0 52px 21px 0;
-      color: var(--cf-muted);
-      font-size: 14px;
-      line-height: 1.8;
-    }
-
-    .cf-faq.is-enhanced .cf-faq__answer-wrap {
-      display: grid;
-      grid-template-rows: 0fr;
-      transition: grid-template-rows 420ms cubic-bezier(0.2, 0.65, 0.25, 1);
-    }
-
-    .cf-faq.is-enhanced .cf-faq__answer {
-      min-height: 0;
-      padding: 0;
-      overflow: hidden;
-      transition: padding 420ms ease;
-    }
-
-    .cf-faq.is-enhanced .cf-faq__item.is-open .cf-faq__answer-wrap {
-      grid-template-rows: 1fr;
-    }
-
-    .cf-faq.is-enhanced .cf-faq__item.is-open .cf-faq__answer {
-      padding: 0 52px 23px 0;
-    }
-
-    .cf-faq__answer p {
-      margin: 0;
-    }
-
-    .cf-trust {
-      position: relative;
-      padding: clamp(90px, 11vw, 150px) var(--cf-gutter) clamp(82px, 10vw, 130px);
-      overflow: hidden;
-      background:
-        radial-gradient(ellipse at 88% 18%, rgba(181, 18, 32, 0.2), transparent 31%),
-        linear-gradient(135deg, #202124, #202124 53%, #191a1c);
-      color: #fff;
-      isolation: isolate;
-    }
-
-    .cf-trust::before {
-      position: absolute;
-      top: -30%;
-      left: -13%;
-      z-index: -1;
-      width: min(70vw, 900px);
-      aspect-ratio: 1;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 50%;
-      box-shadow: 0 0 0 46px rgba(255, 255, 255, 0.018), 0 0 0 92px rgba(181, 18, 32, 0.05);
-      content: "";
-    }
-
-    .cf-trust__intro {
-      max-width: 1120px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    .cf-trust__intro .cf-section-title {
-      margin: 0 auto;
-      font-size: clamp(2.6rem, 5.8vw, 5.8rem);
-    }
-
-    .cf-trust__intro .cf-section-copy {
-      max-width: 890px;
-      margin: 26px auto 0;
-      color: rgba(255, 255, 255, 0.72);
-    }
-
-    .cf-trust__stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 20px;
-      max-width: 1020px;
-      margin: clamp(52px, 7vw, 86px) auto;
-      border-top: 1px solid rgba(255, 255, 255, 0.18);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    .cf-trust__stat {
-      display: flex;
-      min-height: 130px;
-      flex-direction: column;
-      justify-content: center;
-      padding: 20px 26px;
-      border-right: 1px solid rgba(255, 255, 255, 0.16);
-    }
-
-    .cf-trust__stat:last-child {
-      border-right: 0;
-    }
-
-    .cf-trust__stat strong {
-      color: #fff;
-      font-size: clamp(2.8rem, 5vw, 4.8rem);
-      font-weight: 750;
-      letter-spacing: -0.08em;
-      line-height: 1;
-    }
-
-    .cf-trust__stat span {
-      margin-top: 10px;
-      color: #B51220;
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.13em;
-      text-transform: uppercase;
-    }
-
-    .cf-trust__brands {
-      display: grid;
-      max-width: 1100px;
-      grid-template-columns: repeat(7, minmax(0, 1fr));
-      gap: 13px;
-      margin: 0 auto;
-    }
-
-    .cf-trust__brand {
-      display: grid;
-      min-height: 100px;
-      padding: 14px;
-      place-items: center;
-      border: 1px solid rgba(255, 255, 255, 0.17);
-      background: rgba(255, 255, 255, 0.94);
-      transition: transform 280ms ease, border-color 280ms ease, box-shadow 280ms ease;
-    }
-
-    .cf-trust__brand:hover {
-      transform: translateY(-4px);
-      border-color: rgba(181, 18, 32, 0.8);
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25), 0 0 22px rgba(181, 18, 32, 0.16);
-    }
-
-    .cf-trust__brand img {
-      display: block;
-      width: 100%;
-      max-width: 125px;
-      height: 68px;
-      object-fit: contain;
-    }
-
-    .cf-trust__contact {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      margin-top: 54px;
-    }
-
-    .cf-trust__phone {
-      color: #fff;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      text-decoration: none;
-    }
-
-    .cf-trust__phone:hover {
-      color: #B51220;
-    }
-
-    @media (max-width: 1080px) {
-      .cf-hero {
-        grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
-        gap: 38px;
-      }
-
-      .cf-hero__visual {
-        min-height: min(38vw, 440px);
-      }
-
-      .cf-expertise-item {
-        min-height: 500px;
-        gap: 44px;
-      }
-
-      .cf-trust__brands {
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 760px) {
-      .cf-hero {
-        min-height: 0;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 42px;
-        padding: 62px var(--cf-gutter) 88px;
-      }
-
-      .cf-hero__copy {
-        max-width: 660px;
-      }
-
-      .cf-hero__title {
-        font-size: clamp(2.2rem, 8.6vw, 4.8rem);
-      }
-
-      .cf-hero__visual {
-        min-height: 0;
-        aspect-ratio: 1.05 / 1;
-      }
-
-      .cf-hero__scroll {
-        bottom: 28px;
-      }
-
-      .cf-service-menu__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        border-bottom: 1px solid rgba(32, 33, 36, 0.13);
-      }
-
-      .cf-service {
-        min-height: 250px;
-        border-bottom: 1px solid rgba(32, 33, 36, 0.13);
-      }
-
-      .cf-service:nth-child(2) {
-        border-right: 0;
-      }
-
-      .cf-service:nth-child(n + 3) {
-        border-bottom: 0;
-      }
-
-      .cf-expertise-intro {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 25px;
-        padding-top: 88px;
-      }
-
-      .cf-manufacturing-note {
-        min-height: 0;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 25px;
-      }
-
-      .cf-expertise-item,
-      .cf-expertise-item:nth-child(2),
-      .cf-expertise-item:nth-child(3),
-      .cf-expertise-item:nth-child(6) {
-        min-height: 0;
-        grid-template-columns: minmax(0, 1fr);
-        gap: 25px;
-        padding: 58px 0;
-      }
-
-      .cf-expertise-item .cf-media,
-      .cf-expertise-item:nth-child(2) .cf-media,
-      .cf-expertise-item:nth-child(3) .cf-media,
-      .cf-expertise-item:nth-child(4) .cf-media,
-      .cf-expertise-item:nth-child(5) .cf-media,
-      .cf-expertise-item:nth-child(6) .cf-media {
-        order: 0;
-        min-height: 0;
-        aspect-ratio: 1.12 / 1;
-      }
-
-      .cf-expertise-item .cf-expertise-item__copy,
-      .cf-expertise-item:nth-child(4) .cf-expertise-item__copy {
-        order: 1;
-        padding: 0;
-      }
-
-      .cf-expertise-item:nth-child(4) {
-        margin-right: calc(var(--cf-gutter) * -1);
-        margin-left: calc(var(--cf-gutter) * -1);
-        padding-right: var(--cf-gutter);
-        padding-left: var(--cf-gutter);
-      }
-
-      .cf-portfolio__intro {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 22px;
-      }
-
-      .cf-project-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 38px 16px;
-      }
-
-      .cf-project--wide,
-      .cf-project--narrow,
-      .cf-project--offset,
-      .cf-project--offset-wide,
-      .cf-project--last-wide,
-      .cf-project--last-narrow {
-        grid-column: auto;
-        margin-top: 0;
-      }
-
-      .cf-project:nth-child(odd) {
-        margin-top: 36px;
-      }
-
-      .cf-project__media,
-      .cf-project--narrow .cf-project__media,
-      .cf-project--last-narrow .cf-project__media,
-      .cf-project--offset-wide .cf-project__media {
-        min-height: 210px;
-        aspect-ratio: 0.9 / 1;
-      }
-
-      .cf-project__meta {
-        align-items: flex-start;
-      }
-
-      .cf-faq {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 38px;
-      }
-
-      .cf-faq__intro {
-        position: static;
-      }
-
-      .cf-trust__brands {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
-      }
-    }
-
-    @media (max-width: 520px) {
-      .cf-hero {
-        padding-top: 52px;
-      }
-
-      .cf-hero__actions {
-        align-items: flex-start;
-      }
-
-      .cf-hero__call {
-        padding-left: 2px;
-      }
-
-      .cf-hero__visual-label {
-        right: 26px;
-        bottom: 25px;
-        left: 26px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 8px;
-      }
-
-      .cf-service-menu {
-        padding-right: 14px;
-        padding-left: 14px;
-      }
-
-      .cf-service-menu__grid {
-        grid-template-columns: minmax(0, 1fr);
-      }
-
-      .cf-service {
-        min-height: 0;
-        padding: 26px 19px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(32, 33, 36, 0.13) !important;
-      }
-
-      .cf-service:last-child {
-        border-bottom: 0 !important;
-      }
-
-      .cf-service__number {
-        margin-bottom: 15px;
-      }
-
-      .cf-service__arrow {
-        padding-top: 12px;
-      }
-
-      .cf-project-grid {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 38px;
-      }
-
-      .cf-project:nth-child(odd) {
-        margin-top: 0;
-      }
-
-      .cf-project__media,
-      .cf-project--narrow .cf-project__media,
-      .cf-project--last-narrow .cf-project__media,
-      .cf-project--offset-wide .cf-project__media {
-        min-height: 270px;
-        aspect-ratio: 1.08 / 1;
-      }
-
-      .cf-trust__stats {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0;
-      }
-
-      .cf-trust__stat {
-        min-height: 104px;
-        padding: 17px 5px;
-        border-right: 0;
-        border-bottom: 1px solid rgba(255, 255, 255, 0.16);
-      }
-
-      .cf-trust__stat:last-child {
-        border-bottom: 0;
-      }
-
-      .cf-trust__brands {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 9px;
-      }
-
-      .cf-trust__brand {
-        min-height: 82px;
-        padding: 10px;
-      }
-
-      .cf-trust__brand img {
-        height: 58px;
-      }
-
-      .cf-trust__contact {
-        flex-direction: column;
-        gap: 14px;
-      }
-
-      .cf-faq__question {
-        gap: 12px;
-      }
-
-      .cf-faq__answer,
-      .cf-faq.is-enhanced .cf-faq__item.is-open .cf-faq__answer {
-        padding-right: 0;
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
-
-      *,
-      *::before,
-      *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: 0.01ms !important;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Custom steel furniture, industrial storage and precision fabrication engineered for dependable performance. V STEEL.">
+<meta name="theme-color" content="#B51220">
+<title>Custom Steel Furniture &amp; Precision Fabrication | V STEEL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Instrument+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./includes.js" defer></script>
+<style>
+:root{
+  --red:#B51220;--bur:#8F0D18;--ch:#202124;--iv:#F3EEE8;--st:#D8CFC5;--mu:#5A554F;
+  --g:clamp(20px,5vw,80px);
+  --d:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
+  --s:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --b:'Instrument Sans',Arial,Helvetica,sans-serif;
+  --ease:cubic-bezier(.7,0,.15,1);
+}
+html{scrollbar-gutter:stable}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped,html.hc-locked{overflow:hidden}
+body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-family:var(--b)}
+.hc *,.hc *::before,.hc *::after{box-sizing:border-box}
+.hc main{overflow-x:clip}
+.hc :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hc h1,.hc h2,.hc h3,.hc p{margin:0}
+.hc h1,.hc h2,.hc h3{font-family:var(--d);text-transform:uppercase;font-weight:800;line-height:.88;letter-spacing:.005em}
+.ln{display:block;overflow:hidden;padding:.04em 0 .1em}.ln>span{display:block}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .03em .14em 0;margin:-.06em 0 -.14em}
+.sc{display:inline-block;will-change:transform}
+.w{display:inline-block}
+
+/* image frame (images are auto-discovered, see script) */
+.f{position:relative;margin:0;overflow:hidden;background:var(--st)}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;opacity:0;padding:clamp(8px,1.4vw,22px);transition:opacity .8s ease,transform 1.1s var(--ease)}
+.f img.ok{opacity:1}
+.f.miss{background:linear-gradient(135deg,var(--bur),var(--ch))}
+.f.miss img{display:none}
+.f.miss::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.06) 14px 15px)}
+
+.hc-progress{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:2000;pointer-events:none}
+
+/* cursor */
+.hc-cursor{position:fixed;top:0;left:0;z-index:3000;pointer-events:none}
+.hc-cursor i{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--red);color:#fff;font:800 15px var(--d);font-style:normal;letter-spacing:.1em;text-transform:uppercase;transform:scale(0);transition:transform .35s var(--ease)}
+.hc-cursor.on i{transform:scale(1)}
+@media(hover:none),(pointer:coarse){.hc-cursor{display:none}}
+
+/* intro */
+#hc-intro{position:fixed;inset:0;z-index:99999;overflow:hidden;background:var(--iv);color:var(--ch)}
+.hci-strip{position:absolute;top:clamp(26px,7vh,70px);left:0;right:0;display:flex;justify-content:center;gap:clamp(4px,1vw,12px)}
+.hci-slot{position:relative;width:clamp(40px,8.2vw,124px);aspect-ratio:3/3.9;visibility:hidden}
+.hci-slot.c{z-index:2}
+.hci-th{position:absolute;inset:0;overflow:hidden;border-radius:999px 999px 3px 3px;background:var(--st)}
+.hci-th img{display:block;width:100%;height:100%;object-fit:cover}
+.hci-title{position:absolute;left:0;right:0;bottom:clamp(30px,9vh,100px);z-index:1;display:flex;justify-content:center;gap:.22em;padding:0 20px;visibility:hidden;font-family:var(--d);font-weight:500;text-transform:uppercase;font-size:clamp(4.4rem,12vw,18rem);line-height:.8}
+.hci-title span:last-child{color:var(--red);font-family:var(--s);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.03em}
+
+/* ===== 1. HERO: arch windows ===== */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,3vw,50px);padding:clamp(96px,13vh,140px) var(--g) clamp(40px,7vh,80px);overflow:hidden;
+  background:radial-gradient(ellipse at 85% 20%,#fff 0,transparent 50%),radial-gradient(ellipse at 0% 100%,var(--st),transparent 55%),var(--iv)}
+.hero__txt{position:relative;z-index:3}
+.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:3vh}
+.brand b{display:inline-block;padding:5px 10px;background:var(--ch);color:#fff;font-family:var(--d);font-size:15px;letter-spacing:.06em}
+.hero h1{font-size:clamp(5rem,14.5vw,15rem);font-weight:900;line-height:.8;letter-spacing:-.01em}
+.hero h1 .ln:last-child{color:var(--red);font-family:var(--s);font-weight:400;font-style:italic;text-transform:capitalize;letter-spacing:-.035em;font-size:.94em;line-height:.9}
+.hero__sub{margin-top:3.4vh;font-size:clamp(11px,1.2vw,14px);font-weight:700;letter-spacing:.3em;color:var(--mu)}
+.hero__note{max-width:38ch;margin-top:4vh;font-size:15px;line-height:1.7;color:#3c3c3f}
+.hero__note strong{display:block;margin-bottom:6px;font:800 1.5rem/1 var(--d);text-transform:uppercase;letter-spacing:.02em;color:var(--ch)}
+.hint{display:inline-flex;align-items:center;gap:12px;margin-top:5vh;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
+.hint i{display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--ch);border-radius:50%;font-style:normal;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(7px)}}
+.hero__arches{position:relative;z-index:2;height:min(76vh,740px);display:grid;grid-template-columns:.82fr 1.25fr .92fr;gap:clamp(8px,1.4vw,22px);align-items:end}
+.arch{position:relative;overflow:hidden;border-radius:999px 999px 0 0;box-shadow:0 40px 60px -34px rgba(32,33,36,.55);background:var(--st)}
+.arch .f{position:absolute;inset:0;background:transparent}
+.arch--a{height:58%}.arch--b{height:100%}.arch--c{height:76%}
+.hc-badge{position:absolute;left:-4%;bottom:8%;z-index:5;display:grid;place-items:center;width:clamp(96px,10vw,140px);aspect-ratio:1;border-radius:50%;background:var(--ch);color:#fff;box-shadow:0 16px 36px rgba(32,33,36,.3)}
+.hc-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+.hc-badge text{font:700 12.5px var(--b);letter-spacing:.14em;fill:currentColor}
+.hc-badge span{display:grid;place-items:center;width:34%;aspect-ratio:1;border-radius:50%;background:var(--red);font-size:clamp(14px,1.6vw,20px)}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* ===== 2. ABOUT ===== */
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding:clamp(90px,12vw,180px) var(--g);background:var(--iv)}
+.about__fig{position:sticky;top:12vh;align-self:start;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;box-shadow:0 40px 60px -34px rgba(32,33,36,.5)}
+.about__fig.f img{padding:clamp(14px,2vw,30px)}
+.lab{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:13px;font-weight:700;color:var(--red)}
+.lab span{font-weight:400;color:var(--mu)}
+.about h2{font-size:clamp(2.6rem,6.6vw,7.4rem);line-height:.92}
+.notes{display:grid;gap:16px;margin-top:clamp(36px,5vw,70px)}
+.note{display:grid;grid-template-columns:76px minmax(0,1fr);gap:22px;align-items:center;padding:24px 26px;border-radius:16px;background:color-mix(in srgb,var(--st) 38%,var(--iv));transition:transform .4s var(--ease),box-shadow .4s}
+.note:hover{transform:translateY(-6px);box-shadow:0 26px 40px -26px rgba(32,33,36,.5)}
+.ring{position:relative;display:grid;place-items:center;width:76px;height:76px;font:800 1.4rem var(--d);color:var(--red)}
+.ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
+.ring svg circle:first-child{stroke:var(--st)}
+.note h3{font-size:clamp(1.6rem,2.6vw,2.4rem);color:var(--red);margin-bottom:6px}
+.note p{font-size:15px;line-height:1.7;color:#3c3c3f}
+
+/* ===== 3. STORY (sticky frame) ===== */
+.story{position:relative;background:var(--ch);color:#fff;padding:clamp(90px,12vw,170px) var(--g) 0}
+.hc .story__h{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.8rem,7vw,7.6rem);line-height:.96;letter-spacing:-.02em;max-width:14ch}
+.br{margin-bottom:26px;font:700 12px var(--b);letter-spacing:.22em;text-transform:uppercase}
+.br span{font-weight:400;opacity:.7;margin:0 6px}
+.story__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw}
+.story__stick{position:sticky;top:0;height:100svh;display:grid;place-items:center}
+.story__frame{position:relative;width:min(100%,540px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--bur)}
+.sf{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease);background:#e9e3da}
+.sf.on{clip-path:inset(0)}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.step .sn{font:800 1.4rem var(--d);letter-spacing:.1em;color:#ff5d6c}
+.hc .step h3{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.4rem,5vw,5.4rem);line-height:1;letter-spacing:-.02em;transition:opacity .5s}
+.step svg{width:clamp(110px,14vw,180px);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.step .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
+.step.on .dr{stroke-dashoffset:0}
+.step:not(.on) h3{opacity:.3}
+
+/* ===== 4. CORRIDOR (horizontal) ===== */
+.cor{position:relative;overflow-x:auto;background:var(--ch)}
+.cor__track{display:flex;width:max-content}
+.panel{--bg:var(--iv);position:relative;flex:none;width:100vw;min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(80px,11vh,130px) var(--g);background:var(--bg);overflow:hidden}
+.p1{--bg:var(--iv)}.p2{--bg:var(--ch);color:#fff}.p3{--bg:var(--st)}.p4{--bg:var(--red);color:#fff}
+.panel .num{position:absolute;right:var(--g);top:5vh;font:900 clamp(10rem,26vw,28rem)/.75 var(--d);opacity:.09;pointer-events:none;user-select:none}
+.pt{position:relative;z-index:3}
+.pt .no{display:block;margin-bottom:16px;font:800 1.4rem var(--d);letter-spacing:.1em;color:var(--red)}
+.p2 .no{color:#ff5d6c}.p4 .no{color:var(--ch)}
+.pt h3{font-size:clamp(2.8rem,6vw,6.6rem)}
+.pt p{margin:22px 0 28px;max-width:42ch;font-size:16px;line-height:1.75;opacity:.88}
+.lk{display:inline-flex;align-items:center;gap:14px;padding-bottom:6px;border-bottom:2px solid currentColor;color:inherit;font-weight:700;font-size:14px;text-decoration:none;transition:gap .25s}
+.lk:hover{gap:26px}
+.pv{position:relative;height:min(72vh,680px)}
+.pv .a{position:absolute;right:0;top:0;bottom:0;width:76%;border-radius:999px 999px 18px 18px;box-shadow:0 40px 60px -30px rgba(0,0,0,.55)}
+.p2 .pv .a{border-radius:40px}
+.p3 .pv .a{border-radius:50%}
+.p4 .pv .a{border-radius:18px 18px 999px 999px}
+.pv .b{position:absolute;left:0;bottom:-3%;width:44%;aspect-ratio:1;border-radius:50%;border:10px solid var(--bg);z-index:2;box-shadow:0 24px 40px -22px rgba(0,0,0,.5)}
+.cor__dots{position:absolute;left:50%;bottom:22px;z-index:6;display:none;gap:10px;transform:translateX(-50%)}
+.cor.is-pin .cor__dots{display:flex}
+.cor__dots span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;color:rgba(128,128,128,.8);font:800 12px var(--b);background:rgba(243,238,232,.9);transition:.35s}
+.cor__dots span.on{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.2)}
+
+/* ===== 5. DETAILS: gradient + sketches, photos grow in from the bottom-right corner ===== */
+.det{position:relative;color:#fff;padding:clamp(80px,10vw,140px) var(--g);background:linear-gradient(180deg,#141416 0%,#3d0a12 42%,var(--bur) 78%,var(--red) 100%)}
+.det__t{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center}
+.hc .det h2{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.8rem,6.6vw,7rem);line-height:.96;letter-spacing:-.015em}
+.det__p{max-width:40ch;margin:24px auto 0;font-size:15px;line-height:1.7;color:rgba(255,255,255,.8)}
+.dsk{position:absolute;z-index:1;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob);overflow:visible;pointer-events:none}
+.dsk-l{left:5vw;bottom:9vh;width:min(25vw,340px)}
+.dsk-r{right:5vw;top:12vh;width:min(27vw,380px)}
+.dsk .dr{stroke-dasharray:1;stroke-dashoffset:0}
+.det__imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:clamp(40px,6vw,70px)}
+.di{position:relative;margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.di .f{position:absolute;inset:0;background:#2a1b1d}
+.det .f img{object-fit:cover;padding:0;transition:opacity .8s ease}
+.di::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.78),transparent 52%);pointer-events:none;z-index:1}
+.dc{position:absolute;left:clamp(16px,3vw,44px);bottom:clamp(18px,4vh,48px);z-index:2;display:flex;flex-direction:column;gap:8px;max-width:80%}
+.dc span{font:700 12px var(--b);letter-spacing:.22em}
+.dc strong{font:400 clamp(1.9rem,5.4vw,5.6rem)/.95 var(--s);letter-spacing:-.02em}
+.det.is-pin{height:100vh;height:100svh;padding:0;overflow:hidden}
+.det.is-pin .det__t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;max-width:none;padding:0 5vw}
+.det.is-pin .det__imgs{position:absolute;inset:0;z-index:3;display:block;margin:0}
+.det.is-pin .di{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+
+/* ===== 6. QUALITY / ECG ===== */
+.q{position:relative;background:var(--ch);color:#fff;padding:clamp(90px,12vw,180px) var(--g);overflow:hidden}
+.q>h2{font-size:clamp(3rem,9vw,10rem);max-width:11ch}
+.q>h2 span.r{color:var(--red)}
+.mon{position:relative;margin:clamp(40px,6vw,90px) 0;padding:clamp(18px,3vw,36px);border:1px solid rgba(255,255,255,.18);border-radius:20px;background:#0f1012;overflow:hidden}
+.mon::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.mon__top{position:relative;display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font:700 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--st)}
+.mon__top i{display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#ff4b5c;animation:blink 1.1s steps(2) infinite}
+@keyframes blink{50%{opacity:.15}}
+.mon svg{position:relative;display:block;width:100%;height:auto;fill:none;stroke:#ff4b5c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,75,92,.85))}
+.mon path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 3.6s linear infinite}
+@keyframes ecg{0%{stroke-dashoffset:1400;opacity:1}72%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.vit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,36px)}
+.vit div{padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
+.vit h3{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:clamp(1.5rem,2.6vw,2.4rem)}
+.vit h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#ff4b5c;animation:blink 1.6s steps(2) infinite}
+.vit p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.72)}
+
+
+
+/* responsive */
+@media(max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-top:96px}
+  .hero h1{font-size:clamp(4.6rem,22vw,9rem)}
+  .hero__arches{height:46svh;grid-template-columns:.8fr 1.2fr .9fr}
+  .hc-badge{left:auto;right:2%;top:-16%;bottom:auto;width:90px}
+  .about{grid-template-columns:minmax(0,1fr)}
+  .about__fig{position:relative;top:0;width:min(78%,420px);margin:0 auto}
+  .note{grid-template-columns:58px minmax(0,1fr);padding:18px}
+  .ring{width:58px;height:58px;font-size:1.1rem}
+  .story__grid{grid-template-columns:minmax(0,1fr);gap:0}
+  .story__stick{top:64px;height:46svh;z-index:2;background:var(--ch);padding:8px 0}
+  .story__frame{width:auto;height:100%;max-width:100%}
+  .step{min-height:64svh}
+  .cor{overflow:visible}.cor__track{flex-direction:column;width:auto}
+  .panel{width:auto;min-height:0;grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px}
+  .pt{order:1}.pv{order:2;height:auto;aspect-ratio:1.05}
+  .vit{grid-template-columns:1fr 1fr}
+  .cta__pulse{width:56vw;right:-8vw;top:20%;opacity:.5}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  .mon path{stroke-dashoffset:0}
+}
+</style>
 </head>
-<body class="vs-page cf-page">
-  <div id="navbar-placeholder"></div>
-  <main class="cf-main">
-    <section class="cf-hero" aria-labelledby="cf-hero-title">
-      <div class="cf-hero__copy">
-        <p class="cf-eyebrow">MULTI-MATERIAL MANUFACTURING EXCELLENCE</p>
-        <h1 class="cf-hero__title" id="cf-hero-title">
-          <span class="cf-hero__title-line"><span>Complete Manufacturing</span></span>
-          <span class="cf-hero__title-line"><span>Solutions in Steel,</span></span>
-          <span class="cf-hero__title-line"><span>Metal &amp; Wood</span></span>
-        </h1>
-        <p class="cf-hero__description">Part of the Chameza Group with 40+ years of excellence, we deliver comprehensive manufacturing services from healthcare furniture and laboratory fume hoods to industrial warehouse racks and complete HVAC turnkey solutions across all industries.</p>
-        <div class="cf-hero__actions">
-          <a class="cf-button cf-button--red" href="#expertise">Learn More <span aria-hidden="true">Ã¢â€ Ëœ</span></a>
-          <a class="cf-hero__call" href="tel:+9183879 97777">Call Us Now <small>+91 83879 97777</small></a>
-        </div>
+<body class="vs-page hc">
+<script>
+/* Opening intro overlay: built by JS only, so the page stays readable if JavaScript fails */
+(function () {
+  var d = document, root = d.documentElement;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch (e) {}
+  window.__hcIntro = true;
+  var o = d.createElement("div");
+  o.id = "hc-intro"; o.setAttribute("aria-hidden", "true");
+  var slots = ""; for (var i = 0; i < 7; i++) slots += '<div class="hci-slot' + (i === 3 ? " c" : "") + '"><div class="hci-th"></div></div>';
+  o.innerHTML = '<div class="hci-strip">' + slots + '</div><div class="hci-title"><span>Custom</span><span>Fabrication</span></div>';
+  d.body.insertBefore(o, d.body.firstChild);
+  root.classList.add("hc-locked");
+  setTimeout(function () { var el = d.getElementById("hc-intro"); if (el) el.remove(); root.classList.remove("hc-locked"); }, 20000);
+})();
+</script>
+<div class="hc-progress" id="hcProgress"></div>
+<div id="navbar-placeholder"></div>
+<main>
+
+<!-- 1. HERO -->
+<section class="hero" id="hero" aria-label="V STEEL Healthcare">
+
+<div class="hero__txt">
+  <div class="brand"><b>V STEEL</b> Engineering &amp; Manufacturing</div>
+
+  <h1 id="hcTitle">
+    <span class="ln"><span>BUILT</span></span>
+    <span class="ln"><span>BEYOND</span></span>
+    <span class="ln"><span>STANDARD</span></span>
+  </h1>
+
+  <p class="hero__sub">PRECISION ENGINEERED. PURPOSEFULLY BUILT.</p>
+
+  <p class="hero__note">
+    <strong>Made to meet demanding standards</strong>
+    From robust steel furniture to tailored storage and fabrication, every solution is shaped around practical use, lasting strength and exacting detail.
+  </p>
+
+  <a class="hint" href="#about">
+    <i aria-hidden="true">&darr;</i>Explore
+  </a>
+</div>
+
+  <div class="hero__arches">
+    <div class="arch arch--a"><figure class="f" data-k="bed" data-alt="Hospital bed" data-pos="30% 60%"></figure></div>
+    <div class="arch arch--b" id="hcMain" data-cursor="V STEEL"><figure class="f" data-k="hero" data-alt="V STEEL hospital furniture installation" data-pos="50% 55%"></figure></div>
+    <div class="arch arch--c"><figure class="f" data-k="trolley" data-alt="Medical trolley" data-pos="70% 50%"></figure></div>
+    <div class="hc-badge" aria-hidden="true">
+      <svg viewBox="0 0 200 200"><defs><path id="hcRing" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#hcRing">ENGINEERING &#10022; V STEEL &#10022; FABRICATION &#10022;</textPath></text></svg>
+      <span>&#10010;</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. ABOUT -->
+<section class="about" id="about">
+  <figure class="f about__fig" data-k="intro" data-alt="Hospital furniture detail" data-pos="25% 50%" data-cursor="Look"></figure>
+  <div>
+    <p class="lab"><span>[</span> V STEEL Manufacturing <span>]</span></p>
+    <h2 class="split">Thoughtfully engineered products. Precision-built solutions. Performance that lasts.</h2>
+    <div class="notes">
+      <div class="note"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/><circle class="dr" pathLength="1" cx="38" cy="38" r="34"/></svg>01</div><div><h3>Built for real-world use</h3><p>Practical designs developed around the people, processes and spaces they serve.</p></div></div>
+      <div class="note"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/><circle class="dr" pathLength="1" cx="38" cy="38" r="34"/></svg>02</div><div><h3>Purposeful functionality</h3><p>Every detail considers accessibility, efficient workflows and ease of everyday operation.</p></div></div>
+      <div class="note"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/><circle class="dr" pathLength="1" cx="38" cy="38" r="34"/></svg>03</div><div><h3>Precision manufacturing</h3><p>Dependable construction, considered materials and made-to-order specifications.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. STORY -->
+<section class="story" id="sketch" aria-labelledby="skt">
+  <p class="br"><span>[</span> Engineering &amp; Fabrication <span>]</span></p>
+  <h2 class="story__h" id="skt">Smart design. Strong materials. Reliable execution.</h2>
+  <div class="story__grid">
+    <div class="story__stick">
+      <div class="story__frame">
+        <figure class="f sf on" data-k="sk1" data-alt="Hospital bed and patient furniture" data-pos="35% 60%"></figure>
+        <figure class="f sf" data-k="sk2" data-alt="Medical trolleys and equipment" data-pos="75% 50%"></figure>
+        <figure class="f sf" data-k="sk3" data-alt="Industrial storage and cabinets" data-pos="20% 45%"></figure>
       </div>
-      <div class="cf-hero__visual-wrap">
-        <!-- IMAGE PLACEHOLDER: HERO MANUFACTURING VISUAL -->
-        <figure class="cf-hero__visual cf-media" data-image-slot="hero-manufacturing-visual" data-image-src="./assets/images/fabrication1.png" data-image-alt="Industrial manufacturing visual">
-          <span class="cf-hero__visual-frame" aria-hidden="true"></span>
-          <span class="cf-hero__visual-label" aria-hidden="true"><span>Steel / Metal / Wood</span><span>Vishal Steel Products</span></span>
-        </figure>
-      </div>
-      <a class="cf-hero__scroll" href="#expertise"><span aria-hidden="true"></span>Scroll to explore</a>
-    </section>
+    </div>
+    <div class="story__steps">
+      <div class="step on"><span class="sn">01</span><h3>Steel furniture &amp; workstations</h3>
+        <svg viewBox="0 0 180 110" aria-hidden="true"><path class="dr" pathLength="1" d="M10 20V96M10 70H170V96M10 56H120a20 20 0 0 1 20 20M40 56V40q0-10 10-10h20q10 0 10 10v16"/></svg></div>
+      <div class="step"><span class="sn">02</span><h3>Fabrication built for function</h3>
+        <svg viewBox="0 0 180 110" aria-hidden="true"><path class="dr" pathLength="1" d="M20 20H160M20 20V70H160V20M20 45H160M30 70v10M150 70v10"/><circle class="dr" pathLength="1" cx="36" cy="92" r="10"/><circle class="dr" pathLength="1" cx="144" cy="92" r="10"/></svg></div>
+      <div class="step"><span class="sn">03</span><h3>Storage made to fit your space</h3>
+        <svg viewBox="0 0 180 110" aria-hidden="true"><path class="dr" pathLength="1" d="M50 8H130V102H50ZM90 8V102M50 40H130M50 72H130M78 56v8M102 56v8"/></svg></div>
+    </div>
+  </div>
+</section>
 
-    <section class="cf-service-menu" aria-label="Manufacturing service categories">
-      <div class="cf-service-menu__grid">
-        <a class="cf-service" href="#hospital-furniture">
-          <span class="cf-service__number">01</span>
-          <h2 class="cf-service__title">Healthcare &amp; Laboratory</h2>
-          <p class="cf-service__description">Specialized hospital beds, medical trolleys, and all types of laboratory fume hoods with safety compliance standards.</p>
-          <span class="cf-service__arrow" aria-hidden="true">Ã¢â€ â€”</span>
-        </a>
-        <a class="cf-service" href="#warehouse-racks">
-          <span class="cf-service__number">02</span>
-          <h2 class="cf-service__title">Industrial Solutions</h2>
-          <p class="cf-service__description">Heavy-duty warehouse racks, workbenches, and all furniture for industrial environments with maximum durability.</p>
-          <span class="cf-service__arrow" aria-hidden="true">Ã¢â€ â€”</span>
-        </a>
-        <a class="cf-service" href="#hvac-turnkey-solutions">
-          <span class="cf-service__number">03</span>
-          <h2 class="cf-service__title">HVAC Turnkey Systems</h2>
-          <p class="cf-service__description">Complete HVAC system design and installation for all industries, ensuring optimal climate control and air quality management.</p>
-          <span class="cf-service__arrow" aria-hidden="true">Ã¢â€ â€”</span>
-        </a>
-        <a class="cf-service" href="#office-furniture">
-          <span class="cf-service__number">04</span>
-          <h2 class="cf-service__title">Office &amp; Commercial</h2>
-          <p class="cf-service__description">Comprehensive office furniture, workstations, and commercial solutions designed for modern business environments.</p>
-          <span class="cf-service__arrow" aria-hidden="true">Ã¢â€ â€”</span>
-        </a>
-      </div>
-    </section>
+<!-- 4. CORRIDOR -->
+<section class="cor" id="corridor" aria-label="V STEEL product and fabrication range">
+  <div class="cor__track">
+    <article class="panel p1" id="beds">
+      <span class="num" aria-hidden="true">01</span>
+      <div class="pt"><span class="no">01</span><h3><span class="ln"><span>Steel Furniture &amp;</span></span><span class="ln"><span>Workstations</span></span></h3><p>Robust furniture and functional workstations engineered for demanding workplaces and everyday reliability.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Hospital%20Beds%20%26%20Patient%20Furniture." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="bed" data-alt="Hospital bed" data-pos="40% 55%" data-cursor="Explore"></figure><figure class="f b" data-k="chair" data-alt="Patient chair" data-pos="85% 70%"></figure></div>
+    </article>
+    <article class="panel p2" id="trolleys">
+      <span class="num" aria-hidden="true">02</span>
+      <div class="pt"><span class="no">02</span><h3><span class="ln"><span>Custom Metal</span></span><span class="ln"><span>Fabrication &amp;</span></span><span class="ln"><span>Assemblies</span></span></h3><p>Made-to-spec components and fabricated assemblies designed for strength, accuracy and consistent performance.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Medical%20Trolleys%20%26%20Mobility%20Equipment." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="trolley" data-alt="Medical trolley" data-pos="70% 50%" data-cursor="Explore"></figure><figure class="f b" data-k="equip" data-alt="Medical equipment" data-pos="50% 25%"></figure></div>
+    </article>
+    <article class="panel p3" id="storage">
+      <span class="num" aria-hidden="true">03</span>
+      <div class="pt"><span class="no">03</span><h3><span class="ln"><span>Industrial</span></span><span class="ln"><span>Storage &amp;</span></span><span class="ln"><span>Cabinets</span></span></h3><p>Smart storage systems and durable cabinets that keep tools, materials and essentials organised and accessible.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Industrial%20Storage%20%26%20Cabinets." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="cabinet" data-alt="Hospital cabinet" data-pos="20% 45%" data-cursor="Explore"></figure><figure class="f b" data-k="storage" data-alt="Industrial storage" data-pos="60% 85%"></figure></div>
+    </article>
+    <article class="panel p4" id="custom">
+      <span class="num" aria-hidden="true">04</span>
+      <div class="pt"><span class="no">04</span><h3><span class="ln"><span>Custom</span></span><span class="ln"><span>Made-to-Order</span></span><span class="ln"><span>Solutions</span></span></h3><p>From a single component to a complete installation, each solution is tailored to your dimensions, specifications and application.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Custom%20Medical%20Furniture." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="custom" data-alt="Custom medical furniture" data-pos="90% 40%" data-cursor="Explore"></figure><figure class="f b" data-k="ward" data-alt="Ward furniture" data-pos="10% 50%"></figure></div>
+    </article>
+  </div>
+  <div class="cor__dots" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span><span>4</span></div>
+</section>
 
-    <section class="cf-expertise-intro" id="expertise" aria-labelledby="cf-expertise-title">
-      <div class="cf-expertise-intro__heading">
-        <p class="cf-eyebrow">Our Expertise</p>
-        <h2 class="cf-section-title" id="cf-expertise-title">Multi-Material Manufacturing Solutions</h2>
-      </div>
-      <div class="cf-expertise-intro__copy">
-        <p>From healthcare furniture and laboratory fume hoods to industrial warehouse racks and HVAC turnkey solutions - we deliver comprehensive manufacturing services in steel, metal, and wood across all industries with 40+ years of Chameza Group excellence.</p>
-        <a class="cf-text-link" href="#expertise-showcases">Learn More <span aria-hidden="true">Ã¢â€ Ëœ</span></a>
-      </div>
-    </section>
+<!-- 5. DETAILS -->
+<section class="det" id="gallery" aria-labelledby="dt">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs></svg>
+  <svg class="dsk dsk-l" viewBox="0 0 260 280" aria-hidden="true">
+    <path class="dr" pathLength="1" d="M14 30 L12 250"/><path class="dr" pathLength="1" d="M19 28 L16 254"/>
+    <path class="dr" pathLength="1" d="M22 252 L108 186"/><path class="dr" pathLength="1" d="M58 58 L104 118"/>
+    <path class="dr" pathLength="1" d="M120 104 V186 H176 V104 Z"/><path class="dr" pathLength="1" d="M124 108 V182"/>
+    <path class="dr" pathLength="1" d="M176 104 L214 70"/><path class="dr" pathLength="1" d="M176 186 L242 250"/>
+    <path class="dr" pathLength="1" d="M214 40 V226"/><path class="dr" pathLength="1" d="M221 38 L220 230"/>
+    <path class="dr" pathLength="1" d="M46 208 L112 192 V168 L46 184 Z"/><path class="dr" pathLength="1" d="M46 184 V152 L54 150 V186"/>
+    <path class="dr" pathLength="1" d="M112 168 L120 165 V190"/><path class="dr" pathLength="1" d="M54 192 L108 179 M54 197 L108 184 M54 202 L108 189"/>
+    <path class="dr" pathLength="1" d="M150 62 V138 M140 64 H160 M144 138 H158"/>
+  </svg>
+  <svg class="dsk dsk-r" viewBox="0 0 280 200" aria-hidden="true">
+    <path class="dr" pathLength="1" d="M82 12 H132 V78 H80 Z"/><path class="dr" pathLength="1" d="M85 16 H135 V80"/>
+    <path class="dr" pathLength="1" d="M10 80 H82 M10 80 V106 H150 V80 H134"/><path class="dr" pathLength="1" d="M12 84 V110 H152"/>
+    <path class="dr" pathLength="1" d="M150 60 L206 38 V74 L150 92 Z"/><path class="dr" pathLength="1" d="M152 64 L204 44 M206 74 V104 H250 V76 H206"/>
+    <path class="dr" pathLength="1" d="M84 106 V160 L206 90 M90 166 L214 108"/><path class="dr" pathLength="1" d="M88 120 H200 M88 134 H178"/>
+    <path class="dr" pathLength="1" d="M108 20 V130 M180 52 V100 M22 120 H84"/>
+  </svg>
+  <div class="det__t">
+    <p class="br"><span>[</span> Craftsmanship <span>]</span></p>
+    <h2 id="dt">Precision,<br>in every detail.</h2>
+    <p class="det__p">From material selection and clean joins to accurate finishes, every detail contributes to strength, function and a refined final product.</p>
+  </div>
+  <div class="det__imgs">
+    <figure class="di"><div class="f" data-k="bed" data-alt="Hospital bed" data-pos="20% 60%"></div><figcaption class="dc"><span>01 / 09</span><strong>Hospital bed</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="chair" data-alt="Patient chair" data-pos="85% 65%"></div><figcaption class="dc"><span>02 / 09</span><strong>Patient chair</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="trolley" data-alt="Medical trolley" data-pos="75% 45%"></div><figcaption class="dc"><span>03 / 09</span><strong>Medical trolley</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="hero" data-alt="Hospital furniture" data-pos="50% 55%"></div><figcaption class="dc"><span>04 / 09</span><strong>Hospital furniture</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="cabinet" data-alt="Hospital cabinet" data-pos="12% 40%"></div><figcaption class="dc"><span>05 / 09</span><strong>Hospital cabinet</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="storage" data-alt="Industrial storage" data-pos="60% 70%"></div><figcaption class="dc"><span>06 / 09</span><strong>Industrial storage</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="equip" data-alt="Medical equipment" data-pos="50% 25%"></div><figcaption class="dc"><span>07 / 09</span><strong>Medical equipment</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="ward" data-alt="Hospital ward furniture detail" data-pos="50% 50%"></div><figcaption class="dc"><span>08 / 09</span><strong>Hospital ward furniture detail</strong></figcaption></figure>
+    <figure class="di"><div class="f" data-k="custom" data-alt="Custom healthcare furniture detail" data-pos="50% 50%"></div><figcaption class="dc"><span>09 / 09</span><strong>Custom healthcare furniture detail</strong></figcaption></figure>
+  </div>
+</section>
 
-    <section class="cf-manufacturing-note" aria-labelledby="cf-manufacturing-note-title">
-      <div>
-        <p class="cf-eyebrow">Multi-Material Manufacturing</p>
-        <h2 id="cf-manufacturing-note-title">Multi-Material Manufacturing Solutions</h2>
-      </div>
-      <div class="cf-manufacturing-note__copy">
-        <p>From healthcare furniture and laboratory fume hoods to industrial warehouse racks and HVAC turnkey solutions - we deliver comprehensive manufacturing services in steel, metal, and wood across all industries with 40+ years of Chameza Group excellence.</p>
-        <a class="cf-button cf-button--red" href="#expertise-showcases">Learn More <span aria-hidden="true">Ã¢â€ Ëœ</span></a>
-      </div>
-    </section>
+<!-- 6. QUALITY -->
 
-    <section class="cf-expertise-list" id="expertise-showcases" aria-label="Manufacturing expertise">
-      <div class="cf-expertise-list__inner">
-        <article class="cf-expertise-item" id="hospital-furniture" aria-labelledby="cf-hospital-title">
-          <!-- IMAGE PLACEHOLDER: EXPERTISE HOSPITAL FURNITURE -->
-          <figure class="cf-media" data-image-slot="expertise-hospital-furniture" data-image-src="./assets/images/hospital6.png" data-image-alt="Hospital furniture">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-expertise-item__copy">
-            <span class="cf-expertise-item__index">01</span>
-            <h3 class="cf-expertise-item__title" id="cf-hospital-title">Hospital Furniture</h3>
-            <p class="cf-expertise-item__description">Specialized healthcare furniture including hospital beds, medical trolleys, and all hospital-related furniture with safety compliance standards.</p>
-            <a class="cf-text-link" href="#portfolio-healthcare">Read More <span aria-hidden="true">Ã¢â€ â€”</span></a>
-          </div>
-        </article>
 
-        <article class="cf-expertise-item cf-expertise-item--reverse" id="laboratory-fume-hoods" aria-labelledby="cf-laboratory-title">
-          <!-- IMAGE PLACEHOLDER: EXPERTISE LABORATORY FUME HOODS -->
-          <figure class="cf-media" data-image-slot="expertise-laboratory-fume-hoods" data-image-src="./assets/images/fabrication2.png" data-image-alt="Laboratory fume hoods">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-expertise-item__copy">
-            <span class="cf-expertise-item__index">02</span>
-            <h3 class="cf-expertise-item__title" id="cf-laboratory-title">Laboratory Fume Hoods</h3>
-            <p class="cf-expertise-item__description">All types of laboratory fume hoods, lab benches, and safety equipment designed for research facilities and industrial laboratories.</p>
-            <a class="cf-text-link" href="#portfolio-laboratory">Read More <span aria-hidden="true">Ã¢â€ â€”</span></a>
-          </div>
-        </article>
+<!-- 7. CTA -->
 
-        <article class="cf-expertise-item" id="warehouse-racks" aria-labelledby="cf-racks-title">
-          <!-- IMAGE PLACEHOLDER: EXPERTISE WAREHOUSE RACKS -->
-          <figure class="cf-media" data-image-slot="expertise-warehouse-racks" data-image-src="./assets/images/fabrication3.png" data-image-alt="Warehouse storage racks">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-expertise-item__copy">
-            <span class="cf-expertise-item__index">03</span>
-            <h3 class="cf-expertise-item__title" id="cf-racks-title">Warehouse Racks</h3>
-            <p class="cf-expertise-item__description">Heavy-duty warehouse storage racks and industrial shelving systems designed for maximum space utilization and load-bearing capacity.</p>
-            <a class="cf-text-link" href="#portfolio-industrial">Read More <span aria-hidden="true">Ã¢â€ â€”</span></a>
-          </div>
-        </article>
+</main>
+<div id="footer-placeholder"></div>
 
-        <article class="cf-expertise-item cf-expertise-item--reverse" id="hvac-turnkey-solutions" aria-labelledby="cf-hvac-title">
-          <!-- IMAGE PLACEHOLDER: EXPERTISE HVAC TURNKEY SOLUTIONS -->
-          <figure class="cf-media" data-image-slot="expertise-hvac-turnkey-solutions" data-image-src="./assets/images/fabrication3.png" data-image-alt="HVAC turnkey solutions">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-expertise-item__copy">
-            <span class="cf-expertise-item__index">04</span>
-            <h3 class="cf-expertise-item__title" id="cf-hvac-title">HVAC Turnkey Solutions</h3>
-            <p class="cf-expertise-item__description">Complete HVAC system design and installation for all industries, ensuring optimal climate control and air quality management.</p>
-            <a class="cf-text-link" href="#portfolio-hvac">Read More <span aria-hidden="true">Ã¢â€ â€”</span></a>
-          </div>
-        </article>
+<script>
+(() => {
+/* ===== IMAGES =====
+ EXPLICIT: exact paths of your hospital photos (highest priority), e.g. ['./assets/images/ward-bed.jpg','./assets/images/trolley.png']
+ If left empty, the page auto-finds ./assets/images/hospital1 ... hospital30 (png / webp / jpg) and spreads them over every slot.
+ MAP (optional): force one slot, e.g. {hero:'./assets/images/xyz.jpg'} */
+const EXPLICIT=[]; // Add exact image paths here if your filenames are different.
+const MAP={};      // Optional: {bed:'./assets/images/bed.jpg', trolley:'./assets/images/trolley.jpg'}
+const D='./assets/images/';
 
-        <article class="cf-expertise-item" id="workstations-workbenches" aria-labelledby="cf-workstations-title">
-          <!-- IMAGE PLACEHOLDER: EXPERTISE WORKSTATIONS AND WORKBENCHES -->
-          <figure class="cf-media" data-image-slot="expertise-workstations-workbenches" data-image-src="./assets/images/fabrication4.png" data-image-alt="Industrial workstations and workbenches">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-expertise-item__copy">
-            <span class="cf-expertise-item__index">05</span>
-            <h3 class="cf-expertise-item__title" id="cf-workstations-title">Workstations &amp; Workbenches</h3>
-            <p class="cf-expertise-item__description">Industrial-grade workbenches and workstations designed for maximum productivity and durability in demanding work environments.</p>
-            <a class="cf-text-link" href="#portfolio-workstations">Read More <span aria-hidden="true">Ã¢â€ â€”</span></a>
-          </div>
-        </article>
+const root=document.documentElement;
+const $=(s,c=document)=>c.querySelector(s);
+const $$=(s,c=document)=>[...c.querySelectorAll(s)];
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const clamp=n=>Math.max(0,Math.min(1,n));
 
-        <article class="cf-expertise-item cf-expertise-item--reverse" id="office-furniture" aria-labelledby="cf-office-title">
-          <!-- IMAGE PLACEHOLDER: EXPERTISE OFFICE FURNITURE -->
-          <figure class="cf-media" data-image-slot="expertise-office-furniture" data-image-src="./assets/images/fabrication5.png" data-image-alt="Office and commercial furniture">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-expertise-item__copy">
-            <span class="cf-expertise-item__index">06</span>
-            <h3 class="cf-expertise-item__title" id="cf-office-title">Office Furniture</h3>
-            <p class="cf-expertise-item__description">Comprehensive office and commercial furniture solutions including desks, chairs, lockers, and storage systems for modern business environments.</p>
-            <a class="cf-text-link" href="#portfolio-commercial">Read More <span aria-hidden="true">Ã¢â€ â€”</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u});
+const cands=[...EXPLICIT];
+if(!cands.length){
+  for(let n=1;n<=30;n++)['png','webp','jpg','jpeg'].forEach(e=>cands.push(`${D}hospital${n}.${e}`));
+  ['hospital.png','hospita5.png','hospital6.png'].forEach(name=>cands.push(D+name));
+}
+const poolP=Promise.all(cands.map(probe)).then(r=>[...new Set(r.filter(Boolean))]);
+const domP=new Promise(r=>document.readyState==='loading'?document.addEventListener('DOMContentLoaded',r,{once:true}):r());
+Promise.all([poolP,domP]).then(([pool])=>{try{boot(pool)}catch(e){console.error(e);cleanupIntro()}});
 
-    <section class="cf-portfolio" id="portfolio" aria-labelledby="cf-portfolio-title">
-      <div class="cf-portfolio__intro">
-        <div>
-          <p class="cf-eyebrow">Our Portfolio</p>
-          <h2 class="cf-section-title" id="cf-portfolio-title">Multi-Material Manufacturing Projects</h2>
-        </div>
-        <p class="cf-section-copy">Explore our diverse portfolio showcasing healthcare, laboratory, industrial, and HVAC projects delivered with 40+ years of Chameza Group excellence across all industries.</p>
-      </div>
+function cleanupIntro(){const i=$('#hc-intro');if(i)i.remove();root.classList.remove('hc-locked')}
 
-      <div class="cf-project-grid">
-        <article class="cf-project cf-project--wide" id="portfolio-healthcare">
-          <!-- IMAGE PLACEHOLDER: PORTFOLIO HEALTHCARE SOLUTIONS -->
-          <figure class="cf-media cf-project__media" data-image-slot="portfolio-healthcare-solutions" data-image-src="./assets/images/fabrication6.png" data-image-alt="Hospital furniture and medical equipment project">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-project__meta">
-            <p class="cf-project__category">Healthcare Solutions</p>
-            <span class="cf-project__number">01</span>
-          </div>
-          <h3 class="cf-project__title">Hospital Furniture &amp; Medical Equipment</h3>
-        </article>
+function split(el,mode,label){
+  if(!el)return[];
+  if(el._p)return el._p;
+  const text=el.textContent.replace(/\s+/g,' ').trim();
+  if(label!==false)el.setAttribute('aria-label',text);
+  el.textContent='';
+  const parts=[],list=text.split(' ');
+  list.forEach((word,i)=>{
+    const w=document.createElement('span');w.className='sw';w.setAttribute('aria-hidden','true');
+    const mk=t=>{const c=document.createElement('span');c.className='sc';c.textContent=t;w.appendChild(c);parts.push(c)};
+    if(mode==='chars')[...word].forEach(mk);else mk(word);
+    el.appendChild(w);if(i<list.length-1)el.appendChild(document.createTextNode(' '));
+  });
+  el._p=parts;return parts;
+}
 
-        <article class="cf-project cf-project--narrow" id="portfolio-laboratory">
-          <!-- IMAGE PLACEHOLDER: PORTFOLIO LABORATORY SOLUTIONS -->
-          <figure class="cf-media cf-project__media" data-image-slot="portfolio-laboratory-solutions" data-image-src="./assets/images/fabrication7.png" data-image-alt="Laboratory fume hoods and safety equipment project">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-project__meta">
-            <p class="cf-project__category">Laboratory Solutions</p>
-            <span class="cf-project__number">02</span>
-          </div>
-          <h3 class="cf-project__title">Laboratory Fume Hoods &amp; Safety Equipment</h3>
-        </article>
+function boot(pool){
+  if(!pool.length)console.warn('V STEEL: No matching photos found in ./assets/images/. Add exact paths to EXPLICIT.');
+  /* assign images */
+  let refreshT;
+  const refresh=()=>{clearTimeout(refreshT);refreshT=setTimeout(()=>window.ScrollTrigger&&window.ScrollTrigger.refresh(),150)};
+  const srcOf=(f,idx)=>MAP[f.dataset.k]||(pool.length?pool[idx%pool.length]:null);
+  const slots=$$('[data-k]');
+  slots.forEach((f,idx)=>{
+    const src=srcOf(f,idx);
+    if(!src){f.classList.add('miss');return}
+    const i=new Image();
+    i.alt=f.dataset.alt||'V STEEL healthcare furniture';
+    i.decoding='async';
+    if(f.dataset.pos)i.style.objectPosition=f.dataset.pos;
+    i.onload=()=>{i.classList.add('ok');refresh()};
+    i.onerror=()=>f.classList.add('miss');
+    i.src=src;f.prepend(i);
+  });
+  const heroSrc=srcOf($('#hcMain [data-k]'),slots.indexOf($('#hcMain [data-k]')));
 
-        <article class="cf-project cf-project--offset" id="portfolio-industrial">
-          <!-- IMAGE PLACEHOLDER: PORTFOLIO INDUSTRIAL SOLUTIONS -->
-          <figure class="cf-media cf-project__media" data-image-slot="portfolio-industrial-solutions" data-image-src="./assets/images/fabrication8.png" data-image-alt="Warehouse racks and industrial storage project">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-project__meta">
-            <p class="cf-project__category">Industrial Solutions</p>
-            <span class="cf-project__number">03</span>
-          </div>
-          <h3 class="cf-project__title">Warehouse Racks &amp; Industrial Storage</h3>
-        </article>
+  /* scrub-read headline words */
+  $$('.split').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ')});
 
-        <article class="cf-project cf-project--offset-wide" id="portfolio-hvac">
-          <!-- IMAGE PLACEHOLDER: PORTFOLIO HVAC SOLUTIONS -->
-          <figure class="cf-media cf-project__media" data-image-slot="portfolio-hvac-solutions" data-image-src="./assets/images/fabrication9.png" data-image-alt="HVAC turnkey system installation project">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-project__meta">
-            <p class="cf-project__category">HVAC Solutions</p>
-            <span class="cf-project__number">04</span>
-          </div>
-          <h3 class="cf-project__title">HVAC Turnkey System Installation</h3>
-        </article>
+  /* progress bar + scroll state */
+  const bar=$('#hcProgress');let tick=false;
+  const frame=()=>{tick=false;const m=root.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};
+  addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
 
-        <article class="cf-project cf-project--last-wide" id="portfolio-workstations">
-          <!-- IMAGE PLACEHOLDER: PORTFOLIO INDUSTRIAL WORKSTATIONS -->
-          <figure class="cf-media cf-project__media" data-image-slot="portfolio-industrial-workstations" data-image-src="./assets/images/fabrication10.png" data-image-alt="Workstations and industrial workbenches project">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-project__meta">
-            <p class="cf-project__category">Industrial Workstations</p>
-            <span class="cf-project__number">05</span>
-          </div>
-          <h3 class="cf-project__title">Workstations &amp; Industrial Workbenches</h3>
-        </article>
+  /* story: swap frame image as steps scroll through */
+  const steps=$$('.step'),sfs=$$('.sf');
+  if('IntersectionObserver' in window){
+    const io=new IntersectionObserver(es=>es.forEach(e=>{
+      if(!e.isIntersecting)return;
+      const i=steps.indexOf(e.target);
+      steps.forEach((s,n)=>s.classList.toggle('on',n===i));
+      sfs.forEach((s,n)=>s.classList.toggle('on',n===i));
+    }),{rootMargin:'-45% 0px -45% 0px'});
+    steps.forEach(s=>io.observe(s));
+  }else{steps.forEach(s=>s.classList.add('on'))}
 
-        <article class="cf-project cf-project--last-narrow" id="portfolio-commercial">
-          <!-- IMAGE PLACEHOLDER: PORTFOLIO COMMERCIAL SOLUTIONS -->
-          <figure class="cf-media cf-project__media" data-image-slot="portfolio-commercial-solutions" data-image-src="./assets/images/hospita5.png" data-image-alt="Office and commercial furniture project">
-            <span class="cf-media__marker" aria-hidden="true"></span>
-          </figure>
-          <div class="cf-project__meta">
-            <p class="cf-project__category">Commercial Solutions</p>
-            <span class="cf-project__number">06</span>
-          </div>
-          <h3 class="cf-project__title">Office &amp; Commercial Furniture</h3>
-        </article>
-      </div>
-    </section>
+  /* cursor + magnetic */
+  if(fine&&!reduced){
+    const c=document.createElement('div');c.className='hc-cursor';c.setAttribute('aria-hidden','true');c.innerHTML='<i></i>';document.body.appendChild(c);
+    const lab=c.firstChild;let x=innerWidth/2,y=innerHeight/2,tx=x,ty=y;
+    addEventListener('mousemove',e=>{tx=e.clientX;ty=e.clientY},{passive:true});
+    (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
+    document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-cursor]');if(t){lab.textContent=t.dataset.cursor;c.classList.add('on')}else c.classList.remove('on')});
+    $$('.bt,.lk').forEach(b=>{
+      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+      b.addEventListener('mouseleave',()=>{b.style.transform=''});
+    });
+  }
 
-    <section class="cf-faq" id="faq" aria-labelledby="cf-faq-title">
-      <div class="cf-faq__intro">
-        <p class="cf-eyebrow">Frequently Asked Questions</p>
-        <h2 class="cf-section-title" id="cf-faq-title">Multi-Material Manufacturing Excellence - Your Trusted Partner</h2>
-        <p class="cf-section-copy">Part of the Chameza Group with 40+ years of excellence, we deliver comprehensive manufacturing solutions from healthcare furniture and laboratory fume hoods to industrial warehouse racks and HVAC turnkey systems. Here are answers to common questions about our multi-industry expertise.</p>
-      </div>
+  /* ===== GSAP layer ===== */
+  const {gsap,ScrollTrigger}=window;
+  if(reduced||!gsap||!ScrollTrigger){
+    if(!reduced)console.error('V STEEL animations: GSAP or ScrollTrigger did not load.');
+    cleanupIntro();return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  const hasIntro=!!$('#hc-intro')&&pool.length>0;
+  if(!hasIntro)cleanupIntro();
 
-      <div class="cf-faq__list">
-        <article class="cf-faq__item is-open">
-          <h3>
-            <button class="cf-faq__question" type="button" aria-expanded="true" aria-controls="cf-faq-answer-1">
-              <span class="cf-faq__question-text">Q1. What makes Vishal Steel Products a trusted manufacturing partner?</span>
-              <span class="cf-faq__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="cf-faq__answer-wrap" id="cf-faq-answer-1" role="region" aria-hidden="false">
-            <div class="cf-faq__answer"><p>As part of the Chameza Group with 40+ years of excellence, we offer unique multi-material manufacturing capabilities in steel, metal, and wood. From healthcare furniture to HVAC turnkey solutions, we deliver comprehensive manufacturing services across all industries with proven expertise.</p></div>
-          </div>
-        </article>
+  let lenis=null;
+  if(window.Lenis){
+    lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t)),smoothWheel:true});
+    lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
+    window.__hcLenis=lenis;if(hasIntro)lenis.stop();
+    $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t&&a.getAttribute('href').length>1){e.preventDefault();lenis.scrollTo(t,{offset:-10,duration:1.4})}}));
+  }
 
-        <article class="cf-faq__item is-open">
-          <h3>
-            <button class="cf-faq__question" type="button" aria-expanded="true" aria-controls="cf-faq-answer-2">
-              <span class="cf-faq__question-text">Q2. Which industries do you serve with your manufacturing solutions?</span>
-              <span class="cf-faq__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="cf-faq__answer-wrap" id="cf-faq-answer-2" role="region" aria-hidden="false">
-            <div class="cf-faq__answer"><p>We serve healthcare (hospital beds, medical trolleys), laboratory (all types of fume hoods), industrial (warehouse racks, workbenches), HVAC (complete turnkey systems), and commercial sectors (office furniture). Our multi-industry expertise covers all manufacturing needs.</p></div>
-          </div>
-        </article>
+  /* hero: letter-by-letter title + arch windows rise */
+  const h1=$('#hcTitle');
+  const chars=[];
+  if(hasIntro){h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());$$('.ln>span',h1).forEach(s=>chars.push(...split(s,'chars',false)))}
+  const heroOther=$$('.brand,.hero__sub,.hero__note,.hint');
+  const heroIn=(tl,at)=>{
+    const later=d=>typeof at==='number'?at+d:`${at}+=${d}`;
+    if(chars.length)tl.fromTo(chars,{yPercent:118},{yPercent:0,duration:1.15,ease:'power4.out',stagger:.045},at);
+    tl.fromTo(heroOther,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.1,clearProps:'transform'},later(.3));
+    tl.fromTo('.arch--a .f,.arch--c .f',{yPercent:100},{yPercent:0,duration:1.3,ease:'expo.out',stagger:.15},later(.2));
+    tl.fromTo('.hc-badge',{scale:0,rotation:-200,autoAlpha:0},{scale:1,rotation:0,autoAlpha:1,duration:1.2,ease:'back.out(1.5)',clearProps:'transform'},later(.8));
+  };
 
-        <article class="cf-faq__item is-open">
-          <h3>
-            <button class="cf-faq__question" type="button" aria-expanded="true" aria-controls="cf-faq-answer-3">
-              <span class="cf-faq__question-text">Q3. Do you provide complete turnkey solutions?</span>
-              <span class="cf-faq__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="cf-faq__answer-wrap" id="cf-faq-answer-3" role="region" aria-hidden="false">
-            <div class="cf-faq__answer"><p>Yes! We specialize in complete turnkey solutions including HVAC system design and installation, laboratory setups with fume hoods, and industrial infrastructure. From design to installation, we handle end-to-end project delivery across all industries.</p></div>
-          </div>
-        </article>
+  /* hero parallax */
+  gsap.to('.arch--a',{y:-60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.arch--c',{y:-130,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero__txt',{y:-50,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
-        <article class="cf-faq__item is-open">
-          <h3>
-            <button class="cf-faq__question" type="button" aria-expanded="true" aria-controls="cf-faq-answer-4">
-              <span class="cf-faq__question-text">Q4. What safety standards do you follow for healthcare and laboratory products?</span>
-              <span class="cf-faq__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="cf-faq__answer-wrap" id="cf-faq-answer-4" role="region" aria-hidden="false">
-            <div class="cf-faq__answer"><p>All our healthcare furniture and laboratory fume hoods meet stringent safety compliance standards. We understand industry-specific requirements and regulations, ensuring our products deliver safety, reliability, and performance in critical environments.</p></div>
-          </div>
-        </article>
+  /* about */
+  gsap.fromTo('.split .w',{opacity:.14},{opacity:1,stagger:.08,ease:'none',scrollTrigger:{trigger:'.split',start:'top 82%',end:'bottom 45%',scrub:true}});
+  gsap.fromTo('.note',{y:60,autoAlpha:0},{y:0,autoAlpha:1,duration:.9,ease:'power3.out',stagger:.14,clearProps:'transform,opacity,visibility',scrollTrigger:{trigger:'.notes',start:'top 85%'}});
+  $$('.ring .dr').forEach(c=>gsap.fromTo(c,{strokeDashoffset:1,strokeDasharray:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:c,start:'top 90%',end:'top 45%',scrub:true}}));
+  gsap.fromTo('.about__fig',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'power4.inOut',clearProps:'clipPath',scrollTrigger:{trigger:'.about',start:'top 70%'}});
 
-        <article class="cf-faq__item is-open">
-          <h3>
-            <button class="cf-faq__question" type="button" aria-expanded="true" aria-controls="cf-faq-answer-5">
-              <span class="cf-faq__question-text">Q5. Can you handle large-scale industrial and commercial projects?</span>
-              <span class="cf-faq__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="cf-faq__answer-wrap" id="cf-faq-answer-5" role="region" aria-hidden="false">
-            <div class="cf-faq__answer"><p>Absolutely! With 500+ projects delivered and 250+ satisfied clients worldwide, we have proven expertise in large-scale projects. From warehouse rack systems to complete office furniture solutions, we handle projects of any size with professional project management.</p></div>
-          </div>
-        </article>
+  /* line-mask headings */
+  const masks=(sel,start)=>$$(sel).forEach(b=>gsap.from($$('.ln>span',b),{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:b,start:start||'top 82%'}}));
+  masks('.q>h2');masks('.cta h2');
+  gsap.from(split($('.story__h'),'words'),{yPercent:118,duration:1.1,stagger:.08,ease:'power4.out',scrollTrigger:{trigger:'.story__h',start:'top 85%'}});
 
-        <article class="cf-faq__item is-open">
-          <h3>
-            <button class="cf-faq__question" type="button" aria-expanded="true" aria-controls="cf-faq-answer-6">
-              <span class="cf-faq__question-text">Q6. Do you provide nationwide delivery and installation services?</span>
-              <span class="cf-faq__icon" aria-hidden="true"></span>
-            </button>
-          </h3>
-          <div class="cf-faq__answer-wrap" id="cf-faq-answer-6" role="region" aria-hidden="false">
-            <div class="cf-faq__answer"><p>Yes, we provide reliable nationwide delivery and professional installation services for all our products - from hospital furniture and laboratory fume hoods to HVAC systems and industrial equipment. Our experienced team ensures safe transport and proper installation.</p></div>
-          </div>
-        </article>
-      </div>
-    </section>
+  /* corridor: pinned horizontal on desktop, vertical on mobile */
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:901px)',()=>{
+    const cor=$('.cor'),track=$('.cor__track'),dots=$$('.cor__dots span');
+    cor.classList.add('is-pin');
+    const dist=()=>Math.max(0,track.scrollWidth-root.clientWidth);
+    const mv=gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:cor,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.8,anticipatePin:1,invalidateOnRefresh:true,
+      onUpdate:s=>{const i=Math.round(s.progress*(dots.length-1));dots.forEach((d,n)=>d.classList.toggle('on',n===i))}}});
+    $$('.panel').forEach(p=>{
+      gsap.fromTo($('.pv .a',p),{x:70},{x:-70,ease:'none',scrollTrigger:{trigger:p,containerAnimation:mv,start:'left right',end:'right left',scrub:true}});
+      gsap.fromTo($('.pv .b',p),{x:-110},{x:110,ease:'none',scrollTrigger:{trigger:p,containerAnimation:mv,start:'left right',end:'right left',scrub:true}});
+      gsap.from($$('.ln>span',p),{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:p,containerAnimation:mv,start:'left 70%',toggleActions:'play none none none'}});
+      gsap.from($$('.no,.pt p,.lk',p),{autoAlpha:0,y:24,duration:.8,stagger:.1,delay:.3,scrollTrigger:{trigger:p,containerAnimation:mv,start:'left 70%',toggleActions:'play none none none'}});
+    });
+    return()=>cor.classList.remove('is-pin');
+  });
+  mm.add('(max-width:900px)',()=>{
+    $$('.panel').forEach(p=>{
+      gsap.from($$('.ln>span',p),{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:p,start:'top 78%'}});
+      gsap.from($$('.no,.pt p,.lk,.pv',p),{autoAlpha:0,y:30,duration:.8,stagger:.1,delay:.2,scrollTrigger:{trigger:p,start:'top 78%'}});
+    });
+  });
 
-    <section class="cf-trust" id="industry-leaders" aria-labelledby="cf-trust-title">
-      <div class="cf-trust__intro">
-        <p class="cf-eyebrow">Industry Partnerships</p>
-        <h2 class="cf-section-title" id="cf-trust-title">Trusted by Industry Leaders Across Healthcare, Laboratory, Industrial &amp; HVAC Sectors</h2>
-        <p class="cf-section-copy">Part of the Chameza Group with 40+ years of excellence, our multi-material manufacturing solutions are trusted by 250+ clients worldwide. From healthcare furniture and laboratory fume hoods to industrial warehouse racks and HVAC turnkey systems - we deliver comprehensive solutions across all industries.</p>
-      </div>
+  /* quality, CTA */
+  /* details: sketches draw in, then every photo grows from the bottom-right corner */
+  const det=$('.det');
+  if(det){
+    gsap.fromTo($$('.dsk .dr',det),{strokeDashoffset:1},{strokeDashoffset:0,duration:2.8,stagger:.06,ease:'power1.inOut',scrollTrigger:{trigger:det,start:'top 75%',once:true}});
+    gsap.from('.det__t>*',{autoAlpha:0,y:30,duration:1.1,stagger:.12,scrollTrigger:{trigger:det,start:'top 70%',once:true}});
+    const buildDet=c=>{
+      det.classList.add('is-pin');
+      const layers=$$('.di',det),n=layers.length,full='inset(0vh 0vw 0vh 0vw round 0px)';
+      gsap.set(layers,{clipPath:`inset(${c} round 6px)`,autoAlpha:0});
+      gsap.set($$('.dc',det),{autoAlpha:0,y:24});
+      gsap.set(layers[0],{autoAlpha:1});
+      const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:det,start:'top top',end:`+=${n*85}%`,pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
+      tl.to('.det__t',{autoAlpha:0,y:-40,scale:.96,duration:1.1},.4)
+        .to('.dsk-l',{x:-50,autoAlpha:0,duration:1.1},.4)
+        .to('.dsk-r',{x:50,autoAlpha:0,duration:1.1},.4);
+      layers.forEach((l,i)=>{
+        const t=i*1.5,im=$('.f img',l);
+        if(i>0)tl.set(l,{autoAlpha:1},t);
+        tl.to(l,{clipPath:full,duration:1.2,ease:'power2.inOut'},t);
+        if(im)tl.fromTo(im,{scale:1.14},{scale:1,duration:1.2},t);
+        tl.to($('.dc',l),{autoAlpha:1,y:0,duration:.5},t+.8);
+      });
+      tl.to({},{duration:.8});
+      return()=>det.classList.remove('is-pin');
+    };
+    mm.add('(min-width:901px)',()=>buildDet('70vh 4vw 6vh 74vw'));
+    mm.add('(max-width:900px)',()=>buildDet('66vh 5vw 6vh 50vw'));
+  }
 
-      <div class="cf-trust__stats" aria-label="Company experience and project reach">
-        <div class="cf-trust__stat"><strong>40+</strong><span>Years of Chameza Group excellence</span></div>
-        <div class="cf-trust__stat"><strong>500+</strong><span>Projects delivered</span></div>
-        <div class="cf-trust__stat"><strong>250+</strong><span>Satisfied clients worldwide</span></div>
-      </div>
+  gsap.fromTo('.mon',{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.mon',start:'top 88%'}});
+  gsap.from('.vit>div',{autoAlpha:0,y:30,stagger:.12,duration:.8,scrollTrigger:{trigger:'.vit',start:'top 88%'}});
+  gsap.from('.ca .bt',{autoAlpha:0,y:30,stagger:.12,duration:.8,scrollTrigger:{trigger:'.ca',start:'top 92%'}});
+  addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
+  document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
+  document.addEventListener('vs:components-loaded',()=>ScrollTrigger.refresh(),{once:true});
 
-      <div class="cf-trust__brands" aria-label="Existing client and partner logos">
-        <div class="cf-trust__brand"><img src="./assets/images/icons/1.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/2.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/3.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/4.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/5.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/6.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/7.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/8.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/9.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/10.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/11.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/12.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-        <div class="cf-trust__brand"><img src="./assets/images/icons/13.webp" width="220" height="150" alt="" loading="lazy" decoding="async"></div>
-      </div>
-
-      <div class="cf-trust__contact">
-        <a class="cf-button cf-button--red" href="tel:+9183879 97777">Call Us Now <span aria-hidden="true">Ã¢â€ â€”</span></a>
-        <a class="cf-trust__phone" href="tel:+9183879 97777">+91 83879 97777</a>
-      </div>
-    </section>
-  </main>
-  <div id="footer-placeholder"></div>
-
-  <script>
-    (() => {
-      let initialized = false;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-      function initializeConfiguredImages() {
-        document.querySelectorAll("[data-image-slot]").forEach((slot) => {
-          const source = (slot.dataset.imageSrc || "").trim();
-          if (!source || slot.dataset.imageInitialized === "true") {
-            return;
-          }
-
-          slot.dataset.imageInitialized = "true";
-          const image = new Image();
-          image.className = "cf-media__image";
-          image.alt = slot.dataset.imageAlt || "";
-          image.width = 1600;
-          image.height = 1200;
-          image.loading = slot.dataset.imageSlot === "hero-manufacturing-visual" ? "eager" : "lazy";
-          image.decoding = "async";
-          image.addEventListener("load", () => {
-            slot.classList.add("has-image");
-            if (window.ScrollTrigger && !reducedMotion) {
-              window.ScrollTrigger.refresh();
-            }
-          }, { once: true });
-          image.addEventListener("error", () => {
-            slot.classList.add("has-image-error");
-            console.error(`Could not load configured image for ${slot.dataset.imageSlot}: ${source}`);
-          }, { once: true });
-          slot.appendChild(image);
-          image.src = source;
-        });
-      }
-
-      function initializeFaq() {
-        const faq = document.querySelector(".cf-faq");
-        if (!faq || faq.dataset.initialized === "true") {
-          return;
-        }
-
-        const items = Array.from(faq.querySelectorAll(".cf-faq__item"));
-        items.forEach((item, index) => {
-          const button = item.querySelector(".cf-faq__question");
-          const answer = item.querySelector(".cf-faq__answer-wrap");
-          const isOpen = index === 0;
-          item.classList.toggle("is-open", isOpen);
-          button.setAttribute("aria-expanded", String(isOpen));
-          answer.setAttribute("aria-hidden", String(!isOpen));
-          button.addEventListener("click", () => {
-            const shouldOpen = button.getAttribute("aria-expanded") !== "true";
-            items.forEach((other) => {
-              const otherButton = other.querySelector(".cf-faq__question");
-              const otherAnswer = other.querySelector(".cf-faq__answer-wrap");
-              const open = other === item && shouldOpen;
-              other.classList.toggle("is-open", open);
-              otherButton.setAttribute("aria-expanded", String(open));
-              otherAnswer.setAttribute("aria-hidden", String(!open));
-            });
-          });
-        });
-
-        faq.classList.add("is-enhanced");
-        faq.dataset.initialized = "true";
-      }
-
-      function initializeAnimations() {
-        if (reducedMotion || !window.gsap || !window.ScrollTrigger) {
-          return;
-        }
-
-        const gsap = window.gsap;
-        const ScrollTrigger = window.ScrollTrigger;
-        gsap.registerPlugin(ScrollTrigger);
-
-        const hero = document.querySelector(".cf-hero");
-        if (hero) {
-          const timeline = gsap.timeline({ defaults: { ease: "power3.out" } });
-          timeline
-            .fromTo(hero.querySelector(".cf-eyebrow"), { y: 18, opacity: 0 }, { y: 0, opacity: 1, duration: 0.62 })
-            .fromTo(hero.querySelectorAll(".cf-hero__title-line span"), { yPercent: 112 }, { yPercent: 0, duration: 0.9, stagger: 0.11 }, "-=0.28")
-            .fromTo(hero.querySelector(".cf-hero__description"), { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65 }, "-=0.35")
-            .fromTo(hero.querySelectorAll(".cf-hero__actions > *"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.5, stagger: 0.08 }, "-=0.28")
-            .fromTo(hero.querySelector(".cf-hero__visual"), { clipPath: "inset(7% 6% 7% 6%)", scale: 0.96 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.15, ease: "power3.inOut" }, 0.12);
-        }
-
-        gsap.utils.toArray(".cf-service").forEach((service, index) => {
-          ScrollTrigger.create({
-            trigger: service,
-            start: "top 88%",
-            once: true,
-            onEnter: () => gsap.fromTo(service, {
-              y: 24 + (index % 2) * 8,
-              opacity: 0
-            }, {
-              y: 0,
-              opacity: 1,
-              duration: 0.7,
-              delay: (index % 4) * 0.055,
-              ease: "power3.out"
-            })
-          });
-        });
-
-        gsap.utils.toArray(".cf-expertise-item").forEach((item, index) => {
-          const media = item.querySelector(".cf-media");
-          const copy = item.querySelector(".cf-expertise-item__copy");
-          ScrollTrigger.create({
-            trigger: item,
-            start: "top 78%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(media, {
-                clipPath: "inset(8% 7% 8% 7%)",
-                scale: 0.96
-              }, {
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: 1,
-                duration: 1,
-                ease: "power3.inOut"
-              });
-              gsap.fromTo(copy, {
-                x: index % 2 ? -28 : 28,
-                y: 14,
-                opacity: 0
-              }, {
-                x: 0,
-                y: 0,
-                opacity: 1,
-                duration: 0.75,
-                delay: 0.12,
-                ease: "power3.out"
-              });
-            }
-          });
-          gsap.to(media, {
-            yPercent: -2.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: item,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.7
-            }
-          });
-        });
-
-        gsap.utils.toArray(".cf-project").forEach((project, index) => {
-          const media = project.querySelector(".cf-project__media");
-          const title = project.querySelector(".cf-project__title");
-          ScrollTrigger.create({
-            trigger: project,
-            start: "top 82%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(media, {
-                clipPath: "inset(6% 5% 6% 5%)",
-                scale: 0.97
-              }, {
-                clipPath: "inset(0% 0% 0% 0%)",
-                scale: 1,
-                duration: 0.95,
-                ease: "power3.inOut"
-              });
-              gsap.fromTo([project.querySelector(".cf-project__meta"), title], {
-                y: 18,
-                opacity: 0
-              }, {
-                y: 0,
-                opacity: 1,
-                duration: 0.62,
-                stagger: 0.1,
-                delay: 0.13 + (index % 2) * 0.06,
-                ease: "power3.out"
-              });
-            }
-          });
-        });
-
-        const faqIntro = document.querySelector(".cf-faq__intro");
-        if (faqIntro) {
-          ScrollTrigger.create({
-            trigger: faqIntro,
-            start: "top 80%",
-            once: true,
-            onEnter: () => gsap.fromTo(faqIntro, { x: -26, opacity: 0 }, {
-              x: 0,
-              opacity: 1,
-              duration: 0.8,
-              ease: "power3.out"
-            })
-          });
-        }
-
-        gsap.utils.toArray(".cf-faq__item").forEach((item, index) => {
-          ScrollTrigger.create({
-            trigger: item,
-            start: "top 88%",
-            once: true,
-            onEnter: () => gsap.fromTo(item, { x: index % 2 ? 14 : 0, opacity: 0 }, {
-              x: 0,
-              opacity: 1,
-              duration: 0.62,
-              ease: "power3.out"
-            })
-          });
-        });
-
-        const trustIntro = document.querySelector(".cf-trust__intro");
-        if (trustIntro) {
-          ScrollTrigger.create({
-            trigger: trustIntro,
-            start: "top 82%",
-            once: true,
-            onEnter: () => gsap.fromTo(trustIntro, { y: 26, opacity: 0 }, {
-              y: 0,
-              opacity: 1,
-              duration: 0.85,
-              ease: "power3.out"
-            })
-          });
-        }
-
-        gsap.utils.toArray(".cf-trust__stat, .cf-trust__brand").forEach((element, index) => {
-          ScrollTrigger.create({
-            trigger: element,
-            start: "top 90%",
-            once: true,
-            onEnter: () => gsap.fromTo(element, {
-              y: index % 2 ? 12 : 20,
-              opacity: 0,
-              scale: 0.98
-            }, {
-              y: 0,
-              opacity: 1,
-              scale: 1,
-              duration: 0.62,
-              delay: (index % 7) * 0.04,
-              ease: "power3.out"
-            })
-          });
-        });
-
-        const heroVisual = document.querySelector(".cf-hero__visual");
-        if (heroVisual && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          heroVisual.addEventListener("pointermove", (event) => {
-            const bounds = heroVisual.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            gsap.to(heroVisual, {
-              rotationY: x * 2.4,
-              rotationX: -y * 2,
-              transformPerspective: 1300,
-              duration: 0.65,
-              ease: "power2.out"
-            });
-          }, { passive: true });
-          heroVisual.addEventListener("pointerleave", () => {
-            gsap.to(heroVisual, {
-              rotationX: 0,
-              rotationY: 0,
-              duration: 0.7,
-              ease: "power2.out"
-            });
-          }, { passive: true });
-        }
-      }
-
-      function initializePage() {
-        if (initialized) {
-          return;
-        }
-        initialized = true;
-        initializeConfiguredImages();
-        initializeFaq();
-        initializeAnimations();
-
-        const refresh = () => {
-          if (window.ScrollTrigger && !reducedMotion) {
-            window.ScrollTrigger.refresh();
-          }
-        };
-        window.addEventListener("load", refresh, { once: true });
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(refresh);
-        }
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initializePage, { once: true });
-      } else {
-        initializePage();
-      }
-    })();
-  </script>
+  /* ===== intro: strip folds in, centre photo fills the screen, then drops into the middle arch ===== */
+  if(!hasIntro){heroIn(gsap.timeline(),.1);return}
+  const intro=$('#hc-intro'),islots=$$('.hci-slot',intro),cs=$('.hci-slot.c',intro),th=$('.hci-th',cs);
+  const others=islots.filter(s=>s!==cs),title=$('.hci-title',intro),tchars=[];
+  const rest=pool.filter(p=>p!==heroSrc);
+  islots.forEach((s,i)=>{
+    const src=i===3?heroSrc:(rest.length?rest[(i<3?i:i-1)%rest.length]:heroSrc);
+    const im=new Image();im.alt='';im.decoding='async';im.src=src;$('.hci-th',s).appendChild(im);
+  });
+  $$(':scope > span',title).forEach(s=>tchars.push(...split(s,'chars',false)));
+  const nav=$('#navbar-placeholder');gsap.set(nav,{autoAlpha:0});
+  const vw=()=>root.clientWidth,vh=()=>root.clientHeight;
+  const archInset=()=>{const r=$('#hcMain').getBoundingClientRect(),rad=Math.min(r.width,r.height)/2;return `inset(${r.top}px ${vw()-r.right}px ${vh()-r.bottom}px ${r.left}px round ${rad}px ${rad}px 0px 0px)`};
+  const finish=()=>{cleanupIntro();gsap.set(nav,{clearProps:'opacity,visibility'});lenis&&lenis.start();ScrollTrigger.refresh()};
+  const img=$('img',th);
+  Promise.race([Promise.all($$('img',intro).map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,3500))]).then(()=>{
+    const c=cs.getBoundingClientRect(),cx=c.left+c.width/2;
+    const tl=gsap.timeline({onComplete:finish});
+    tl.set(title,{autoAlpha:1},0);
+    tl.fromTo(islots,{autoAlpha:0,y:-34},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',clearProps:'transform',stagger:{each:.07,from:'center'}},.1);
+    tl.fromTo(tchars,{yPercent:118},{yPercent:0,duration:1.1,ease:'power4.out',stagger:.05},.35);
+    tl.addLabel('fold',2.7);
+    tl.to(others,{x:(i,el)=>{const r=el.getBoundingClientRect();return cx-(r.left+r.width/2)},scaleX:.14,rotationY:(i,el)=>el.getBoundingClientRect().left<c.left?72:-72,transformPerspective:700,autoAlpha:0,duration:1.1,ease:'power3.inOut',stagger:{each:.09,from:'edges'}},'fold');
+    tl.addLabel('expand',3.75);
+    tl.to(tchars,{yPercent:-120,duration:.8,ease:'power3.in',stagger:.02},'expand-=.15');
+    tl.add(()=>{const r=th.getBoundingClientRect();gsap.set(th,{position:'fixed',top:r.top,left:r.left,width:r.width,height:r.height,right:'auto',bottom:'auto',zIndex:10,borderRadius:0})},'expand');
+    tl.fromTo(th,{top:c.top,left:c.left,width:c.width,height:c.height},{top:0,left:0,width:()=>vw(),height:()=>vh(),duration:1.7,ease:'expo.inOut',immediateRender:false},'expand');
+    tl.fromTo(img,{scale:1},{scale:1.22,duration:1.7,ease:'expo.inOut',immediateRender:false},'expand');
+    tl.addLabel('full','expand+=1.7');
+    tl.add(()=>{intro.style.background='transparent'},'full');
+    tl.to(nav,{autoAlpha:1,duration:.9,ease:'power2.out'},'full+=.45');
+    tl.fromTo(th,{clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'},{clipPath:()=>archInset(),duration:1.4,ease:'expo.inOut',immediateRender:false},'full+=.3');
+    tl.to(img,{scale:1.02,duration:1.4,ease:'expo.inOut'},'full+=.3');
+    heroIn(tl,'full+=.6');
+    tl.to(th,{autoAlpha:0,duration:.6,ease:'power1.inOut'},'full+=1.7');
+  });
+}
+})();
+</script>
 </body>
 </html>

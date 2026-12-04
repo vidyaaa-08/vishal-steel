@@ -1,788 +1,404 @@
 <!doctype html>
 <html lang="en" class="vs-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="After-sales support for healthcare, laboratory, industrial and HVAC solutions from Vishal Steel Products.">
-  <meta name="theme-color" content="#202124">
-  <title>After-Sales Support | VISHAL STEEL PRODUCTS</title>
-  
-  
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./includes.js" defer></script>
-  <style>
-
-:root{
-  color-scheme:light;
-  --as-red:#B51220;
-  --as-dark-red:#202124;
-  --as-charcoal:#142b36;
-  --as-white:#fff;
-  --as-grey:#f3f6f7;
-  --as-muted:#64727a;
-  --as-line:rgba(20,43,54,.14);
-  --as-gutter:clamp(20px,5.5vw,82px);
-  --as-radius:22px;
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="After-sales support for healthcare, laboratory, industrial and HVAC solutions from Vishal Steel Products.">
+<meta name="theme-color" content="#171719">
+<title>After-Sales Support | VISHAL STEEL PRODUCTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="./includes.js" defer></script>
+<style>
+:root{--red:#A30F20;--bur:#780B18;--ch:#171719;--iv:#F3F0E9;--st:#D6D0C6;--mu:#777;--g:clamp(20px,5.5vw,84px);--s:'Instrument Serif','Times New Roman',serif;--b:'Archivo',Arial,Helvetica,sans-serif}
+body.as{margin:0;min-width:320px;background:var(--iv);color:var(--ch);font-family:var(--b);overflow-x:clip}
+.as *,.as *::before,.as *::after{box-sizing:border-box}
+.as :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.as h1,.as h2,.as h3,.as p{margin:0}
+.as h1,.as h2,.as h3{font-family:var(--s);font-weight:400;letter-spacing:-.02em;line-height:.94}
+.as-ln{display:block;overflow:hidden;padding-bottom:.1em}.as-ln>span{display:block}
+.as-w{display:inline-block}
+.as-lb{font:600 12px var(--b);letter-spacing:.18em;text-transform:uppercase;display:flex;gap:10px;color:var(--red)}
+.as-lb i{font-style:normal;font-weight:400;color:var(--mu)}
+.as-dk .as-lb{color:var(--iv)}.as-dk .as-lb i{color:var(--red)}
+.as-btn{display:inline-flex;gap:14px;align-items:center;min-height:50px;padding:0 22px;background:var(--red);color:#fff!important;font:600 13px var(--b);text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.as-btn:hover{background:var(--ch);transform:translateY(-3px)}
+.as-ic{display:grid;width:52px;height:52px;place-items:center;border-radius:50%;background:var(--red);color:#fff;flex:none}
+.as-ic svg,.as-pl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
+/* HERO */
+.as-hero{position:relative;display:flex;align-items:center;min-height:min(100svh,880px);padding:clamp(90px,10vw,150px) var(--g) clamp(70px,8vw,110px);background:var(--ch);color:var(--iv);overflow:hidden;isolation:isolate}
+.as-hero__bg{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;z-index:-2;opacity:.5}
+.as-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(23,23,25,.96),rgba(120,11,24,.74) 62%,rgba(163,15,32,.5))}
+.as-hero__in{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,6vw,90px);align-items:center}
+.as-hero h1{font-size:clamp(4.4rem,11.5vw,12.5rem);margin:24px 0 28px}
+.as-hero__p{max-width:44ch;font-size:16px;line-height:1.8;color:rgba(243,240,233,.82)}
+.as-tk{position:relative;justify-self:end;width:min(100%,400px);padding:34px 30px 28px;background:var(--iv);color:var(--ch);rotate:3deg;box-shadow:0 40px 70px -30px rgba(0,0,0,.75)}
+.as-tk small{font:600 11px var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.as-tk h2{margin:12px 0 22px;font-size:clamp(2.3rem,3.4vw,3.2rem)}
+.as-tk a{display:block;color:var(--ch);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
+.as-tk a:hover{color:var(--red)}
+.as-tk .ph{font:400 clamp(1.8rem,2.6vw,2.4rem)/1.1 var(--s)}
+.as-tk .em{margin-top:8px;font-size:13px}
+.as-tk .st{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:20px;border-top:2px dashed rgba(23,23,25,.25);font-size:12px;font-weight:600}
+.as-dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pl 2s infinite}
+@keyframes pl{0%{box-shadow:0 0 0 0 rgba(163,15,32,.6)}70%,100%{box-shadow:0 0 0 14px rgba(163,15,32,0)}}
+.as-bar{height:26px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--ch) 0 2px,transparent 2px 5px,var(--ch) 5px 6px,transparent 6px 10px,var(--ch) 10px 13px,transparent 13px 15px);opacity:.8}
+/* INTRO */
+.as-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(34px,7vw,110px);align-items:center;padding:clamp(80px,11vw,160px) var(--g);background:var(--iv)}
+.as-archw{position:relative;max-width:480px;width:100%}
+.as-archw::before{content:"";position:absolute;inset:-16px -16px 0 16px;border:2px solid var(--red);border-radius:999px 999px 0 0}
+.as-arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--bur)}
+.as-arch img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;display:block}
+.as-in h2{font-size:clamp(3rem,6.6vw,7.2rem);margin:22px 0 28px}
+.as-in p.as-cp{max-width:56ch;font-size:16px;line-height:1.85;color:#444}
+/* SERVICES: scrollytelling */
+.as-sv{background:var(--ch);color:var(--iv);padding:clamp(80px,10vw,140px) var(--g)}
+.as-sv__h{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:end;margin-bottom:clamp(36px,5vw,70px)}
+.as-sv__h h2{font-size:clamp(2.8rem,6.4vw,6.8rem);margin-top:20px}
+.as-sv__h p{font-size:15px;line-height:1.85;color:rgba(243,240,233,.75);max-width:48ch}
+.as-sv__nav{display:none}
+.as-sv__l{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.as-sv article{padding:30px;background:rgba(243,240,233,.05);border:1px solid rgba(243,240,233,.14)}
+.as-sv article h3{margin:22px 0 14px;font-size:clamp(2rem,3vw,3rem)}
+.as-sv article p{font-size:15px;line-height:1.8;color:rgba(243,240,233,.78)}
+.tabs .as-sv{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(70px,8vw,100px)}
+.tabs .as-sv__h{margin-bottom:34px}
+.tabs .as-sv__st{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:stretch}
+.tabs .as-sv__nav{display:flex;flex-direction:column;position:relative;padding-left:22px;border-left:1px solid rgba(243,240,233,.2)}
+.as-sv__nav button{display:flex;gap:16px;align-items:baseline;padding:14px 0;background:none;border:0;color:rgba(243,240,233,.4);font:400 clamp(1.5rem,2.4vw,2.4rem)/1.05 var(--s);text-align:left;cursor:pointer;transition:color .35s,transform .35s}
+.as-sv__nav button em{font:600 11px var(--b);letter-spacing:.14em;font-style:normal;color:var(--red)}
+.as-sv__nav button.on{color:var(--iv);transform:translateX(12px)}
+.as-sv__nav i{position:absolute;left:-1px;top:0;width:3px;height:25%;background:var(--red);transition:transform .5s cubic-bezier(.2,.75,.2,1)}
+.tabs .as-sv__l{display:block;position:relative;min-height:360px}
+.tabs .as-sv article{position:absolute;inset:0;padding:clamp(28px,4vw,52px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .5s,transform .5s,visibility .5s}
+.tabs .as-sv article.on{opacity:1;visibility:visible;transform:none}
+.tabs .as-sv article p{max-width:54ch;font-size:16px}
+/* MARQUEE */
+.as-mq{padding:clamp(80px,10vw,140px) 0;background:var(--iv);overflow:hidden}
+.as-mq__h{padding:0 var(--g);margin-bottom:clamp(36px,5vw,64px)}
+.as-mq__h h2{font-size:clamp(3rem,7vw,7.4rem);margin-top:20px;max-width:14ch}
+.as-pills{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:0 var(--g);list-style:none}
+.as-pl{display:inline-flex;align-items:center;gap:16px;padding:16px 30px 16px 18px;border:1.5px solid var(--ch);border-radius:999px;font:400 clamp(1.5rem,2.4vw,2.4rem)/1 var(--s);white-space:nowrap}
+.as-pl svg{color:var(--red);flex:none}
+.as-pl:nth-child(3n+2){background:var(--ch);color:var(--iv)}
+.as-pl:nth-child(3n){background:var(--red);border-color:var(--red);color:#fff}.as-pl:nth-child(3n) svg{color:#fff}
+.as-mq__r{overflow:hidden;margin-top:14px}
+.as-mq__t{display:flex;width:max-content;animation:mq 45s linear infinite}
+.as-mq__r.rv .as-mq__t{animation-direction:reverse;animation-duration:55s}
+.as-mq__t:hover{animation-play-state:paused}
+.as-mq__t .as-pills{flex-wrap:nowrap;padding:0 7px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* COMMITMENT */
+.as-cm{position:relative;isolation:isolate;padding:clamp(80px,11vw,160px) var(--g);background:var(--bur);color:var(--iv);overflow:hidden}
+.as-cm::before{content:"";position:absolute;z-index:-1;top:-40%;right:-10%;width:min(60vw,720px);aspect-ratio:1;border:1px solid rgba(243,240,233,.14);border-radius:50%;box-shadow:0 0 0 46px rgba(243,240,233,.03),0 0 0 92px rgba(243,240,233,.02)}
+.as-cm__h{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,6vw,90px);align-items:end}
+.as-cm__h h2{font-size:clamp(3rem,7vw,7.6rem);margin-top:20px}
+.as-cm__h p{font-size:16px;line-height:1.8;color:rgba(243,240,233,.82);max-width:46ch}
+.as-nums{display:flex;gap:clamp(30px,8vw,120px);margin:clamp(50px,7vw,100px) 0;padding:clamp(24px,3vw,40px) 0;border-block:1px solid rgba(243,240,233,.25)}
+.as-nums b{display:block;font:400 clamp(5.5rem,13vw,13rem)/.85 var(--s)}
+.as-nums span{display:block;margin-top:12px;font:600 12px var(--b);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,233,.75)}
+.as-cm__b{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
+.as-cm__a{font:400 clamp(1.7rem,2.6vw,2.6rem)/1.15 var(--s);max-width:20ch}
+.as-cm__c>p{font-size:16px;line-height:1.8;color:rgba(243,240,233,.82);max-width:62ch}
+.as-fts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
+.as-fts div{padding:20px 18px;border:1px solid rgba(243,240,233,.3);font-weight:600;font-size:15px;line-height:1.4}
+.as-fts div::before{content:"";display:block;width:22px;height:3px;margin-bottom:14px;background:var(--iv)}
+.as-cl{padding-left:18px;border-left:3px solid var(--iv);color:#fff!important}
+/* DIRECTORY */
+.as-dr{padding:clamp(80px,10vw,140px) var(--g);background:var(--st)}
+.as-dr__g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(34px,6vw,90px);align-items:start}
+.as-dr h2.as-big{font-size:clamp(3rem,6vw,6.4rem);margin-top:20px}
+.as-sf{margin-top:28px}
+.as-sf label{display:block;margin-bottom:9px;font:600 11px var(--b);letter-spacing:.14em;text-transform:uppercase;color:#444}
+.as-sf__f{display:flex;min-height:58px;align-items:center;gap:12px;padding:0 16px;background:#fff;border:2px solid var(--ch);transition:box-shadow .25s,border-color .25s}
+.as-sf__f:focus-within{border-color:var(--red);box-shadow:6px 6px 0 var(--red)}
+.as-sf__f svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--red);stroke-width:1.8}
+.as-sf input{width:100%;min-width:0;height:54px;border:0;outline:0;background:transparent;color:var(--ch);font:inherit;font-size:15px}
+.as-ss{min-height:20px;margin-top:10px;font-size:12px;color:#444}
+.as-sl h3{margin-bottom:18px;font-size:2.2rem}
+.as-sl ul{margin:0;padding:0;list-style:none;border-top:2px solid var(--ch)}
+.as-sl li[hidden]{display:none!important}
+.as-sl a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px;padding:0 6px;border-bottom:1px solid rgba(23,23,25,.3);color:var(--ch);font:400 clamp(1.6rem,2.6vw,2.4rem)/1 var(--s);text-decoration:none;transition:padding .3s,background .3s,color .3s}
+.as-sl a:hover{padding-inline:20px;background:var(--red);color:#fff}
+.as-sl a span:last-child{display:grid;place-items:center;width:38px;height:38px;border:1px solid currentColor;border-radius:50%;font:400 16px var(--b);flex:none}
+/* SOLUTIONS */
+.as-so{padding:clamp(80px,10vw,140px) var(--g);background:var(--iv)}
+.as-so h2.as-big{font-size:clamp(3rem,6.8vw,7.2rem);margin:20px 0 clamp(40px,6vw,80px);max-width:16ch}
+.as-so__g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
+.as-so__m{position:sticky;top:110px}
+.as-so__f{position:relative;aspect-ratio:.95/1;background:var(--ch);box-shadow:18px 18px 0 var(--red);overflow:hidden}
+.as-so__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.as-it{padding:28px 0;border-top:1px solid rgba(23,23,25,.25)}
+.as-it:last-child{border-bottom:1px solid rgba(23,23,25,.25)}
+.as-it h3{font-size:clamp(2.2rem,3.6vw,3.8rem)}
+.as-it p{max-width:56ch;margin:14px 0 6px;font-size:15px;line-height:1.8;color:#444}
+.as-it .as-btn{margin-top:14px}
+/* CONTACT */
+.as-ct{position:relative;isolation:isolate;padding:clamp(90px,12vw,180px) var(--g);background:var(--ch);color:var(--iv);overflow:hidden}
+.as-ct::before{content:"";position:absolute;z-index:-1;top:-40%;right:-14%;width:min(70vw,860px);aspect-ratio:1;border:1px solid rgba(243,240,233,.1);border-radius:50%;box-shadow:0 0 0 46px rgba(243,240,233,.02),0 0 0 92px rgba(163,15,32,.12)}
+.as-ct h2{font-size:clamp(3.4rem,10vw,11rem);margin:22px 0 0;max-width:12ch}
+.as-ct h2 .as-ln:last-child{color:var(--red)}
+.as-ct__g{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,6vw,80px);margin-top:clamp(40px,6vw,80px);padding-top:32px;border-top:1px solid rgba(243,240,233,.25)}
+.as-ct__m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
+.as-ct__lab{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:600 11px var(--b);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,233,.7)}
+.as-ct__v{color:#fff;font:400 clamp(1.8rem,2.8vw,2.9rem)/1.1 var(--s);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:8px;text-decoration-thickness:2px}
+.as-ct__v:hover{color:var(--red)}
+.as-wa{display:inline-flex;min-height:50px;align-items:center;gap:10px;padding:0 20px;border:1.5px solid rgba(243,240,233,.5);color:#fff!important;font:600 13px var(--b);text-decoration:none}
+.as-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.as-wa[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
+.as-wa:not([aria-disabled="true"]):hover{background:#fff;color:var(--red)!important}
+.as-wst{max-width:34ch;margin-top:12px;font-size:12px;line-height:1.6;color:rgba(243,240,233,.6)}
+.as-wst[hidden]{display:none}
+.as-soc h2{margin:0 0 16px;font-size:2rem}
+.as-soc ul{display:flex;gap:10px;margin:0;padding:0;list-style:none}
+.as-soc li span{display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(243,240,233,.35);border-radius:50%;color:#fff}
+.as-soc svg{width:20px;height:20px}
+.as-soc p{max-width:34ch;margin-top:14px;font-size:12px;line-height:1.6;color:rgba(243,240,233,.6)}
+@media(max-width:900px){
+.as-hero__in,.as-in,.as-sv__h,.as-cm__h,.as-cm__b,.as-dr__g,.as-so__g,.as-ct__g{grid-template-columns:1fr}
+.as-tk{justify-self:start;rotate:-2deg}
+.as-archw{max-width:340px;margin-right:16px}
+.as-sv__l{grid-template-columns:1fr}
+.as-so__m{position:relative;top:auto}.as-so__f{aspect-ratio:1.2/1;box-shadow:12px 12px 0 var(--red);margin-right:12px}
 }
-html{scroll-behavior:smooth;scroll-padding-top:100px}
-body.as-page{min-width:320px;margin:0;overflow-x:clip;background:#fff;color:#202124;font-family:Inter,Arial,Helvetica,sans-serif}
-.as-page *,.as-page *::before,.as-page *::after{box-sizing:border-box}
-.as-main{overflow:clip}
-.as-shell{width:min(100% - var(--as-gutter)*2,1320px);margin-inline:auto}
-.as-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 16px;color:#8F0D18;font-size:11px;font-weight:800;letter-spacing:.16em;line-height:1.5;text-transform:uppercase}
-.as-eyebrow::before{content:"";width:28px;height:2px;background:currentColor}
-.as-section-title{max-width:900px;margin:0;font-size:clamp(2.2rem,4.8vw,4.6rem);font-weight:800;letter-spacing:-.065em;line-height:1.02}
-.as-section-copy{max-width:650px;margin:18px 0 0;color:var(--as-muted);font-size:clamp(14px,1.2vw,17px);line-height:1.75}
-.as-page a:focus-visible,.as-page button:focus-visible,.as-page input:focus-visible{outline:2px solid var(--as-red);outline-offset:4px}
-
-/* Hero */
-.as-titlebar{position:relative;isolation:isolate;display:flex;min-height:clamp(340px,39vw,540px);align-items:center;padding:70px 0;overflow:hidden;background:#142b36 url("./assets/images/aftersalebg.png") center/cover no-repeat;color:#fff}
-.as-titlebar::before{position:absolute;z-index:-1;inset:0;content:"";background:linear-gradient(100deg,rgba(9,28,38,.94),rgba(12,36,48,.76) 58%,rgba(12,36,48,.35)),radial-gradient(circle at 78% 48%,rgba(181, 18, 32,.3),transparent 34%)}
-.as-titlebar::after{position:absolute;z-index:-1;inset:0;content:"";opacity:.13;background-image:linear-gradient(rgba(255,255,255,.18) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.18) 1px,transparent 1px);background-size:62px 62px;mask-image:linear-gradient(90deg,transparent,#000)}
-.as-titlebar__inner{position:relative;z-index:2;width:100%;padding-block:36px}
-.as-breadcrumb{display:flex;align-items:center;gap:10px;margin:0 0 32px;color:rgba(255,255,255,.72);font-size:12px}
-.as-breadcrumb a{color:#fff;text-decoration:none}
-.as-breadcrumb__separator{color:#B51220}
-.as-titlebar h1{max-width:900px;margin:0;font-size:clamp(3.2rem,8.5vw,7.5rem);font-weight:850;letter-spacing:-.085em;line-height:.94}
-.as-titlebar__accent{display:block;width:110px;height:4px;margin-top:30px;background:var(--as-red);transform-origin:left}
-.as-titlebar__orbit{position:absolute;top:50%;right:5%;width:min(34vw,430px);aspect-ratio:1;border:1px solid rgba(255,255,255,.2);border-radius:50%;transform:translateY(-50%);box-shadow:0 0 0 28px rgba(255,255,255,.025),0 0 0 68px rgba(255,255,255,.02);pointer-events:none}
-.as-titlebar__orbit::before,.as-titlebar__orbit::after{position:absolute;inset:13%;border:1px solid rgba(181, 18, 32,.6);border-radius:50%;content:""}
-.as-titlebar__orbit::after{inset:29%;border-color:rgba(255,255,255,.22)}
-.as-titlebar__core{position:absolute;top:50%;left:50%;width:8%;aspect-ratio:1;border-radius:50%;background:var(--as-red);box-shadow:0 0 38px rgba(181, 18, 32,.8);transform:translate(-50%,-50%)}
-
-/* Intro */
-.as-intro{padding:clamp(58px,7vw,92px) 0;background:#fff}
-.as-intro__grid{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(30px,5vw,70px)}
-.as-intro__copy{max-width:690px}
-.as-intro__copy .as-section-title{font-size:clamp(2.1rem,4vw,4rem)}
-.as-intro__media-frame{position:relative;min-width:0;padding:0 0 15px 15px}
-.as-intro__media-frame::before{position:absolute;right:0;bottom:0;width:55%;height:55%;border-radius:0 0 18px 0;background:var(--as-red);content:""}
-.as-media{position:relative;z-index:1;display:block;width:100%;aspect-ratio:1.25/1;margin:0;overflow:hidden;border-radius:16px;background:linear-gradient(135deg,#e9eef0,#d7e0e4)}
-.as-media__image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.as-media::after{position:absolute;inset:0;border:1px solid rgba(20,43,54,.08);border-radius:inherit;content:"";pointer-events:none}
-
-/* Services */
-.as-services{padding:clamp(60px,7vw,96px) 0;background:var(--as-grey)}
-.as-services__intro{display:grid;grid-template-columns:1fr .72fr;align-items:end;gap:40px;margin-bottom:38px}
-.as-services__intro .as-section-copy{margin:0}
-.as-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.as-service{position:relative;min-width:0;min-height:300px;padding:26px 24px;overflow:hidden;border:1px solid rgba(20,43,54,.08);border-top:3px solid var(--as-red);border-radius:16px;background:#fff;box-shadow:0 10px 30px rgba(20,43,54,.045);transition:transform .35s ease,box-shadow .35s ease,background .35s ease,color .35s ease}
-.as-service:nth-child(2){background:var(--as-charcoal);color:#fff}
-.as-service:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(20,43,54,.12)}
-.as-service::after{position:absolute;right:-65px;bottom:-85px;width:180px;aspect-ratio:1;border:1px solid rgba(181, 18, 32,.22);border-radius:50%;box-shadow:0 0 0 20px rgba(181, 18, 32,.04);content:"";transition:transform .5s ease}
-.as-service:hover::after{transform:scale(1.18)}
-.as-icon{display:grid;width:48px;height:48px;place-items:center;border-radius:13px;background:rgba(181, 18, 32,.12);color:#8F0D18}
-.as-icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
-.as-service h3{position:relative;z-index:1;margin:24px 0 0;font-size:clamp(19px,1.8vw,24px);font-weight:750;letter-spacing:-.045em;line-height:1.12}
-.as-service p{position:relative;z-index:1;margin:12px 0 0;color:var(--as-muted);font-size:13px;line-height:1.7}
-.as-service:nth-child(2) p{color:rgba(255,255,255,.72)}
-
-/* Highlights */
-.as-highlights{padding:clamp(60px,7vw,96px) 0;background:#fff}
-.as-highlights__intro,.as-solutions__intro{display:flex;align-items:end;justify-content:space-between;gap:28px;margin-bottom:36px}
-.as-highlights__rule{width:110px;height:2px;flex:0 0 auto;margin-bottom:10px;background:var(--as-red)}
-.as-highlight-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.as-highlight{position:relative;display:flex;min-height:145px;flex-direction:column;justify-content:space-between;gap:18px;padding:24px;border:1px solid var(--as-line);border-radius:15px;background:#fff;transition:transform .3s ease,border-color .3s ease,background .3s ease}
-.as-highlight:hover{transform:translateY(-5px);border-color:rgba(181, 18, 32,.65);background:#fffdf8}
-.as-highlight__icon{display:grid;width:38px;height:38px;place-items:center;border-radius:11px;background:#f7f0e3;color:#8F0D18}
-.as-highlight__icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
-.as-highlight h3{margin:0;font-size:18px;font-weight:750;letter-spacing:-.035em;line-height:1.2}
-
-/* Commitment */
-.as-commitment{position:relative;isolation:isolate;padding:clamp(62px,7vw,100px) 0;overflow:hidden;background:var(--as-charcoal);color:#fff}
-.as-commitment::before{position:absolute;z-index:-1;top:-45%;right:-8%;width:min(60vw,700px);aspect-ratio:1;border:1px solid rgba(255,255,255,.1);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.02),0 0 0 90px rgba(255,255,255,.015);content:""}
-.as-commitment::after{position:absolute;z-index:-1;inset:0;background:radial-gradient(ellipse at 15% 80%,rgba(181, 18, 32,.2),transparent 40%);content:"";animation:as-title-glow 12s ease-in-out infinite alternate}
-.as-commitment__head{display:grid;grid-template-columns:1fr .7fr;align-items:end;gap:42px;margin-bottom:42px}
-.as-commitment__head .as-section-title{max-width:780px;font-size:clamp(2.3rem,5vw,4.7rem)}
-.as-commitment__lead,.as-commitment__aside{margin:0;color:rgba(255,255,255,.72);font-size:15px;line-height:1.8}
-.as-commitment__body{display:grid;grid-template-columns:.7fr 1.3fr;gap:50px;padding-top:28px;border-top:1px solid rgba(255,255,255,.2)}
-.as-commitment__aside{max-width:370px;font-size:17px}
-.as-commitment__copy{max-width:780px}
-.as-commitment__copy>p{margin:0;color:rgba(255,255,255,.78);font-size:16px;line-height:1.8}
-.as-commitment__features{display:grid;grid-template-columns:repeat(3,1fr);margin:30px 0;border-block:1px solid rgba(255,255,255,.2)}
-.as-commitment__feature{min-height:105px;padding:20px 16px 20px 0;color:#fff;font-size:15px;font-weight:700;line-height:1.4}
-.as-commitment__feature+.as-commitment__feature{padding-left:16px;border-left:1px solid rgba(255,255,255,.16)}
-.as-commitment__feature::before{display:block;width:22px;height:3px;margin-bottom:16px;background:var(--as-red);content:""}
-.as-commitment__closing{padding-left:18px;border-left:3px solid var(--as-red);color:#fff!important}
-
-/* Support directory */
-.as-support-directory{padding:clamp(58px,7vw,92px) 0;background:#eef3f5}
-.as-support-directory__grid{display:grid;grid-template-columns:.72fr 1.28fr;gap:clamp(35px,6vw,80px);align-items:start}
-.as-search-panel{align-self:start}
-.as-search-panel h2{max-width:400px;margin:0;font-size:clamp(2.4rem,4.5vw,4rem);font-weight:850;letter-spacing:-.07em;line-height:1}
-.as-search-form{margin-top:24px}
-.as-search-form label{display:block;margin-bottom:9px;color:var(--as-muted);font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
-.as-search-form__field{display:flex;min-height:54px;align-items:center;gap:12px;padding:0 15px;border:1px solid rgba(20,43,54,.18);border-radius:12px;background:#fff;transition:border-color .25s,box-shadow .25s}
-.as-search-form__field:focus-within{border-color:var(--as-red);box-shadow:0 0 0 4px rgba(181, 18, 32,.12)}
-.as-search-form__field svg{width:19px;height:19px;flex:0 0 auto;fill:none;stroke:#8F0D18;stroke-width:1.7}
-.as-search-form input{width:100%;min-width:0;height:50px;border:0;outline:0;background:transparent;color:#202124;font:inherit;font-size:14px}
-.as-search-status{min-height:20px;margin:10px 0 0;color:var(--as-muted);font-size:12px}
-.as-support-links h3{margin:0 0 16px;font-size:25px;font-weight:800;letter-spacing:-.04em}
-.as-support-links__list{margin:0;padding:0;border-top:1px solid var(--as-line);list-style:none}
-.as-support-links__item[hidden]{display:none!important}
-.as-support-link{display:flex;min-height:62px;align-items:center;justify-content:space-between;gap:18px;padding:0 4px;border-bottom:1px solid var(--as-line);color:#202124;font-size:17px;font-weight:700;text-decoration:none;transition:padding .25s,color .25s}
-.as-support-link:hover{padding-inline:12px;color:#8F0D18}
-.as-support-link__arrow{display:grid;width:34px;height:34px;flex:0 0 auto;place-items:center;border:1px solid rgba(20,43,54,.2);border-radius:50%;color:#8F0D18;transition:transform .25s,background .25s,color .25s}
-.as-support-link:hover .as-support-link__arrow{transform:translate(3px,-2px);background:var(--as-red);color:#fff}
-
-/* Solutions */
-.as-solutions{padding:clamp(60px,7vw,96px) 0;background:#fff}
-.as-solutions__grid{display:grid;grid-template-columns:.9fr 1.1fr;align-items:start;gap:clamp(30px,5vw,70px)}
-.as-solutions__media{position:sticky;top:110px}
-.as-solutions__media-frame{position:relative;padding:0 15px 15px 0}
-.as-solutions__media-frame::before{position:absolute;right:0;bottom:0;width:60%;height:55%;border-radius:0 0 18px 0;background:var(--as-charcoal);content:""}
-.as-solutions__media .as-media{aspect-ratio:.95/1}
-.as-solutions__list{border-top:1px solid var(--as-line)}
-.as-solution{padding:25px 0;border-bottom:1px solid var(--as-line);transition:padding .25s}
-.as-solution:hover{padding-inline:10px}
-.as-solution h3{margin:0;font-size:clamp(22px,2.5vw,32px);font-weight:800;letter-spacing:-.05em;line-height:1.1}
-.as-solution p{max-width:650px;margin:10px 0 0;color:var(--as-muted);font-size:14px;line-height:1.75}
-.as-button{display:inline-flex;min-height:44px;align-items:center;gap:14px;margin-top:16px;padding:0 16px;border:1px solid var(--as-red);border-radius:8px;background:var(--as-red);color:#202124!important;font-size:10px;font-weight:850;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:transform .25s,background .25s,color .25s}
-.as-button:hover{transform:translateY(-3px);background:var(--as-charcoal);border-color:var(--as-charcoal);color:#fff!important}
-.as-button span{font-size:16px}
-
-/* Contact */
-.as-contact{position:relative;isolation:isolate;padding:clamp(62px,7vw,100px) 0;overflow:hidden;background:#142b36;color:#fff}
-.as-contact::before{position:absolute;z-index:-1;top:-50%;right:-12%;width:min(70vw,850px);aspect-ratio:1;border:1px solid rgba(255,255,255,.09);border-radius:50%;box-shadow:0 0 0 45px rgba(255,255,255,.02),0 0 0 90px rgba(255,255,255,.015);content:""}
-.as-contact__heading{max-width:900px;margin:0;font-size:clamp(3rem,7.5vw,7rem);font-weight:850;letter-spacing:-.085em;line-height:.95}
-.as-contact__heading em{color:#B51220;font-style:normal}
-.as-contact__grid{display:grid;grid-template-columns:1.25fr .75fr;gap:55px;margin-top:44px;padding-top:28px;border-top:1px solid rgba(255,255,255,.2)}
-.as-contact__methods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
-.as-contact__method{min-width:0}
-.as-contact__label{display:block;margin-bottom:10px;color:#B51220;font-size:10px;font-weight:850;letter-spacing:.15em;text-transform:uppercase}
-.as-contact__value{display:inline-block;max-width:100%;color:#fff;font-size:clamp(18px,2.2vw,28px);font-weight:700;letter-spacing:-.04em;line-height:1.25;overflow-wrap:anywhere;text-decoration-color:rgba(255,255,255,.35);text-underline-offset:5px}
-.as-contact__value:hover{color:#B51220}
-.as-contact__social h2{margin:0 0 16px;font-size:22px;letter-spacing:-.04em}
-.as-social-icons{display:flex;gap:10px;margin:0;padding:0;list-style:none}
-.as-social-icons__mark{display:grid;width:42px;height:42px;place-items:center;border:1px solid rgba(255,255,255,.25);border-radius:11px;color:#fff;transition:transform .25s,background .25s}
-.as-social-icons__mark:hover{transform:translateY(-4px);background:rgba(255,255,255,.1)}
-.as-social-icons__mark svg{width:20px;height:20px}
-.as-contact__note,.as-whatsapp-status{max-width:410px;margin:13px 0 0;color:rgba(255,255,255,.58);font-size:12px;line-height:1.6}
-.as-whatsapp{display:inline-flex;min-height:44px;align-items:center;gap:10px;margin-top:14px;padding:0 15px;border:1px solid rgba(255,255,255,.35);border-radius:9px;color:#fff!important;font-size:10px;font-weight:800;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:background .25s,border-color .25s}
-.as-whatsapp svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.5}
-.as-whatsapp[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
-.as-whatsapp:not([aria-disabled="true"]):hover{border-color:#1c9a63;background:#1c9a63}
-.as-whatsapp-status[hidden]{display:none}
-@keyframes as-title-glow{from{transform:scale(.97) translate3d(0,0,0)}to{transform:scale(1.04) translate3d(-1.3%,1%,0)}}
-
-/* Responsive */
-@media(max-width:1050px){
- .as-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .as-service{min-height:260px}
- .as-intro__grid,.as-solutions__grid{gap:32px}
- .as-commitment__head{grid-template-columns:1fr .8fr}
-}
-@media(max-width:760px){
- .as-titlebar{min-height:330px;padding:48px 0}
- .as-titlebar__orbit{right:-18%;width:60vw;opacity:.55}
- .as-titlebar h1{font-size:clamp(3.1rem,14vw,6rem)}
- .as-intro__grid,.as-services__intro,.as-commitment__head,.as-commitment__body,.as-support-directory__grid,.as-solutions__grid,.as-contact__grid{grid-template-columns:1fr}
- .as-intro__grid{gap:28px}
- .as-services__intro{gap:15px;margin-bottom:28px}
- .as-highlights__intro,.as-solutions__intro{align-items:start}
- .as-highlight-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- .as-commitment__head{gap:18px;margin-bottom:28px}
- .as-commitment__body{gap:22px}
- .as-commitment__aside{max-width:650px}
- .as-solutions__media{position:relative;top:auto;max-width:620px}
- .as-solutions__media .as-media{aspect-ratio:1.25/1}
- .as-contact__grid{gap:32px}
-}
-@media(max-width:520px){
- :root{--as-gutter:20px}
- .as-titlebar{min-height:300px}
- .as-titlebar__inner{padding-block:22px}
- .as-breadcrumb{margin-bottom:25px}
- .as-titlebar__orbit{right:-34%;width:76vw}
- .as-section-title{font-size:clamp(2rem,9vw,3.1rem)}
- .as-intro,.as-services,.as-highlights,.as-commitment,.as-support-directory,.as-solutions,.as-contact{padding-block:54px}
- .as-service-grid{grid-template-columns:1fr;gap:12px}
- .as-service{min-height:0;padding:24px}
- .as-highlight-grid{grid-template-columns:1fr;gap:10px}
- .as-highlight{min-height:105px;flex-direction:row;align-items:center;padding:18px}
- .as-highlight h3{margin-left:auto;text-align:right}
- .as-commitment__features{grid-template-columns:1fr}
- .as-commitment__feature,.as-commitment__feature+.as-commitment__feature{min-height:0;padding:16px 0;border-left:0}
- .as-commitment__feature+.as-commitment__feature{border-top:1px solid rgba(255,255,255,.16)}
- .as-contact__methods{grid-template-columns:1fr;gap:22px}
- .as-contact__heading{font-size:clamp(2.8rem,14vw,4.5rem)}
- .as-highlights__rule,.as-solutions__intro>.as-highlights__rule{display:none}
-}
-@media(prefers-reduced-motion:reduce){
- html{scroll-behavior:auto}
- .as-page *,.as-page *::before,.as-page *::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
-}
-
-  </style>
+@media(max-width:560px){.as-ct__m,.as-fts{grid-template-columns:1fr}.as-nums{flex-direction:column;gap:30px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body class="vs-page as-page">
-  <div id="navbar-placeholder"></div>
-  <main class="as-main">
-   
-<header class="as-titlebar" aria-labelledby="as-page-title">
-  <div class="as-shell as-titlebar__inner">
-    <nav class="as-breadcrumb" aria-label="Breadcrumb">
-      <a href="./index.html"></a>
-   
-    </nav>
-
-    <h1 id="as-page-title">After-Sales Support</h1>
-
-  
+<body class="vs-page as">
+<div id="navbar-placeholder"></div>
+<main>
+<header class="as-hero as-dk" aria-labelledby="ah">
+  <img class="as-hero__bg" src="./assets/images/aftersalebg.png" alt="" fetchpriority="high" onerror="this.style.display='none'">
+  <div class="as-hero__in">
+    <div>
+      <p class="as-lb"><i>[</i> Customer Care &amp; Support <i>]</i></p>
+      <h1 id="ah"><span class="as-ln"><span>After-Sales</span></span><span class="as-ln"><span>Support</span></span></h1>
+      <p class="as-hero__p">Healthcare, laboratory, industrial and HVAC support from Vishal Steel Products, throughout the lifecycle of your equipment.</p>
+    </div>
+    <aside class="as-tk" aria-label="Quick contact">
+      <small>Support desk</small>
+      <h2>Need immediate support?</h2>
+      <a class="ph" href="tel:+918387997777">+91 83879 97777</a>
+      <a class="em" href="mailto:sales@vishalsteelproducts.com">sales@vishalsteelproducts.com</a>
+      <p class="st"><i class="as-dot"></i>24/7 Emergency Support</p>
+      <div class="as-bar" aria-hidden="true"></div>
+    </aside>
   </div>
 </header>
 
+<section class="as-in" aria-labelledby="ai">
+  <div class="as-archw"><div class="as-arch"><img src="./assets/images/aftersale1.png" alt="After-sales support across healthcare, laboratory, industrial, and HVAC sectors" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></div>
+  <div>
+    <p class="as-lb"><i>[</i> Customer Care &amp; Support <i>]</i></p>
+    <h2 id="ai" class="as-split">Comprehensive Multi-Industry After-Sales Support</h2>
+    <p class="as-cp">Part of the Chameza Group with 40+ years of excellence, Vishal Steel Products provides exceptional after-sales support across healthcare, laboratory, industrial, and HVAC sectors. Our dedicated support team ensures comprehensive assistance throughout the entire lifecycle of our multi-material manufacturing solutions.</p>
+  </div>
+</section>
 
-    <section class="as-intro" aria-labelledby="as-intro-title">
-      <div class="as-shell as-intro__grid">
-        <div class="as-intro__copy">
-          <p class="as-eyebrow">Customer Care &amp; Support</p>
-          <h2 class="as-section-title" id="as-intro-title">Comprehensive Multi-Industry After-Sales Support</h2>
-          <p class="as-section-copy">Part of the Chameza Group with 40+ years of excellence, Vishal Steel Products provides exceptional after-sales support across healthcare, laboratory, industrial, and HVAC sectors. Our dedicated support team ensures comprehensive assistance throughout the entire lifecycle of our multi-material manufacturing solutions.</p>
-        </div>
-        <div class="as-intro__media-frame" data-as-tilt>
-          <!-- Image placeholder: After-sales support introduction. Configure independently using data-image-src. -->
-          <figure class="as-media" data-image-slot="support-introduction" data-image-src="./assets/images/aftersale1.png" data-image-alt="After-sales support across healthcare, laboratory, industrial, and HVAC sectors"></figure>
-        </div>
-      </div>
-    </section>
+<section class="as-sv as-dk" id="services" aria-labelledby="asv">
+  <div class="as-sv__h">
+    <div class="as-rv"><p class="as-lb"><i>[</i> Specialized Assistance <i>]</i></p><h2 id="asv"><span class="as-ln"><span>Industry-Specialized</span></span><span class="as-ln"><span>Support Services</span></span></h2></div>
+    <p>We understand that each industry has unique requirements. Our after-sales support is tailored to provide specialized assistance for healthcare furniture, laboratory fume hoods, industrial warehouse racks, HVAC systems, and commercial furniture solutions.</p>
+  </div>
+  <div class="as-sv__st">
+    <nav class="as-sv__nav" aria-label="Support services"><i></i></nav>
+    <div class="as-sv__l">
+      <article data-t="Healthcare &amp; Laboratory">
+        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.1-7-9.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 15.9 12 20 12 20Z"/><path d="M3 12h4l2-3 3.5 6 2-3H21"/></svg></span>
+        <h3>Healthcare &amp; Laboratory Equipment Support</h3>
+        <p>Specialized support for hospital beds, medical trolleys, and laboratory fume hoods with safety compliance standards. Our healthcare support team understands critical environment requirements and provides rapid response for medical equipment maintenance and safety certifications.</p>
+      </article>
+      <article data-t="Industrial &amp; HVAC">
+        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M9 20v-6h6v6M4 10h16"/><circle cx="18" cy="6" r="2"/></svg></span>
+        <h3>Industrial &amp; HVAC System Support</h3>
+        <p>Comprehensive support for warehouse racks, workbenches, and complete HVAC turnkey systems. Our industrial support includes preventive maintenance, system optimization, and emergency repair services to minimize operational downtime.</p>
+      </article>
+      <article data-t="Technical Consultation">
+        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5.8a1.8 1.8 0 0 1 1.8-1.8h12.4A1.8 1.8 0 0 1 20 5.8v13.7"/><path d="M8 8h8M8 12h8M8 16h4M3 20h18"/></svg></span>
+        <h3>Multi-Material Technical Consultation</h3>
+        <p>Expert technical guidance for steel, metal, and wood products across all industries. Our consultation services include installation support, maintenance protocols, and performance optimization strategies tailored to your specific manufacturing requirements.</p>
+      </article>
+      <article data-t="Warranty &amp; Training">
+        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4M8 7.5h8"/></svg></span>
+        <h3>Comprehensive Warranty &amp; Training Programs</h3>
+        <p>Industry-specific warranty coverage and training programs for all our manufacturing solutions. We provide comprehensive education on proper usage, maintenance best practices, and safety protocols for healthcare, laboratory, industrial, and commercial applications.</p>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="as-services" aria-labelledby="as-services-title">
-      <div class="as-shell">
-        <header class="as-services__intro">
-          <div>
-            <p class="as-eyebrow">Specialized Assistance</p>
-            <h2 class="as-section-title" id="as-services-title">Industry-Specialized Support Services</h2>
-          </div>
-          <p class="as-section-copy">We understand that each industry has unique requirements. Our after-sales support is tailored to provide specialized assistance for healthcare furniture, laboratory fume hoods, industrial warehouse racks, HVAC systems, and commercial furniture solutions.</p>
-        </header>
+<section class="as-mq" id="mq" aria-labelledby="amq">
+  <div class="as-mq__h as-rv"><p class="as-lb"><i>[</i> Across Every Industry <i>]</i></p><h2 id="amq"><span class="as-ln"><span>Multi-Industry Service Excellence</span></span></h2></div>
+  <ul class="as-pills">
+    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.1-7-9.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 15.9 12 20 12 20Z"/><path d="M3 12h4l2-3 3.5 6 2-3H21"/></svg>Healthcare Equipment Support</li>
+    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8M10 11h4"/></svg>Laboratory Safety Compliance</li>
+    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="6"/><path d="M12 8v4l3 2"/></svg>HVAC System Maintenance</li>
+    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M4 10h16"/></svg>Industrial Equipment Service</li>
+    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2M4.5 4.5 3 6m16.5-1.5L21 6"/></svg>24/7 Emergency Support</li>
+    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 5v14m8-14v14M4 10h16m-16 4h16"/></svg>Multi-Material Expertise</li>
+  </ul>
+</section>
 
-        <div class="as-service-grid">
-          <article class="as-service">
-            <span class="as-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.1-7-9.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 15.9 12 20 12 20Z"/><path d="M3 12h4l2-3 3.5 6 2-3H21"/></svg>
-            </span>
-            <h3>Healthcare &amp; Laboratory Equipment Support</h3>
-            <p>Specialized support for hospital beds, medical trolleys, and laboratory fume hoods with safety compliance standards. Our healthcare support team understands critical environment requirements and provides rapid response for medical equipment maintenance and safety certifications.</p>
-          </article>
+<section class="as-cm" aria-labelledby="acm">
+  <div class="as-cm__h as-as">
+    <div class="as-rv"><p class="as-lb"><i>[</i> Long-Term Partnership <i>]</i></p><h2 id="acm"><span class="as-ln"><span>Chameza Group</span></span><span class="as-ln"><span>Service Commitment</span></span></h2></div>
+    <p>With 40+ years of manufacturing excellence and 500+ projects delivered across multiple industries, our after-sales support reflects the Chameza Group's commitment to long-term customer relationships.</p>
+  </div>
+  <div class="as-nums" aria-hidden="true">
+    <div><b class="as-num" data-n="40">40+</b><span>Years of excellence</span></div>
+    <div><b class="as-num" data-n="500">500+</b><span>Projects delivered</span></div>
+  </div>
+  <div class="as-cm__b">
+    <p class="as-cm__a">We don't just sell products &mdash; we provide comprehensive solutions with ongoing support that adapts to your evolving business needs.</p>
+    <div class="as-cm__c">
+      <p>Our multi-industry expertise allows us to understand the unique challenges of healthcare facilities, research laboratories, industrial operations, and commercial spaces. This specialized knowledge enables us to provide targeted support that goes beyond generic customer service.</p>
+      <div class="as-fts" aria-label="Service commitment features"><div>Industry-Specific Expertise</div><div>Proactive Maintenance Programs</div><div>Nationwide Service Network</div></div>
+      <p class="as-cl">Choose Vishal Steel Products and experience after-sales support that matches the quality of our manufacturing. Our commitment extends far beyond delivery &mdash; we're your long-term partner in success across healthcare, laboratory, industrial, and commercial applications.</p>
+    </div>
+  </div>
+</section>
 
-          <article class="as-service">
-            <span class="as-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M9 20v-6h6v6M4 10h16"/><circle cx="18" cy="6" r="2"/></svg>
-            </span>
-            <h3>Industrial &amp; HVAC System Support</h3>
-            <p>Comprehensive support for warehouse racks, workbenches, and complete HVAC turnkey systems. Our industrial support includes preventive maintenance, system optimization, and emergency repair services to minimize operational downtime.</p>
-          </article>
+<section class="as-dr" id="support-directory" aria-labelledby="ads">
+  <div class="as-dr__g">
+    <div>
+      <p class="as-lb"><i>[</i> Customer Care <i>]</i></p>
+      <h2 class="as-big" id="ads">Search Support</h2>
+      <form class="as-sf" role="search" action="#support-services" method="get" data-support-search>
+        <label for="as-q">Search Support</label>
+        <div class="as-sf__f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="as-q" name="support" type="search" placeholder="Search support topics" autocomplete="off" aria-controls="as-list"></div>
+        <p class="as-ss" data-support-status role="status" aria-live="polite">All support services are shown.</p>
+      </form>
+    </div>
+    <div class="as-sl" id="support-services">
+      <h3>Support Services</h3>
+      <ul id="as-list">
+        <li data-support-item data-support-text="warranty claims"><a href="mailto:sales@vishalsteelproducts.com?subject=Warranty%20Claims"><span>Warranty Claims</span><span aria-hidden="true">&nearr;</span></a></li>
+        <li data-support-item data-support-text="technical support"><a href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support"><span>Technical Support</span><span aria-hidden="true">&nearr;</span></a></li>
+        <li data-support-item data-support-text="product replacement"><a href="mailto:sales@vishalsteelproducts.com?subject=Product%20Replacement"><span>Product Replacement</span><span aria-hidden="true">&nearr;</span></a></li>
+        <li data-support-item data-support-text="training resources"><a href="mailto:sales@vishalsteelproducts.com?subject=Training%20Resources"><span>Training Resources</span><span aria-hidden="true">&nearr;</span></a></li>
+        <li data-support-item data-support-text="customer feedback"><a href="mailto:sales@vishalsteelproducts.com?subject=Customer%20Feedback"><span>Customer Feedback</span><span aria-hidden="true">&nearr;</span></a></li>
+      </ul>
+    </div>
+  </div>
+</section>
 
-          <article class="as-service">
-            <span class="as-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 19.5V5.8a1.8 1.8 0 0 1 1.8-1.8h12.4A1.8 1.8 0 0 1 20 5.8v13.7"/><path d="M8 8h8M8 12h8M8 16h4M3 20h18"/></svg>
-            </span>
-            <h3>Multi-Material Technical Consultation</h3>
-            <p>Expert technical guidance for steel, metal, and wood products across all industries. Our consultation services include installation support, maintenance protocols, and performance optimization strategies tailored to your specific manufacturing requirements.</p>
-          </article>
+<section class="as-so" aria-labelledby="aso">
+  <p class="as-lb"><i>[</i> Support Across Sectors <i>]</i></p>
+  <h2 class="as-big as-rv" id="aso"><span class="as-ln"><span>Multi-Industry</span></span><span class="as-ln"><span>Support Excellence</span></span></h2>
+  <div class="as-so__g">
+    <div class="as-so__m"><div class="as-so__f"><img src="./assets/images/aftersalebg.png" alt="Multi-industry after-sales support for healthcare, laboratory, industrial, and HVAC solutions" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></div>
+    <div>
+      <article class="as-it"><h3>Healthcare &amp; Laboratory Support</h3><p>Specialized support for hospital beds, medical trolleys, and laboratory fume hoods with safety compliance. Our healthcare support team ensures critical equipment meets stringent medical standards.</p><a class="as-btn" href="./hospital-essentials.html">Healthcare Solutions <span aria-hidden="true">&nearr;</span></a></article>
+      <article class="as-it"><h3>Industrial &amp; HVAC Solutions</h3><p>Comprehensive support for warehouse racks, workbenches, and complete HVAC turnkey systems. Expert maintenance and optimization services for industrial operations.</p><a class="as-btn" href="./Industry-Steel-Furniture.html">Industrial Solutions <span aria-hidden="true">&nearr;</span></a></article>
+      <article class="as-it"><h3>Multi-Material Technical Expertise</h3><p>Expert technical support for steel, metal, and wood manufacturing solutions. Comprehensive training, maintenance protocols, and performance optimization across all industries.</p><a class="as-btn" href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support">Technical Support <span aria-hidden="true">&nearr;</span></a></article>
+    </div>
+  </div>
+</section>
 
-          <article class="as-service">
-            <span class="as-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4M8 7.5h8"/></svg>
-            </span>
-            <h3>Comprehensive Warranty &amp; Training Programs</h3>
-            <p>Industry-specific warranty coverage and training programs for all our manufacturing solutions. We provide comprehensive education on proper usage, maintenance best practices, and safety protocols for healthcare, laboratory, industrial, and commercial applications.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="as-ct as-dk" id="immediate-support" aria-labelledby="act">
+  <p class="as-lb"><i>[</i> We're Here to Help <i>]</i></p>
+  <h2 id="act"><span class="as-ln"><span>Need Immediate</span></span><span class="as-ln"><span>Support?</span></span></h2>
+  <div class="as-ct__g">
+    <div class="as-ct__m">
+      <div><span class="as-ct__lab"><i class="as-dot"></i>Customer Support Helpline</span><a class="as-ct__v" href="tel:+918387997777">+91 83879 97777</a></div>
+      <div><span class="as-ct__lab">Email Support</span><a class="as-ct__v" href="mailto:sales@vishalsteelproducts.com">sales@vishalsteelproducts.com</a></div>
+      <div><span class="as-ct__lab">WhatsApp Support</span>
+        <a class="as-wa" data-whatsapp-support aria-disabled="true" tabindex="-1" aria-label="WhatsApp Support is not configured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.7-.5 1-.1l1 1.4c.2.3.2.6 0 .9l-.5.6c.6 1.1 1.4 1.8 2.5 2.4l.6-.6c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.6.3 1-.3.7-1 1.1-1.8 1.1-2.7-.1-6.5-3.5-6.7-6.2-.1-.5.4-1 .9-1.2Z"/></svg><span>WhatsApp Support</span><span aria-hidden="true">&nearr;</span></a>
+        <p class="as-wst" data-whatsapp-status role="status">WhatsApp support is not configured with an official project link yet.</p></div>
+    </div>
+    <div class="as-soc">
+      <h2>Follow Us</h2>
+      <ul aria-label="Social media icons">
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" fill="currentColor"/></svg></span></li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM5 10h3v9H5v-9Zm5 0h2.9v1.2h.1c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 2 3.5 4.5V19h-3v-4.3c0-1 0-2.3-1.5-2.3s-1.8 1.1-1.8 2.2V19h-3v-9Z" fill="currentColor"/></svg></span></li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg></span></li>
+        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12 26 26 0 0 0 3 16.8a2.5 2.5 0 0 0 1.8 1.8C6.4 19 12 19 12 19s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z" fill="currentColor"/></svg></span></li>
+      </ul>
+      <p>Social media icons are shown from the existing site design. Profile links are not configured in the project.</p>
+    </div>
+  </div>
+</section>
+</main>
+<div id="footer-placeholder"></div>
 
-    <section class="as-highlights" aria-labelledby="as-highlights-title">
-      <div class="as-shell">
-        <header class="as-highlights__intro">
-          <div>
-            <p class="as-eyebrow">Across Every Industry</p>
-            <h2 class="as-section-title" id="as-highlights-title">Multi-Industry Service Excellence</h2>
-          </div>
-          <span class="as-highlights__rule" aria-hidden="true"></span>
-        </header>
-
-        <div class="as-highlight-grid">
-          <article class="as-highlight">
-            <span class="as-highlight__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.1-7-9.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 15.9 12 20 12 20Z"/><path d="M3 12h4l2-3 3.5 6 2-3H21"/></svg></span>
-            <h3>Healthcare Equipment Support</h3>
-          </article>
-          <article class="as-highlight">
-            <span class="as-highlight__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8M10 11h4"/></svg></span>
-            <h3>Laboratory Safety Compliance</h3>
-          </article>
-          <article class="as-highlight">
-            <span class="as-highlight__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="6"/><path d="M12 8v4l3 2"/></svg></span>
-            <h3>HVAC System Maintenance</h3>
-          </article>
-          <article class="as-highlight">
-            <span class="as-highlight__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M4 10h16"/></svg></span>
-            <h3>Industrial Equipment Service</h3>
-          </article>
-          <article class="as-highlight">
-            <span class="as-highlight__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2M4.5 4.5 3 6m16.5-1.5L21 6"/></svg></span>
-            <h3>24/7 Emergency Support</h3>
-          </article>
-          <article class="as-highlight">
-            <span class="as-highlight__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4zM8 5v14m8-14v14M4 10h16m-16 4h16"/></svg></span>
-            <h3>Multi-Material Expertise</h3>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="as-commitment" aria-labelledby="as-commitment-title">
-      <div class="as-shell">
-        <header class="as-commitment__head">
-          <div>
-            <p class="as-eyebrow">Long-Term Partnership</p>
-            <h2 class="as-section-title" id="as-commitment-title">Chameza Group Service Commitment</h2>
-          </div>
-          <p class="as-commitment__lead">With 40+ years of manufacturing excellence and 500+ projects delivered across multiple industries, our after-sales support reflects the Chameza Group's commitment to long-term customer relationships.</p>
-        </header>
-
-        <div class="as-commitment__body">
-          <aside class="as-commitment__aside">
-            <p>We don't just sell products — we provide comprehensive solutions with ongoing support that adapts to your evolving business needs.</p>
-          </aside>
-          <div class="as-commitment__copy">
-            <p>Our multi-industry expertise allows us to understand the unique challenges of healthcare facilities, research laboratories, industrial operations, and commercial spaces. This specialized knowledge enables us to provide targeted support that goes beyond generic customer service.</p>
-            <div class="as-commitment__features" aria-label="Service commitment features">
-              <div class="as-commitment__feature">Industry-Specific Expertise</div>
-              <div class="as-commitment__feature">Proactive Maintenance Programs</div>
-              <div class="as-commitment__feature">Nationwide Service Network</div>
-            </div>
-            <p class="as-commitment__closing">Choose Vishal Steel Products and experience after-sales support that matches the quality of our manufacturing. Our commitment extends far beyond delivery — we're your long-term partner in success across healthcare, laboratory, industrial, and commercial applications.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="as-support-directory" id="support-directory" aria-labelledby="as-search-title">
-      <div class="as-shell as-support-directory__grid">
-        <div class="as-search-panel">
-          <p class="as-eyebrow">Customer Care</p>
-          <h2 id="as-search-title">Search Support</h2>
-          <form class="as-search-form" role="search" action="#support-services" method="get" data-support-search>
-            <label for="as-support-query">Search Support</label>
-            <div class="as-search-form__field">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-              <input id="as-support-query" name="support" type="search" placeholder="Search support topics" autocomplete="off" aria-controls="as-support-service-list">
-            </div>
-            <p class="as-search-status" data-support-status role="status" aria-live="polite">All support services are shown.</p>
-          </form>
-        </div>
-
-        <div class="as-support-links" id="support-services">
-          <h3>Support Services</h3>
-          <ul class="as-support-links__list" id="as-support-service-list">
-            <li class="as-support-links__item" data-support-item data-support-text="warranty claims">
-              <a class="as-support-link" href="mailto:sales@vishalsteelproducts.com?subject=Warranty%20Claims">
-                <span>Warranty Claims</span><span class="as-support-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="as-support-links__item" data-support-item data-support-text="technical support">
-              <a class="as-support-link" href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support">
-                <span>Technical Support</span><span class="as-support-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="as-support-links__item" data-support-item data-support-text="product replacement">
-              <a class="as-support-link" href="mailto:sales@vishalsteelproducts.com?subject=Product%20Replacement">
-                <span>Product Replacement</span><span class="as-support-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="as-support-links__item" data-support-item data-support-text="training resources">
-              <a class="as-support-link" href="mailto:sales@vishalsteelproducts.com?subject=Training%20Resources">
-                <span>Training Resources</span><span class="as-support-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-            <li class="as-support-links__item" data-support-item data-support-text="customer feedback">
-              <a class="as-support-link" href="mailto:sales@vishalsteelproducts.com?subject=Customer%20Feedback">
-                <span>Customer Feedback</span><span class="as-support-link__arrow" aria-hidden="true">↗</span>
-              </a>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <section class="as-solutions" aria-labelledby="as-solutions-title">
-      <div class="as-shell">
-        <header class="as-solutions__intro">
-          <div>
-            <p class="as-eyebrow">Support Across Sectors</p>
-            <h2 class="as-section-title" id="as-solutions-title">Multi-Industry Support Excellence</h2>
-          </div>
-          <span class="as-highlights__rule" aria-hidden="true"></span>
-        </header>
-
-        <div class="as-solutions__grid">
-          <div class="as-solutions__media">
-            <div class="as-solutions__media-frame" data-as-tilt>
-              <!-- Image placeholder: Multi-industry support excellence. Configure independently using data-image-src. -->
-              <figure class="as-media" data-image-slot="multi-industry-support" data-image-src="./assets/images/aftersalebg.png" data-image-alt="Multi-industry after-sales support for healthcare, laboratory, industrial, and HVAC solutions"></figure>
-            </div>
-          </div>
-
-          <div class="as-solutions__list">
-            <article class="as-solution">
-              <h3>Healthcare &amp; Laboratory Support</h3>
-              <p>Specialized support for hospital beds, medical trolleys, and laboratory fume hoods with safety compliance. Our healthcare support team ensures critical equipment meets stringent medical standards.</p>
-              <a class="as-button" href="./hospital-essentials.html">Healthcare Solutions <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="as-solution">
-              <h3>Industrial &amp; HVAC Solutions</h3>
-              <p>Comprehensive support for warehouse racks, workbenches, and complete HVAC turnkey systems. Expert maintenance and optimization services for industrial operations.</p>
-              <a class="as-button" href="./Industry-Steel-Furniture.html">Industrial Solutions <span aria-hidden="true">↗</span></a>
-            </article>
-
-            <article class="as-solution">
-              <h3>Multi-Material Technical Expertise</h3>
-              <p>Expert technical support for steel, metal, and wood manufacturing solutions. Comprehensive training, maintenance protocols, and performance optimization across all industries.</p>
-              <a class="as-button" href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support">Technical Support <span aria-hidden="true">↗</span></a>
-            </article>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="as-contact" id="immediate-support" aria-labelledby="as-contact-title">
-      <div class="as-shell">
-        <p class="as-eyebrow">We're Here to Help</p>
-        <h2 class="as-contact__heading" id="as-contact-title">Need Immediate <em>Support?</em></h2>
-
-        <div class="as-contact__grid">
-          <div class="as-contact__methods">
-            <div class="as-contact__method">
-              <span class="as-contact__label">Customer Support Helpline</span>
-              <a class="as-contact__value" href="tel:+9183879 97777">+91 83879 97777</a>
-            </div>
-            <div class="as-contact__method">
-              <span class="as-contact__label">Email Support</span>
-              <a class="as-contact__value" href="mailto:sales@vishalsteelproducts.com">sales@vishalsteelproducts.com</a>
-            </div>
-            <div class="as-contact__method as-contact__method--whatsapp">
-              <span class="as-contact__label">WhatsApp Support</span>
-              <a class="as-whatsapp" data-whatsapp-support aria-disabled="true" tabindex="-1" aria-label="WhatsApp Support is not configured">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.7-.5 1-.1l1 1.4c.2.3.2.6 0 .9l-.5.6c.6 1.1 1.4 1.8 2.5 2.4l.6-.6c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.6.3 1-.3.7-1 1.1-1.8 1.1-2.7-.1-6.5-3.5-6.7-6.2-.1-.5.4-1 .9-1.2Z"/></svg>
-                <span>WhatsApp Support</span><span aria-hidden="true">↗</span>
-              </a>
-              <p class="as-whatsapp-status" data-whatsapp-status role="status">WhatsApp support is not configured with an official project link yet.</p>
-            </div>
-          </div>
-
-          <div class="as-contact__social">
-            <h2>Follow Us</h2>
-            <ul class="as-social-icons" aria-label="Social media icons">
-              <li><span class="as-social-icons__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" fill="currentColor"/></svg></span></li>
-              <li><span class="as-social-icons__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM5 10h3v9H5v-9Zm5 0h2.9v1.2h.1c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 2 3.5 4.5V19h-3v-4.3c0-1 0-2.3-1.5-2.3s-1.8 1.1-1.8 2.2V19h-3v-9Z" fill="currentColor"/></svg></span></li>
-              <li><span class="as-social-icons__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg></span></li>
-              <li><span class="as-social-icons__mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12 26 26 0 0 0 3 16.8a2.5 2.5 0 0 0 1.8 1.8C6.4 19 12 19 12 19s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z" fill="currentColor"/></svg></span></li>
-            </ul>
-            <p class="as-contact__note">Social media icons are shown from the existing site design. Profile links are not configured in the project.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-  <div id="footer-placeholder"></div>
-
-  <script>
-    (() => {
-      let initialized = false;
-      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const WHATSAPP_SUPPORT_URL = "";
-
-      function initializeConfiguredImages() {
-        document.querySelectorAll("[data-image-slot]").forEach((slot) => {
-          const source = (slot.dataset.imageSrc || "").trim();
-          if (!source || slot.dataset.imageInitialized === "true") {
-            return;
-          }
-
-          slot.dataset.imageInitialized = "true";
-          const image = new Image();
-          image.className = "as-media__image";
-          image.alt = slot.dataset.imageAlt || "";
-          image.width = 1600;
-          image.height = 1200;
-          image.loading = slot.dataset.imageSlot === "support-introduction" ? "eager" : "lazy";
-          image.decoding = "async";
-          image.addEventListener("load", () => {
-            slot.classList.add("has-image");
-            if (window.ScrollTrigger && !reducedMotion) {
-              window.ScrollTrigger.refresh();
-            }
-          }, { once: true });
-          image.addEventListener("error", () => {
-            slot.classList.add("has-image-error");
-            console.error(`Could not load configured image for ${slot.dataset.imageSlot}: ${source}`);
-          }, { once: true });
-          slot.appendChild(image);
-          image.src = source;
-        });
-      }
-
-      function initializeWhatsApp() {
-        const status = document.querySelector("[data-whatsapp-status]");
-        document.querySelectorAll("[data-whatsapp-support]").forEach((link) => {
-          if (!WHATSAPP_SUPPORT_URL) {
-            link.removeAttribute("href");
-            link.setAttribute("aria-disabled", "true");
-            link.setAttribute("tabindex", "-1");
-            return;
-          }
-
-          link.href = WHATSAPP_SUPPORT_URL;
-          link.target = "_blank";
-          link.rel = "noopener noreferrer";
-          link.removeAttribute("aria-disabled");
-          link.removeAttribute("tabindex");
-        });
-        if (status && WHATSAPP_SUPPORT_URL) {
-          status.hidden = true;
-        }
-      }
-
-      function initializeSupportSearch() {
-        const form = document.querySelector("[data-support-search]");
-        const input = form && form.querySelector('input[type="search"]');
-        const status = document.querySelector("[data-support-status]");
-        const items = Array.from(document.querySelectorAll("[data-support-item]"));
-        if (!form || !input || !status || form.dataset.initialized === "true") {
-          return;
-        }
-
-        form.dataset.initialized = "true";
-        form.addEventListener("submit", (event) => event.preventDefault());
-        input.addEventListener("input", () => {
-          const query = input.value.trim().toLocaleLowerCase();
-          let visibleCount = 0;
-          items.forEach((item) => {
-            const text = (item.dataset.supportText || item.textContent).toLocaleLowerCase();
-            const visible = !query || text.includes(query);
-            item.hidden = !visible;
-            if (visible) {
-              visibleCount += 1;
-            }
-          });
-          status.textContent = visibleCount
-            ? query ? "Matching support services are shown." : "All support services are shown."
-            : "No matching support services.";
-        });
-      }
-
-      function initializePointerInteraction() {
-        if (reducedMotion || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
-          return;
-        }
-
-        document.querySelectorAll("[data-as-tilt]").forEach((frame) => {
-          if (frame.dataset.tiltInitialized === "true") {
-            return;
-          }
-          frame.dataset.tiltInitialized = "true";
-          const media = frame.querySelector(".as-media");
-          if (!media) {
-            return;
-          }
-
-          frame.addEventListener("pointermove", (event) => {
-            const bounds = frame.getBoundingClientRect();
-            const x = (event.clientX - bounds.left) / bounds.width - 0.5;
-            const y = (event.clientY - bounds.top) / bounds.height - 0.5;
-            media.style.setProperty("--as-rotate-x", `${-y * 2}deg`);
-            media.style.setProperty("--as-rotate-y", `${x * 2.4}deg`);
-          }, { passive: true });
-          frame.addEventListener("pointerleave", () => {
-            media.style.setProperty("--as-rotate-x", "0deg");
-            media.style.setProperty("--as-rotate-y", "0deg");
-          }, { passive: true });
-        });
-      }
-
-      function initializeAnimations() {
-        if (reducedMotion || !window.gsap || !window.ScrollTrigger) {
-          return;
-        }
-
-        const gsap = window.gsap;
-        const ScrollTrigger = window.ScrollTrigger;
-        gsap.registerPlugin(ScrollTrigger);
-
-        const titlebar = document.querySelector(".as-titlebar");
-        if (titlebar) {
-          gsap.timeline({ defaults: { ease: "power3.out" } })
-            .fromTo(titlebar.querySelector(".as-breadcrumb"), { y: 14, opacity: 0 }, { y: 0, opacity: 1, duration: 0.55 })
-            .fromTo(titlebar.querySelector("h1"), { yPercent: 70, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, clipPath: "inset(0 0 0% 0)", duration: 0.9 }, "-=0.15")
-            .fromTo(titlebar.querySelector(".as-titlebar__accent"), { scaleX: 0 }, { scaleX: 1, duration: 0.6 }, "-=0.25")
-            .fromTo(titlebar.querySelector(".as-titlebar__orbit"), { opacity: 0, scale: 0.91, rotate: -8 }, { opacity: 1, scale: 1, rotate: 0, duration: 1.2, ease: "power3.inOut" }, 0.08);
-
-          gsap.to(titlebar.querySelector(".as-titlebar__orbit"), {
-            yPercent: -8,
-            ease: "none",
-            scrollTrigger: {
-              trigger: titlebar,
-              start: "top top",
-              end: "bottom top",
-              scrub: 0.75
-            }
-          });
-        }
-
-        const introCopy = document.querySelector(".as-intro__copy");
-        const introMedia = document.querySelector(".as-intro__media-frame");
-        if (introCopy && introMedia) {
-          ScrollTrigger.create({
-            trigger: introCopy,
-            start: "top 82%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(introCopy, { x: -28, opacity: 0 }, { x: 0, opacity: 1, duration: 0.82, ease: "power3.out" });
-              gsap.fromTo(introMedia, { clipPath: "inset(6% 6% 6% 6%)", scale: 0.96 }, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.1, delay: 0.08, ease: "power3.inOut" });
-            }
-          });
-          gsap.to(introMedia, {
-            yPercent: -2.5,
-            ease: "none",
-            scrollTrigger: {
-              trigger: introMedia,
-              start: "top bottom",
-              end: "bottom top",
-              scrub: 0.8
-            }
-          });
-        }
-
-        gsap.utils.toArray(".as-service").forEach((service, index) => {
-          ScrollTrigger.create({
-            trigger: service,
-            start: "top 84%",
-            once: true,
-            onEnter: () => gsap.fromTo(service, {
-              x: index % 2 ? 24 : -24,
-              y: index % 2 ? 0 : 13,
-              clipPath: "inset(0 0 0 3%)",
-              opacity: 0
-            }, {
-              x: 0,
-              y: 0,
-              clipPath: "inset(0 0 0 0)",
-              opacity: 1,
-              duration: 0.8,
-              delay: (index % 2) * 0.08,
-              ease: "power3.out"
-            })
-          });
-        });
-
-        gsap.utils.toArray(".as-highlight").forEach((highlight, index) => {
-          ScrollTrigger.create({
-            trigger: highlight,
-            start: "top 88%",
-            once: true,
-            onEnter: () => gsap.fromTo(highlight, {
-              y: index % 2 ? 18 : 30,
-              opacity: 0,
-              clipPath: index % 2 ? "inset(0 0 5% 0)" : "inset(5% 0 0 0)"
-            }, {
-              y: 0,
-              opacity: 1,
-              clipPath: "inset(0 0 0 0)",
-              duration: 0.68,
-              delay: (index % 3) * 0.06,
-              ease: "power3.out"
-            })
-          });
-        });
-
-        const commitment = document.querySelector(".as-commitment");
-        if (commitment) {
-          ScrollTrigger.create({
-            trigger: commitment,
-            start: "top 72%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(commitment.querySelector(".as-commitment__head"), { y: 28, opacity: 0 }, { y: 0, opacity: 1, duration: 0.86, ease: "power3.out" });
-              gsap.fromTo(commitment.querySelector(".as-commitment__body"), { clipPath: "inset(0 0 0 5%)", x: 22 }, { clipPath: "inset(0 0 0 0)", x: 0, duration: 1, delay: 0.12, ease: "power3.inOut" });
-            }
-          });
-        }
-
-        const directory = document.querySelector(".as-support-directory");
-        if (directory) {
-          ScrollTrigger.create({
-            trigger: directory,
-            start: "top 78%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(directory.querySelector(".as-search-panel"), { x: -24, opacity: 0 }, { x: 0, opacity: 1, duration: 0.75, ease: "power3.out" });
-              gsap.fromTo(directory.querySelectorAll(".as-support-links__item"), { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 0.62, stagger: 0.08, delay: 0.08, ease: "power3.out" });
-            }
-          });
-        }
-
-        const solutions = document.querySelector(".as-solutions");
-        if (solutions) {
-          const mediaFrame = solutions.querySelector(".as-solutions__media-frame");
-          ScrollTrigger.create({
-            trigger: solutions,
-            start: "top 77%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(mediaFrame, { clipPath: "inset(8% 7% 8% 7%)", scale: 0.96 }, { clipPath: "inset(0 0 0 0)", scale: 1, duration: 1, ease: "power3.inOut" });
-              gsap.fromTo(solutions.querySelectorAll(".as-solution"), { x: 26, opacity: 0 }, { x: 0, opacity: 1, duration: 0.72, stagger: 0.12, delay: 0.1, ease: "power3.out" });
-            }
-          });
-        }
-
-        const contact = document.querySelector(".as-contact");
-        if (contact) {
-          ScrollTrigger.create({
-            trigger: contact,
-            start: "top 78%",
-            once: true,
-            onEnter: () => {
-              gsap.fromTo(contact.querySelector(".as-contact__heading"), { yPercent: 25, clipPath: "inset(0 0 100% 0)" }, { yPercent: 0, clipPath: "inset(0 0 0 0)", duration: 0.9, ease: "power3.out" });
-              gsap.fromTo(contact.querySelectorAll(".as-contact__method, .as-contact__social"), { y: 17, opacity: 0 }, { y: 0, opacity: 1, duration: 0.65, delay: 0.12, stagger: 0.09, ease: "power3.out" });
-            }
-          });
-        }
-
-        requestAnimationFrame(() => ScrollTrigger.refresh());
-      }
-
-      function initializePage() {
-        if (initialized) {
-          return;
-        }
-        initialized = true;
-        initializeConfiguredImages();
-        initializeWhatsApp();
-        initializeSupportSearch();
-        initializePointerInteraction();
-        initializeAnimations();
-
-        const refresh = () => {
-          if (window.ScrollTrigger && !reducedMotion) {
-            window.ScrollTrigger.refresh();
-          }
-        };
-        window.addEventListener("load", refresh, { once: true });
-        if (document.fonts && document.fonts.ready) {
-          document.fonts.ready.then(refresh);
-        }
-      }
-
-      if (document.readyState === "loading") {
-        document.addEventListener("DOMContentLoaded", initializePage, { once: true });
-      } else {
-        initializePage();
-      }
-    })();
-  </script>
+<script>
+(()=>{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const WHATSAPP_SUPPORT_URL="";
+let L=null;
+/* WhatsApp: set WHATSAPP_SUPPORT_URL above to enable the button */
+(()=>{const st=document.querySelector('[data-whatsapp-status]');
+document.querySelectorAll('[data-whatsapp-support]').forEach(a=>{
+  if(!WHATSAPP_SUPPORT_URL){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');return}
+  a.href=WHATSAPP_SUPPORT_URL;a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.removeAttribute('aria-label')});
+if(st&&WHATSAPP_SUPPORT_URL)st.hidden=true})();
+/* support search */
+(()=>{const f=document.querySelector('[data-support-search]'),i=f&&f.querySelector('input'),st=document.querySelector('[data-support-status]'),items=[...document.querySelectorAll('[data-support-item]')];
+if(!f||!i||!st)return;f.addEventListener('submit',e=>e.preventDefault());
+i.addEventListener('input',()=>{const q=i.value.trim().toLocaleLowerCase();let n=0;
+items.forEach(it=>{const ok=!q||(it.dataset.supportText||it.textContent).toLocaleLowerCase().includes(q);it.hidden=!ok;if(ok)n++});
+st.textContent=n?(q?'Matching support services are shown.':'All support services are shown.'):'No matching support services.'})})();
+document.querySelectorAll('.as-split').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="as-w">${w}</span>`).join(' ')});
+/* marquee of industry strengths */
+if(!rm){const sec=document.querySelector('.as-mq'),ul=sec&&sec.querySelector('.as-pills');
+if(ul){const wrap=(rev)=>{const r=document.createElement('div');r.className='as-mq__r'+(rev?' rv':'');const t=document.createElement('div');t.className='as-mq__t';
+for(let k=0;k<2;k++){const c=ul.cloneNode(true);if(rev)[...c.children].reverse().forEach(x=>c.appendChild(x));if(k||rev)c.setAttribute('aria-hidden','true');t.appendChild(c)}
+r.appendChild(t);return r};
+const a=wrap(false),b=wrap(true);ul.replaceWith(a);a.after(b)}}
+function go(){
+  if(rm||!window.gsap||!window.ScrollTrigger)return;
+  const {gsap,ScrollTrigger}=window;gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){L=new Lenis({lerp:.085,smoothWheel:true});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>L.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  // hero
+  gsap.from('.as-hero h1 .as-ln>span',{yPercent:110,duration:1.2,stagger:.12,ease:'power4.out'});
+  gsap.from('.as-hero .as-lb,.as-hero__p',{opacity:0,y:20,duration:.9,stagger:.12,delay:.5});
+  gsap.from('.as-hero__bg',{scale:1.15,duration:2.2,ease:'power2.out'});
+  gsap.from('.as-tk',{y:-140,rotate:-8,opacity:0,duration:1.4,delay:.7,ease:'elastic.out(1,.6)'});
+  gsap.from('.as-tk>*',{opacity:0,y:12,duration:.7,stagger:.07,delay:1.2});
+  gsap.to('.as-hero__bg',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.as-hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.as-tk',{y:-60,ease:'none',scrollTrigger:{trigger:'.as-hero',start:'top top',end:'bottom top',scrub:true}});
+  // intro
+  gsap.from('.as-arch',{clipPath:'inset(100% 0% 0% 0%)',duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:'.as-in',start:'top 70%',once:true}});
+  gsap.fromTo('.as-arch img',{yPercent:0},{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.as-arch',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.fromTo('.as-split .as-w',{opacity:.12},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.as-split',start:'top 85%',end:'bottom 50%',scrub:true}});
+  gsap.from('.as-in .as-cp,.as-in .as-lb',{opacity:0,y:24,duration:.9,stagger:.1,scrollTrigger:{trigger:'.as-in',start:'top 65%',once:true}});
+  // headings
+  gsap.utils.toArray('.as-rv').forEach(b=>{
+    gsap.from(b.querySelectorAll('.as-ln>span'),{yPercent:110,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:b,start:'top 88%',once:true}});
+    const lb=b.querySelector('.as-lb');if(lb)gsap.from(lb,{opacity:0,x:-20,duration:.8,scrollTrigger:{trigger:b,start:'top 90%',once:true}});
+  });
+  gsap.from('.as-ct h2 .as-ln>span',{yPercent:110,duration:1.2,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.as-ct',start:'top 70%',once:true}});
+  // services: scroll advances the active service on desktop
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:901px)',()=>{
+    const sv=document.querySelector('.as-sv'),items=[...sv.querySelectorAll('.as-sv__l article')],nav=sv.querySelector('.as-sv__nav'),bar=nav.querySelector('i'),n=items.length;
+    document.documentElement.classList.add('tabs');
+    const btns=items.map((a,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<em>0${i+1}</em><span>${a.dataset.t}</span>`;nav.appendChild(b);return b});
+    let cur=-1;const set=i=>{if(i===cur)return;cur=i;items.forEach((a,k)=>a.classList.toggle('on',k===i));btns.forEach((b,k)=>b.classList.toggle('on',k===i));bar.style.transform=`translateY(${i*100}%)`};
+    set(0);
+    const st=ScrollTrigger.create({trigger:sv,start:'top top',end:'+=300%',pin:true,anticipatePin:1,onUpdate:s=>set(Math.min(n-1,Math.floor(s.progress*n)))});
+    btns.forEach((b,i)=>b.addEventListener('click',()=>{const y=st.start+(i+.5)/n*(st.end-st.start);L?L.scrollTo(y):scrollTo({top:y,behavior:'smooth'})}));
+    return()=>{document.documentElement.classList.remove('tabs');btns.forEach(b=>b.remove())};
+  });
+  // counters
+  gsap.utils.toArray('.as-num').forEach(el=>{const o={v:0},n=+el.dataset.n;
+    ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:2.2,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'+'}})});el.textContent='0+'});
+  gsap.from('.as-fts div',{opacity:0,y:30,duration:.8,stagger:.12,scrollTrigger:{trigger:'.as-fts',start:'top 88%',once:true}});
+  gsap.from('.as-cm__a,.as-cm__c>p',{opacity:0,y:30,duration:.9,stagger:.12,scrollTrigger:{trigger:'.as-cm__b',start:'top 82%',once:true}});
+  // directory + solutions
+  gsap.from('.as-sl li',{x:30,opacity:0,duration:.7,stagger:.09,scrollTrigger:{trigger:'.as-sl',start:'top 82%',once:true}});
+  gsap.from('.as-so__f',{clipPath:'inset(0% 100% 0% 0%)',duration:1.3,ease:'power3.inOut',scrollTrigger:{trigger:'.as-so__g',start:'top 75%',once:true}});
+  gsap.from('.as-so__f img',{scale:1.3,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'.as-so__g',start:'top 75%',once:true}});
+  gsap.utils.toArray('.as-it').forEach(e=>gsap.from(e,{opacity:0,y:36,duration:.9,scrollTrigger:{trigger:e,start:'top 86%',once:true}}));
+  gsap.from('.as-ct__m>div,.as-soc',{opacity:0,y:28,duration:.8,stagger:.12,scrollTrigger:{trigger:'.as-ct__g',start:'top 88%',once:true}});
+  addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go,{once:true}):go();
+})();
+</script>
 </body>
 </html>

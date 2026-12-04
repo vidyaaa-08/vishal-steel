@@ -1,455 +1,731 @@
 <!doctype html>
 <html lang="en" class="vs-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Chameza Group excellence since 1986. Multi-material manufacturing solutions across healthcare, laboratory, industrial and HVAC sectors.">
-  <meta name="theme-color" content="#202124">
-  <title>Client Testimonials & Chameza Group | Vishal Steel Products</title>
-  
-  
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-  <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-  <script src="./includes.js" defer></script>
-  <style>
-    :root{--ct-red:#B51220;--ct-dark:#202124;--ct-ink:#202124;--ct-white:#fff;--ct-grey:#F5F5F5;--ct-muted:#62666b;--ct-line:rgba(32,33,36,.14);--ct-width:1280px;--ct-ease:cubic-bezier(.2,.72,.18,1)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body.ct-page{margin:0;color:var(--ct-ink);background:#fff;font-family:Arial,Helvetica,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-    .ct-page img{display:block;width:100%;height:100%;object-fit:cover}
-    .ct-wrap{width:min(var(--ct-width),calc(100% - 64px));margin-inline:auto}
-    .ct-eyebrow{display:flex;align-items:center;gap:12px;margin:0;color:var(--ct-red);font-size:10px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
-    .ct-eyebrow:before{content:"";width:30px;height:2px;background:currentColor}
-    .ct-title{margin:18px 0 20px;font-size:clamp(38px,5.4vw,72px);line-height:1.02;letter-spacing:-.055em;font-weight:800}
-    .ct-copy{color:var(--ct-muted);font-size:15px;line-height:1.9}
-    .ct-image{position:relative;overflow:hidden;background:linear-gradient(135deg,#202124,#202124);isolation:isolate}
-    .ct-image:after{content:"";position:absolute;inset:14px;border:1px solid rgba(255,255,255,.28);pointer-events:none}
-    .ct-image img{transition:transform 1.1s var(--ct-ease)}
-    .ct-image:hover img{transform:scale(1.045)}
-    .ct-hero{position:relative;isolation:isolate;overflow:hidden;background:var(--ct-ink);color:#fff}
-    .ct-hero:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:linear-gradient(rgba(255,255,255,.16) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.16) 1px,transparent 1px);background-size:52px 52px;mask-image:linear-gradient(90deg,#000,transparent 95%)}
-    .ct-hero:after{content:"";position:absolute;z-index:-1;width:48vw;height:48vw;right:-18vw;top:-27vw;border:1px solid #ffffff18;border-radius:50%;box-shadow:0 0 0 70px #ffffff08,0 0 0 140px #ffffff05}
-    .ct-hero__grid{min-height:690px;padding:76px 0 86px;display:grid;grid-template-columns:1fr 1.03fr;gap:7%;align-items:center}
-    .ct-hero .ct-eyebrow{color:#B51220}
-    .ct-hero h1{max-width:650px;margin:25px 0 23px;font-size:clamp(48px,6.2vw,88px);line-height:.98;letter-spacing:-.067em;font-weight:800}
-    .ct-hero h1 em{font-style:normal;color:#B51220}
-    .ct-hero__sub{max-width:560px;margin:0;color:#fff;font-size:clamp(18px,2vw,25px);line-height:1.4;font-weight:600;letter-spacing:-.025em}
-    .ct-hero__desc{max-width:570px;margin:22px 0 0;color:#c5c6c8;font-size:14px;line-height:1.9}
-    .ct-hero__link{display:inline-flex;align-items:center;gap:26px;margin-top:32px;padding:16px 19px;background:var(--ct-red);color:#202124;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background .25s,transform .25s}
-    .ct-hero__link:hover{background:#B51220;transform:translateY(-3px)}
-    .ct-hero__visual{position:relative;min-height:510px}
-    .ct-hero__main{position:absolute;inset:0 0 38px 42px}
-    .ct-hero__main:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 48%,rgba(0,0,0,.38))}
-    .ct-hero__detail{display:none}
-    .ct-hero__detail--one{left:0;bottom:0}
-    .ct-hero__detail--two{right:-12px;top:8%}
-    .ct-hero__caption{position:absolute;z-index:3;right:0;bottom:0;padding:22px 25px;background:var(--ct-dark);max-width:235px}
-    .ct-hero__caption strong{display:block;font-size:24px;letter-spacing:-.04em}
-    .ct-hero__caption span{display:block;margin-top:6px;color:#B51220;font-size:9px;line-height:1.5;letter-spacing:.15em;text-transform:uppercase}
-    .ct-industries{padding:120px 0 115px}
-    .ct-section-head{display:flex;align-items:end;justify-content:space-between;gap:50px;margin-bottom:55px}
-    .ct-section-head .ct-title{max-width:700px;margin-bottom:0}
-    .ct-section-head .ct-copy{max-width:420px;margin:0}
-    .ct-industry-list{border-top:1px solid var(--ct-line)}
-    .ct-industry{display:grid;grid-template-columns:76px minmax(230px,.8fr) 1.3fr 190px;align-items:center;gap:28px;padding:31px 10px;border-bottom:1px solid var(--ct-line);transition:padding .35s,background .35s}
-    .ct-industry:hover{padding-inline:20px;background:#F5F5F5}
-    .ct-industry__icon{width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--ct-line);color:var(--ct-red)}
-    .ct-industry__icon svg{width:25px;height:25px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-    .ct-industry h3{margin:0;font-size:20px;line-height:1.3;letter-spacing:-.035em}
-    .ct-industry p{margin:0;color:var(--ct-muted);font-size:13px;line-height:1.85}
-    .ct-industry__image{height:94px;width:150px;justify-self:end}
-    .ct-industry__image:after{inset:7px}
-    .ct-stories{padding:115px 0 125px;background:var(--ct-grey);overflow:hidden}
-    .ct-stories__head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:45px}
-    .ct-stories__head .ct-title{margin-bottom:12px}
-    .ct-stories__head .ct-copy{max-width:620px;margin:0}
-    .ct-slider-controls{display:flex;gap:8px;flex-shrink:0}
-    .ct-slider-controls button{width:48px;height:48px;border:1px solid #b9b9b9;background:transparent;color:var(--ct-ink);font-size:20px;cursor:pointer;transition:background .2s,color .2s,border .2s}
-    .ct-slider-controls button:hover:not(:disabled){background:var(--ct-red);border-color:var(--ct-red);color:#202124}
-    .ct-slider-controls button:disabled{opacity:.35;cursor:not-allowed}
-    .ct-testimonial-viewport{overflow:hidden}
-    .ct-testimonial-track{display:flex;gap:18px;transition:transform .65s var(--ct-ease);will-change:transform}
-    .ct-testimonial{flex:0 0 calc((100% - 36px)/3);min-height:400px;padding:34px 31px 29px;background:#fff;border:1px solid #e9e9e9;display:flex;flex-direction:column}
-    .ct-quote-mark{color:var(--ct-red);font:700 56px/.75 Georgia,serif}
-    .ct-testimonial blockquote{margin:26px 0 30px;color:#44464a;font-size:14px;line-height:1.9}
-    .ct-client{margin-top:auto;padding-top:20px;border-top:1px solid var(--ct-line)}
-    .ct-client strong{display:block;font-size:16px;letter-spacing:-.02em}
-    .ct-client span{display:block;margin-top:6px;color:var(--ct-muted);font-size:11px;line-height:1.5}
-    .ct-slider-progress{height:2px;margin-top:30px;background:#ddd}
-    .ct-slider-progress span{display:block;width:20%;height:100%;background:var(--ct-red);transition:width .35s}
-    .ct-presence{padding:120px 0}
-    .ct-presence__head{max-width:900px;margin-bottom:52px}
-    .ct-presence__head .ct-title{max-width:850px}
-    .ct-presence__layout{display:grid;grid-template-columns:.88fr 1.12fr;gap:65px;align-items:stretch}
-    .ct-presence-visual{position:relative;min-height:580px;overflow:hidden;display:grid;place-items:center;background:var(--ct-ink);color:white}
-    .ct-presence-visual:before,.ct-presence-visual:after{content:"";position:absolute;width:410px;height:410px;border:1px solid #ffffff24;border-radius:50%}
-    .ct-presence-visual:after{width:290px;height:290px}
-    .ct-presence-visual__grid{position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:38px 38px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
-    .ct-presence-visual__copy{position:relative;text-align:center;z-index:2}
-    .ct-presence-visual__copy strong{display:block;font-size:clamp(42px,5vw,66px);letter-spacing:-.07em}
-    .ct-presence-visual__copy span{display:block;margin-top:8px;color:#c5c5c5;font-size:9px;letter-spacing:.2em;text-transform:uppercase}
-    .ct-presence-visual__line{position:absolute;width:70%;height:1px;background:linear-gradient(90deg,transparent,#B51220,transparent);transform:rotate(-31deg)}
-    .ct-location-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-content:start}
-    .ct-location{position:relative;padding:20px 24px 20px 0;border-bottom:1px solid var(--ct-line);transition:padding .25s,background .25s}
-    .ct-location:before{content:"";position:absolute;left:0;top:0;bottom:0;width:2px;background:var(--ct-red);transform:scaleY(0);transform-origin:bottom;transition:transform .3s}
-    .ct-location:hover{padding-left:12px;background:#F5F5F5}
-    .ct-location:hover:before{transform:scaleY(1)}
-    .ct-location h3{display:flex;align-items:center;gap:9px;margin:0 0 7px;font-size:18px;letter-spacing:-.03em}.ct-location h3:before{content:"⌖";display:inline-grid;place-items:center;width:23px;height:23px;flex:0 0 23px;border:1px solid rgba(181, 18, 32,.28);border-radius:50%;color:var(--ct-red);font-size:15px;font-weight:400}
-    .ct-location p{margin:0;color:var(--ct-muted);font-size:11px;line-height:1.7}
-    .ct-location b{display:block;margin-bottom:4px;color:var(--ct-red);font-size:9px;letter-spacing:.09em;text-transform:uppercase}
-    .ct-presence__note{margin:26px 0 0;color:var(--ct-muted);font-size:11px;line-height:1.7}
-    .ct-gallery{padding:0 0 100px}
-    .ct-gallery__heading{margin-bottom:28px}.ct-gallery__grid{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
-    .ct-gallery__item{height:clamp(240px,38vw,460px)}
-    
-    .ct-closing{padding:76px 0;background:var(--ct-dark);color:white}
-    .ct-closing__inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
-    .ct-closing h2{max-width:780px;margin:0;font-size:clamp(30px,4.2vw,52px);line-height:1.08;letter-spacing:-.055em}
-    .ct-closing a{flex-shrink:0;padding:17px 22px;background:var(--ct-red);color:#202124;font-size:10px;font-weight:700;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;transition:transform .2s}
-    .ct-closing a:hover{transform:translateY(-3px)}
-    .ct-reveal{opacity:1;transform:none}
-    .ct-page.ct-motion .ct-reveal{opacity:0;transform:translateY(28px)}
-    .ct-page.ct-motion.ct-animations-ready .ct-reveal{transition:opacity .8s var(--ct-ease),transform .8s var(--ct-ease)}
-    .ct-page.ct-motion.ct-animations-ready .ct-reveal.is-visible{opacity:1;transform:none}
-    .ct-hero__main{clip-path:inset(0 0 0 0)}
-    .ct-page.ct-motion:not(.ct-animations-ready) .ct-reveal{opacity:1;transform:none}
-    @media(max-width:1050px){.ct-hero__grid{gap:4%}.ct-industry{grid-template-columns:62px 1fr 1.2fr}.ct-industry__image{display:none}.ct-testimonial{flex-basis:calc((100% - 18px)/2)}.ct-presence__layout{gap:35px}}
-    @media(max-width:760px){.ct-wrap{width:calc(100% - 38px)}.ct-hero__grid{min-height:auto;grid-template-columns:1fr;padding:65px 0 58px;gap:42px}.ct-hero h1{font-size:clamp(48px,12vw,72px)}.ct-hero__sub{font-size:19px}.ct-hero__visual{min-height:390px;margin-right:12px}.ct-hero__main{inset:0 0 28px 20px}.ct-hero__detail{border-width:6px}.ct-section-head,.ct-stories__head{display:block}.ct-section-head .ct-copy{margin-top:20px}.ct-industries,.ct-stories,.ct-presence{padding:82px 0}.ct-industry{grid-template-columns:52px 1fr;gap:16px;padding:24px 0}.ct-industry h3{font-size:18px}.ct-industry p{grid-column:2}.ct-stories__head .ct-slider-controls{margin-top:25px}.ct-testimonial{flex-basis:100%;min-height:350px;padding:28px}.ct-presence__layout{grid-template-columns:1fr;gap:30px}.ct-presence-visual{min-height:350px}.ct-location-grid{gap:0 18px}.ct-gallery__grid{grid-template-columns:1fr;gap:10px}.ct-gallery__item,.ct-gallery__item:nth-child(n){height:230px;margin:0}.ct-closing__inner{display:block}.ct-closing a{display:inline-flex;margin-top:25px}}
-    @media(max-width:430px){.ct-location-grid{grid-template-columns:1fr}.ct-hero__visual{min-height:330px}.ct-hero__caption{padding:16px;max-width:190px}.ct-title{font-size:clamp(36px,10vw,48px)}.ct-industry{gap:13px}}
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.ct-page *, .ct-page *:before,.ct-page *:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.ct-page.ct-motion .ct-reveal{opacity:1!important;transform:none!important}}
-  
-    /* Gold editorial redesign: compact rhythm, richer surfaces and purposeful motion */
-    :root{
-      --ct-red:#B51220;
-      --ct-dark:#202124;
-      --ct-gold:#B51220;
-      --ct-gold-light:#B51220;
-      --ct-ink:#202124;
-      --ct-grey:#F5F5F5;
-      --ct-ease:cubic-bezier(.2,.72,.18,1);
-    }
-    .ct-page{background:#fff}
-    .ct-wrap{width:min(1320px,calc(100% - clamp(32px,7vw,112px)))}
-    .ct-eyebrow{color:#8F0D18}
-    .ct-title{letter-spacing:-.065em}
-    .ct-hero{
-      background:
-        radial-gradient(ellipse at 82% 18%,rgba(201,154,60,.22),transparent 34%),
-        linear-gradient(115deg,#202124 0%,#202124 55%,#202124 100%);
-    }
-    .ct-hero:before{opacity:.09;background-size:64px 64px}
-    .ct-hero:after{border-color:#B5122030;box-shadow:0 0 0 55px #B5122009,0 0 0 110px #B5122006}
-    .ct-hero__grid{min-height:610px;padding:64px 0;gap:5%;grid-template-columns:1fr 1fr}
-    .ct-hero .ct-eyebrow{color:var(--ct-gold-light)}
-    .ct-hero h1{font-size:clamp(46px,6vw,82px);line-height:.96}
-    .ct-hero h1 em{color:var(--ct-gold-light)}
-    .ct-hero__link{background:var(--ct-gold);color:#202124;border-radius:2px}
-    .ct-hero__link:hover{background:var(--ct-gold-light)}
-    .ct-hero__visual{min-height:450px}
-    .ct-hero__main{inset:0 0 28px 28px;box-shadow:0 24px 70px #0005}
-    .ct-image:after{inset:12px;border-color:#B5122070}
-    .ct-hero__caption{background:var(--ct-gold);color:#202124;box-shadow:0 14px 35px #0003}
-    .ct-hero__caption span{color:#202124}
-    .ct-industries,.ct-stories,.ct-presence{padding-block:clamp(58px,6vw,84px)}
-    .ct-section-head{margin-bottom:34px;gap:32px}
-    .ct-section-head .ct-copy{max-width:460px}
-    .ct-industry-list{border-top:1px solid #F5F5F5}
-    .ct-industry{grid-template-columns:62px minmax(220px,.85fr) 1.3fr 150px;gap:22px;padding:22px 10px}
-    .ct-industry:hover{padding-inline:18px;background:#F5F5F5}
-    .ct-industry__icon{border-color:#F5F5F5;color:#8F0D18;border-radius:50%;background:#F5F5F5}
-    .ct-industry__image{height:82px;width:132px}
-    .ct-stories{background:linear-gradient(135deg,#F5F5F5,#F5F5F5 58%,#F5F5F5)}
-    .ct-stories__head{margin-bottom:30px}
-    .ct-slider-controls button{border-color:#F5F5F5;color:#8F0D18;border-radius:50%}
-    .ct-slider-controls button:hover:not(:disabled){background:var(--ct-gold);border-color:var(--ct-gold);color:#202124}
-    .ct-testimonial{min-height:360px;padding:30px 28px 25px;border:1px solid #F5F5F5;border-top:3px solid var(--ct-gold);box-shadow:0 8px 26px #2021240a;transition:transform .45s var(--ct-ease),box-shadow .45s,border-color .3s}
-    .ct-testimonial:hover{transform:translateY(-7px);box-shadow:0 20px 42px #2021241a;border-color:#F5F5F5}
-    .ct-quote-mark{color:var(--ct-gold);font-size:64px}
-    .ct-testimonial blockquote{margin:20px 0 24px;line-height:1.78}
-    .ct-client{border-color:#F5F5F5}
-    .ct-client strong{color:#202124}
-    .ct-client span{color:#777}
-    .ct-slider-progress{background:#F5F5F5;margin-top:24px}
-    .ct-slider-progress span{background:linear-gradient(90deg,#8F0D18,#B51220)}
-    .ct-presence{padding-block:clamp(60px,7vw,92px)}
-    .ct-presence__head{margin-bottom:34px}
-    .ct-presence__layout{gap:42px}
-    .ct-presence-visual{min-height:460px;background:radial-gradient(circle at 50% 45%,#202124,#202124 68%);border:1px solid #202124}
-    .ct-presence-visual:before{border-color:#B5122040;box-shadow:0 0 0 28px #B5122009}
-    .ct-presence-visual:after{border-color:#B5122070}
-    .ct-presence-visual__line{background:linear-gradient(90deg,transparent,#B51220,transparent);animation:ct-sweep 5s ease-in-out infinite alternate}
-    .ct-presence-visual__copy strong{color:#fff}
-    .ct-presence-visual__copy span{color:#B51220}
-    .ct-location{padding-block:16px}
-    .ct-location:before{background:var(--ct-gold)}
-    .ct-location h3:before{content:"+";border-color:#F5F5F5;color:#8F0D18}
-    .ct-location b{color:#8F0D18}
-    .ct-gallery{padding:0 0 clamp(58px,7vw,88px)}
-    .ct-gallery__heading{margin-bottom:24px}
-    .ct-gallery__item{height:clamp(230px,30vw,390px);border-radius:3px}
-    .ct-closing{padding:clamp(42px,5vw,64px) 0;background:linear-gradient(110deg,#202124,#202124)}
-    .ct-closing a{background:var(--ct-gold);color:#202124;border-radius:2px}
-    .ct-closing a:hover{background:var(--ct-gold-light);transform:translateY(-3px)}
-    .ct-reveal{opacity:1;transform:none}
-    .ct-page.ct-motion.ct-animations-ready .ct-reveal{transition:opacity .75s var(--ct-ease),transform .75s var(--ct-ease)}
-    .ct-page.ct-motion .ct-reveal{opacity:0;transform:translateY(22px)}
-    .ct-page.ct-motion.ct-animations-ready .ct-reveal.is-visible{opacity:1;transform:none}
-    .ct-industry,.ct-location{transition:padding .35s var(--ct-ease),background .35s,border-color .35s}
-    .ct-industry__icon{transition:transform .4s var(--ct-ease),background .3s}
-    .ct-industry:hover .ct-industry__icon{transform:rotate(-8deg) scale(1.06);background:#F5F5F5}
-    .ct-image img{transition:transform 1.1s var(--ct-ease),filter .6s}
-    .ct-image:hover img{transform:scale(1.055);filter:saturate(1.08)}
-    @keyframes ct-sweep{from{transform:translateX(-10%) rotate(-31deg);opacity:.55}to{transform:translateX(10%) rotate(-31deg);opacity:1}}
-    @media(max-width:1050px){
-      .ct-industry{grid-template-columns:58px 1fr 1.2fr}
-      .ct-industry__image{display:none}
-      .ct-presence__layout{gap:28px}
-    }
-    @media(max-width:760px){
-      .ct-wrap{width:calc(100% - 36px)}
-      .ct-hero__grid{min-height:0;padding:56px 0 48px;gap:30px}
-      .ct-hero__visual{min-height:320px;margin:0 8px 0 0}
-      .ct-hero__main{inset:0 0 22px 16px}
-      .ct-hero__caption{padding:15px 17px}
-      .ct-industries,.ct-stories,.ct-presence{padding-block:58px}
-      .ct-section-head,.ct-stories__head{margin-bottom:28px}
-      .ct-industry{grid-template-columns:48px 1fr;gap:12px 15px;padding:20px 0}
-      .ct-industry__icon{width:44px;height:44px}
-      .ct-industry p{grid-column:2}
-      .ct-testimonial{min-height:320px;padding:25px 23px}
-      .ct-presence__layout{gap:24px}
-      .ct-presence-visual{min-height:300px}
-      .ct-location-grid{gap:0 16px}
-      .ct-gallery{padding-bottom:58px}
-      .ct-gallery__item{height:230px}
-      .ct-closing{padding:42px 0}
-    }
-    @media(max-width:430px){
-      .ct-location-grid{grid-template-columns:1fr}
-      .ct-hero__visual{min-height:280px}
-      .ct-title{font-size:clamp(34px,10vw,46px)}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .ct-presence-visual__line{animation:none}
-    }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Chameza Group excellence since 1986. Multi-material manufacturing solutions across healthcare, laboratory, industrial and HVAC sectors.">
+<meta name="theme-color" content="#202124">
+<title>Client Testimonials &amp; Chameza Group | Vishal Steel Products</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
+<script src="./includes.js" defer></script>
+<style>
+:root{
+  --red:#B51220;--dr:#8F0D18;--cream:#F3EEE8;--taupe:#D8CFC5;--ch:#202124;--mut:#5A554F;
+  --hi:#E8505F;
+  --g:clamp(20px,5vw,80px);
+  --d:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;
+  --s:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --b:'Instrument Sans',Arial,Helvetica,sans-serif;
+  --ease:cubic-bezier(.7,0,.15,1);
+}
+html{scrollbar-gutter:stable;scroll-padding-top:90px}
+html:not(.lenis){scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-stopped,html.ct-locked{overflow:hidden}
+body.ct{margin:0;overflow-x:clip;background:var(--cream);color:var(--ch);font-family:var(--b);-webkit-font-smoothing:antialiased}
+.ct *,.ct *::before,.ct *::after{box-sizing:border-box}
+.ct h1,.ct h2,.ct h3,.ct p{margin:0}
+.ct h1,.ct h2,.ct h3{font-family:var(--d);font-weight:800;letter-spacing:-.04em;line-height:1}
+.ct :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.wrap{width:min(1320px,calc(100% - clamp(32px,7vw,112px)));margin-inline:auto}
+.eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+.eyebrow::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
+.t{margin:18px 0 0;font-size:clamp(2.4rem,5.4vw,5.6rem);line-height:.98}
+.t em{font-family:var(--s);font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--red)}
+.copy{font-size:15px;line-height:1.85;color:var(--mut)}
+.sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.08em .03em .16em 0;margin:-.08em 0 -.16em}
+.sc{display:inline-block;will-change:transform}
+
+.ct-progress{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:2000;pointer-events:none}
+.ct-cursor{position:fixed;top:0;left:0;z-index:3000;pointer-events:none}
+.ct-cursor i{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--red);color:#fff;font:700 13px var(--d);font-style:normal;letter-spacing:.1em;text-transform:uppercase;transform:scale(0);transition:transform .35s var(--ease)}
+.ct-cursor.on i{transform:scale(1)}
+@media(hover:none),(pointer:coarse){.ct-cursor{display:none}}
+
+/* intro */
+#ct-intro{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:var(--ch);color:var(--cream)}
+#ct-intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(181,18,32,.5),transparent 55%)}
+.cti__num{position:relative;overflow:hidden;padding:.04em .02em .1em;font:800 clamp(7rem,27vw,30rem)/.85 var(--d);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.cti__top,.cti__bot{position:absolute;left:var(--g);right:var(--g);display:flex;justify-content:space-between;gap:20px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+.cti__top{top:clamp(22px,5vh,48px)}.cti__bot{bottom:clamp(22px,5vh,48px)}
+.cti__bot span:first-child{color:var(--hi)}
+
+/* hero */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:grid;align-items:center;padding:clamp(110px,15vh,160px) 0 clamp(60px,9vh,100px);color:var(--cream);
+  background:radial-gradient(ellipse at 78% 32%,rgba(181,18,32,.5),transparent 46%),radial-gradient(ellipse at 0% 100%,rgba(143,13,24,.4),transparent 50%),var(--ch)}
+.hero::before{content:"";position:absolute;inset:0;opacity:.07;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:64px 64px;mask-image:linear-gradient(90deg,#000,transparent 85%);pointer-events:none}
+.hero__grid{position:relative;display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(24px,5vw,80px);align-items:center}
+.hero .eyebrow{color:var(--hi)}
+.hero h1{margin:26px 0 24px;font-size:clamp(3rem,7.2vw,8.4rem);line-height:.92;letter-spacing:-.05em}
+.hero h1 em{font-family:var(--s);font-weight:400;font-style:italic;letter-spacing:-.03em;color:var(--hi)}
+.hero__sub{max-width:34ch;font-size:clamp(1.1rem,1.7vw,1.55rem);font-weight:500;line-height:1.4;color:#fff}
+.hero__desc{max-width:56ch;margin-top:20px;font-size:15px;line-height:1.85;color:#c9c5bf}
+.btn{position:relative;display:inline-flex;align-items:center;gap:14px;margin-top:34px;padding:18px 28px;border:0;border-radius:999px;overflow:hidden;isolation:isolate;background:var(--red);color:#fff;font:700 14px var(--b);letter-spacing:.04em;text-decoration:none;transition:transform .2s}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--dr);transform:translateY(101%);transition:transform .45s var(--ease)}
+.btn:hover::before{transform:none}
+
+.hero__visual{position:relative;min-height:610px;width:100%;isolation:isolate}
+.hero__photo-main{position:absolute;inset:5% 8% 12% 12%;overflow:hidden;border-radius:4px 90px 4px 4px;background:#343638;box-shadow:0 35px 75px #0006}
+.hero__photo-main img,.hero__photo-small img{width:100%;height:100%;display:block;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.8,.2,1)}
+.hero__visual:hover .hero__photo-main img{transform:scale(1.045)}
+.hero__photo-main:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#17171988,transparent 48%)}
+.hero__photo-small{position:absolute;z-index:2;overflow:hidden;border:7px solid var(--ch);background:#343638;box-shadow:0 25px 55px #0006}
+.hero__photo-small--one{width:42%;height:35%;left:0;bottom:0;border-radius:3px 42px 3px 3px}
+.hero__photo-small--two{width:35%;height:29%;right:0;top:0;border-radius:3px 3px 3px 42px}
+.hero__photo-small:hover img{transform:scale(1.08)}
+.hero__photo-label{position:absolute;z-index:3;left:17%;bottom:17%;max-width:250px;padding:18px 22px;background:var(--cream);color:var(--ch);box-shadow:0 20px 45px #0005}
+.hero__photo-label strong{display:block;font:800 1.55rem var(--d);letter-spacing:-.04em}
+.hero__photo-label span{display:block;margin-top:6px;color:var(--red);font-size:10px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;line-height:1.5}
+.hero__visual-index{position:absolute;right:0;bottom:4%;color:#fff9;font-size:10px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;writing-mode:vertical-rl}
+.hero__visual-outline{position:absolute;z-index:-1;inset:0 0 8% 19%;border:1px solid #ffffff55;transform:translate(18px,-16px)}
+
+
+/* stats */
+.stats{padding:clamp(60px,8vw,110px) 0;background:var(--cream)}
+.stats__g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.st{padding:6px clamp(14px,2.4vw,40px);border-left:1px solid var(--taupe)}
+.st:first-child{border-left:0;padding-left:0}
+.st b{display:block;font:800 clamp(3.2rem,8vw,8.6rem)/.9 var(--d);letter-spacing:-.06em;font-variant-numeric:tabular-nums}
+.st b i{font-style:normal;color:var(--red)}
+.st span{display:block;margin-top:14px;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--mut)}
+
+/* image-led industry panels */
+.ind{padding:clamp(40px,6vw,90px) 0 clamp(70px,9vw,130px);background:var(--cream)}
+.head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:clamp(30px,4vw,56px)}
+.head .t{max-width:15ch}
+.head .copy{max-width:420px}
+.acc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;min-height:520px}
+.acc__i{position:relative;min-width:0;min-height:520px;display:flex;flex-direction:column;justify-content:space-between;padding:25px;border-radius:20px;overflow:hidden;color:#fff;cursor:pointer;isolation:isolate;background:var(--ch);transition:transform .55s var(--ease),box-shadow .55s var(--ease)}
+.acc__i:nth-child(2){background:var(--red)}.acc__i:nth-child(3){background:var(--dr)}
+.acc__i::before{content:"";position:absolute;z-index:-2;inset:0;background:linear-gradient(180deg,#1118 0%,#1110 35%,#111d 100%);transition:opacity .5s}
+.acc__i:hover{transform:translateY(-9px);box-shadow:0 28px 55px #20212430}
+.acc__photo{position:absolute;z-index:-3;inset:0;overflow:hidden}
+.acc__photo img{width:100%;height:100%;object-fit:cover;opacity:.72;transform:scale(1.02);transition:transform 1.1s var(--ease),opacity .5s}
+.acc__i:hover .acc__photo img,.acc__i.on .acc__photo img{transform:scale(1.09);opacity:.9}
+.acc__top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between}
+.acc__n{font:800 1.3rem var(--d);opacity:.9}
+.acc__ic{display:grid;place-items:center;width:52px;height:52px;border:1px solid #ffffff99;border-radius:50%;backdrop-filter:blur(8px)}
+.acc__ic svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.acc__vt{display:none}
+.acc__body{position:relative;z-index:1;margin-top:auto;opacity:1;transform:none}
+.acc__body h3{margin-bottom:12px;font-size:clamp(1.55rem,2.25vw,2.35rem);line-height:1.02}
+.acc__body p{max-width:48ch;font-size:14px;line-height:1.7;color:#ffffffdf}
+.acc__tag{display:inline-flex;margin-bottom:16px;padding:7px 10px;border:1px solid #ffffff88;border-radius:99px;font-size:9px;font-weight:700;letter-spacing:.16em;text-transform:uppercase}
+.acc__arrow{position:absolute;right:25px;bottom:28px;font-size:25px;transition:transform .35s}
+.acc__i:hover .acc__arrow{transform:translate(4px,-4px)}
+/* testimonials deck */
+.tst{padding:clamp(70px,9vw,130px) 0;background:var(--taupe);overflow:hidden}
+.tst__g{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(30px,6vw,100px);align-items:center}
+.tst .copy{margin-top:22px;max-width:46ch;color:#3f3b36}
+.ctl{display:flex;align-items:center;gap:14px;margin-top:34px}
+.ctl button{display:grid;place-items:center;width:56px;height:56px;border:2px solid var(--ch);border-radius:50%;background:transparent;color:var(--ch);font-size:22px;cursor:pointer;transition:background .25s,color .25s,transform .25s}
+.ctl button:hover{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.06)}
+.ctl output{margin-left:10px;font:800 1.3rem var(--d);letter-spacing:.04em}
+.ctl output span{opacity:.45}
+.deck{position:relative;height:clamp(440px,46vw,540px);touch-action:pan-y;cursor:grab}
+.deck:active{cursor:grabbing}
+.card{position:absolute;inset:0 9% 0 0;display:flex;flex-direction:column;padding:clamp(24px,3vw,44px);border-radius:26px;box-shadow:0 34px 60px -34px rgba(32,33,36,.55);transform-origin:left bottom;user-select:none;
+  transition:transform .65s var(--ease),opacity .6s;
+  transform:translate3d(calc(var(--o) * 6.5%),calc(var(--o) * -4.5%),0) scale(calc(1 - var(--o) * .06)) rotate(calc(var(--o) * 1.8deg));
+  opacity:calc(1 - var(--o) * .22);z-index:calc(10 - var(--o))}
+.card.k1{background:#fff;color:var(--ch)}.card.k2{background:var(--ch);color:var(--cream)}.card.k3{background:var(--red);color:#fff}.card.k4{background:var(--cream);color:var(--ch)}.card.k5{background:var(--dr);color:#fff}
+.card.far{opacity:0;pointer-events:none}
+.card.fly{transform:translate3d(-125%,-8%,0) rotate(-14deg)!important;opacity:0!important}
+.card.nt{transition:none!important}
+.qm{font:400 7rem/.6 var(--s);color:var(--red)}
+.k2 .qm,.k3 .qm,.k5 .qm{color:rgba(255,255,255,.5)}
+.card blockquote{margin:22px 0 28px;font-size:clamp(14.5px,1.35vw,17px);line-height:1.75}
+.who{margin-top:auto;padding-top:20px;border-top:1px solid currentColor;border-color:rgba(128,128,128,.4)}
+.who strong{display:block;font:800 1.25rem var(--d);letter-spacing:-.02em}
+.who span{display:block;margin-top:6px;font-size:12px;opacity:.75}
+
+/* interactive half-globe */
+.pres{position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 0;background:#f4f0e9;color:var(--ch);isolation:isolate}
+.pres .t{max-width:20ch}
+.pres .t em{color:var(--red)}
+.pres .eyebrow{color:var(--red)}
+.pres .copy{margin-top:22px;max-width:56ch;color:#625d56}
+.pres__stage{position:relative;height:clamp(620px,70vw,850px);margin-top:clamp(32px,5vw,64px);overflow:hidden;isolation:isolate}
+.pres__stage::before{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 96%,rgba(207,198,186,.25),transparent 58%);content:"";pointer-events:none}
+.pres__globe{position:absolute;z-index:1;top:calc(100% - clamp(105px,12vw,145px));left:50%;width:min(1140px,190vw);aspect-ratio:1;transform:translate(-50%,calc(-50% + var(--pres-shift,0px)));transform-origin:50% 50%;will-change:transform}
+.pres__stage.is-visible .pres__globe{animation:pres-earth-reveal .9s var(--ease) both}
+@keyframes pres-earth-reveal{from{opacity:0;transform:translate(-50%,calc(-50% + 25px)) scale(.97)}to{opacity:1;transform:translate(-50%,calc(-50% + var(--pres-shift,0px))) scale(1)}}
+.pres__globe img,.pres__pins{position:absolute;inset:0;display:block;width:100%;height:100%}
+.pres__globe img{object-fit:contain}
+.pres__pins{overflow:visible}
+.pres__pin{cursor:pointer;outline:none;touch-action:manipulation}
+.pres__leader{stroke:#a78f7d;stroke-width:1.5;stroke-dasharray:3 3;opacity:.8;pointer-events:none}
+.pres__city-point{fill:#a8432d;stroke:#fffaf4;stroke-width:2;pointer-events:none}
+.pres__pin-hit{fill:transparent}
+.pres__pin-pulse{fill:none;stroke:#d45437;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pres-pulse 2.8s ease-out infinite}
+.pres__pin-shape{fill:#c64f32;stroke:#fffaf4;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 3px 4px #5a392944);transition:fill .2s,transform .25s}
+.pres__pin-core{fill:#fffaf4}
+.pres__pin:hover .pres__pin-shape,.pres__pin.is-active .pres__pin-shape,.pres__pin:focus-visible .pres__pin-shape{fill:#a83d27;transform:scale(1.17);transform-box:fill-box;transform-origin:center}
+.pres__pin:focus-visible .pres__pin-hit{stroke:#202124;stroke-width:3}
+.pres__pin.is-active .pres__pin-pulse{animation-duration:1.5s}
+@keyframes pres-pulse{0%{transform:scale(.75);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+.pres__info{position:absolute;z-index:2;top:clamp(16px,3vw,34px);left:clamp(16px,4vw,48px);width:min(340px,calc(100% - 32px));padding:20px 24px 22px;border-left:3px solid #c64f32;background:rgba(250,248,243,.94);box-shadow:0 12px 35px #39332b12;backdrop-filter:blur(12px);transition:opacity .2s,transform .2s}
+.pres__info.is-changing{opacity:.35;transform:translateY(5px)}
+.pres__info h3{font-size:clamp(1.4rem,2.4vw,2rem)}
+.pres__info-label{display:block;margin-top:10px;color:#a8432d;font-size:10px;font-weight:700;letter-spacing:.15em;line-height:1.5;text-transform:uppercase}
+.pres__info-services{margin-top:6px;color:#5a554f;font-size:13px;line-height:1.6}
+.pres__instructions{margin-top:14px;color:#837c73;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+.pres__nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin:0 auto;padding:10px 0 26px}
+.pres__nav button{padding:8px 0;border:0;border-bottom:1px solid transparent;background:transparent;color:#716b63;font:500 12px var(--b);cursor:pointer;transition:color .2s,border-color .2s}
+.pres__nav button:hover,.pres__nav button.is-active{border-color:#c64f32;color:#a8432d}
+.pres__source{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.pres__source .loc{margin:0}
+
+/* gallery */
+.gal{padding:clamp(70px,9vw,130px) 0 clamp(60px,8vw,110px);background:var(--cream)}
+.gal .t{max-width:18ch}
+.frame{position:relative;height:clamp(300px,58vw,700px);margin-top:clamp(30px,4vw,56px);overflow:hidden;border-radius:28px;background:var(--ch)}
+.frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,33,36,.45),transparent 45%)}
+
+/* closing */
+.end{position:relative;overflow:hidden;padding:clamp(80px,11vw,160px) 0;background:var(--red);color:#fff;isolation:isolate}
+.end::before,.end::after{content:"";position:absolute;z-index:-1;border-radius:50%;border:2px solid rgba(255,255,255,.18)}
+.end::before{width:62vw;aspect-ratio:1;right:-18vw;top:-24vw}
+.end::after{width:36vw;aspect-ratio:1;right:2vw;bottom:-22vw;background:var(--dr);border:0}
+.end h2{max-width:16ch;font-size:clamp(2.6rem,6.4vw,7rem);line-height:.96}
+.end h2 em{font-family:var(--s);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.end .btn{margin-top:clamp(28px,4vw,50px);background:#fff;color:var(--red)}
+.end .btn::before{background:var(--ch)}
+.end .btn:hover{color:#fff}
+
+@media(max-width:1000px){
+  .hero__grid{grid-template-columns:minmax(0,1fr)}
+  .stats__g{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+  .st:nth-child(3){border-left:0;padding-left:0}
+  .head{display:block}.head .copy{margin-top:20px}
+  .tst__g{grid-template-columns:minmax(0,1fr)}
+  .deck{height:clamp(470px,110vw,560px)}
+  .pres__stage{height:clamp(560px,72vw,720px)}
+}
+@media(max-width:900px){
+  .hero__visual{min-height:520px}
+  .acc{grid-template-columns:1fr;min-height:0}
+  .acc__i{min-height:390px}
+}
+@media(max-width:560px){
+  .card{inset:0 5% 0 0}
+  .pres__stage{height:530px;margin-top:28px}
+  .pres__globe{width:190vw}
+  .pres__globe{top:calc(100% - 72px)}
+  .pres__info{top:12px;left:12px;right:12px;width:auto;padding:16px 18px}
+  .pres__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:4px;padding-bottom:24px}
+  .pres__nav button{text-align:left}
+  .pres__instructions{margin-top:10px}
+  .hero__visual{min-height:390px}
+  .hero__photo-main{inset:7% 5% 15% 12%;border-top-right-radius:55px}
+  .hero__photo-small--one{width:45%;height:34%}
+  .hero__photo-small--two{width:38%;height:27%}
+  .hero__photo-label{left:13%;bottom:19%;padding:13px 15px;max-width:190px}
+  .hero__photo-label strong{font-size:1.2rem}
+  .acc__i{min-height:340px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+}
 </style>
 </head>
-<body class="vs-page ct-page">
-  <div id="navbar-placeholder"></div>
-  <main>
-    <section class="ct-hero" aria-labelledby="ct-hero-title">
-      <div class="ct-wrap ct-hero__grid">
-        <div class="ct-hero__content">
-          <p class="ct-eyebrow">Vishal Steel Products / A Chameza Group Company</p>
-          <h1 id="ct-hero-title">Chameza Group <em>Excellence</em> Since 1986</h1>
-          <p class="ct-hero__sub">Transforming Industries with 40+ Years of Multi-Material Expertise</p>
-          <p class="ct-hero__desc">Part of the prestigious Chameza Group, we don't just manufacture products – we engineer comprehensive solutions across healthcare, laboratory, industrial, and HVAC sectors with unmatched precision and reliability.</p>
-          <a class="ct-hero__link" href="#ct-industries">Explore Our Expertise <span aria-hidden="true">↗</span></a>
-        </div>
-        <div class="ct-hero__visual" aria-label="Chameza Group manufacturing and engineering imagery">
-          <div class="ct-image ct-hero__main">
-            <!-- IMAGE PLACEHOLDER 1: Main cinematic manufacturing / Chameza Group visual -->
-            <img src="./assets/images/client2.png" alt="" loading="lazy">
-          </div>
-          <div class="ct-hero__caption"><strong>Since 1986</strong><span>Engineering across materials, industries and applications</span></div>
-        </div>
-      </div>
-    </section>
+<body class="vs-page ct">
+<script>
+/* Opening intro (built by JS only, so the page stays readable if JavaScript fails) */
+(function () {
+  var d = document, root = d.documentElement;
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  try { if ("scrollRestoration" in history) history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch (e) {}
+  window.__ctIntro = true;
+  var o = d.createElement("div");
+  o.id = "ct-intro"; o.setAttribute("aria-hidden", "true");
+  o.innerHTML = '<div class="cti__top"><span>Vishal Steel Products</span><span>A Chameza Group Company</span></div>' +
+    '<div class="cti__num"><span id="ctiNum">1986</span></div>' +
+    '<div class="cti__bot"><span>Since 1986</span><span>40+ Years of Multi-Material Expertise</span></div>';
+  d.body.insertBefore(o, d.body.firstChild);
+  root.classList.add("ct-locked");
+  setTimeout(function () { var el = d.getElementById("ct-intro"); if (el) el.remove(); root.classList.remove("ct-locked"); }, 14000);
+})();
+</script>
+<div class="ct-progress" id="ctProgress"></div>
+<div id="navbar-placeholder"></div>
+<main>
 
-    <section class="ct-industries" id="ct-industries">
-      <div class="ct-wrap">
-        <div class="ct-section-head ct-reveal">
-          <div><p class="ct-eyebrow">Multi-Industry Excellence</p><h2 class="ct-title">One Group. Expertise Across Industries.</h2></div>
-          <p class="ct-copy">Integrated manufacturing capabilities and dependable execution for demanding environments, from healthcare facilities to industrial operations.</p>
-        </div>
-        <div class="ct-industry-list">
-          <article class="ct-industry ct-reveal">
-            <div class="ct-industry__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M7 7h10v10H7z"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3"/></svg></div>
-            <h3>Healthcare &amp; Laboratory Excellence</h3>
-            <p>Specialized manufacturing of hospital beds, medical trolleys, and all types of laboratory fume hoods with stringent safety compliance. Trusted by leading healthcare institutions and research facilities worldwide.</p>
-          </article>
-          <article class="ct-industry ct-reveal">
-            <div class="ct-industry__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M2 21h20M8 21v-6h8v6M8 10h.01M12 10h.01M16 10h.01"/></svg></div>
-            <h3>Complete HVAC &amp; Industrial Solutions</h3>
-            <p>From heavy-duty warehouse racks to complete HVAC turnkey systems, we deliver end-to-end manufacturing solutions that optimize operations and ensure maximum efficiency across all industrial sectors.</p>
-          </article>
-          <article class="ct-industry ct-reveal">
-            <div class="ct-industry__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9l7-5 7 5v11M9 20v-6h6v6M8 10h.01M16 10h.01"/></svg></div>
-            <h3>500+ Projects, 250+ Satisfied Clients</h3>
-            <p>With proven expertise across steel, metal, and wood manufacturing, we've successfully delivered complex projects worldwide, building lasting partnerships through exceptional quality and reliability.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="hero" aria-labelledby="ct-hero-title">
+  <div class="wrap hero__grid">
+    <div class="hero__txt">
+      <p class="eyebrow">Vishal Steel Products / A Chameza Group Company</p>
+      <h1 id="ct-hero-title">Chameza Group <em>Excellence</em> Since 1986</h1>
+      <p class="hero__sub">Transforming Industries with 40+ Years of Multi-Material Expertise</p>
+      <p class="hero__desc">Part of the prestigious Chameza Group, we don't just manufacture products – we engineer comprehensive solutions across healthcare, laboratory, industrial, and HVAC sectors with unmatched precision and reliability.</p>
+      <a class="btn" href="#ct-industries">Explore Our Expertise <span aria-hidden="true">↗</span></a>
+    </div>
+    <div class="hero__visual" aria-label="Chameza Group manufacturing portfolio" data-cursor="Explore">
+      <div class="hero__visual-outline" aria-hidden="true"></div>
+      <div class="hero__photo-main"><img src="./assets/images/client2.png" alt="Chameza Group manufacturing facility" loading="eager" fetchpriority="high"></div>
+      <div class="hero__photo-small hero__photo-small--one"><img src="./assets/images/hospital1.png" alt="Healthcare and laboratory furniture" loading="lazy"></div>
+      <div class="hero__photo-small hero__photo-small--two"><img src="./assets/images/fabrication1.png" alt="Industrial steel fabrication" loading="lazy"></div>
+      <div class="hero__photo-label"><strong>Since 1986</strong><span>Engineering across materials, industries and applications</span></div>
+      <span class="hero__visual-index">01 / Manufacturing excellence</span>
+    </div>
+  </div>
+</section>
 
-    <section class="ct-stories" id="client-success-stories">
-      <div class="ct-wrap">
-        <div class="ct-stories__head ct-reveal">
-          <div>
-            <p class="ct-eyebrow">Client Success Stories</p>
-            <h2 class="ct-title">Real Results from Industry Leaders Worldwide</h2>
-            <p class="ct-copy">Discover how leading organizations across healthcare, laboratory, industrial, and commercial sectors have transformed their operations with our comprehensive multi-material manufacturing solutions.</p>
-          </div>
-          <div class="ct-slider-controls" role="group" aria-label="Testimonial controls">
-            <button type="button" id="ct-prev" aria-label="Previous testimonials" disabled>←</button>
-            <button type="button" id="ct-next" aria-label="Next testimonials">→</button>
-          </div>
-        </div>
-        <div class="ct-testimonial-viewport">
-          <div class="ct-testimonial-track" id="ct-track">
-            <article class="ct-testimonial">
-              <div class="ct-quote-mark" aria-hidden="true">“</div>
-              <blockquote>"Vishal Steel Products transformed our entire hospital infrastructure. Their medical trolleys and hospital beds exceeded all safety standards, and the installation team's professionalism was exceptional. We've seen 40% improvement in operational efficiency since implementation."</blockquote>
-              <div class="ct-client"><strong>Dr. Rajesh Mehta</strong><span>Medical Director, Apollo Healthcare</span></div>
-            </article>
-            <article class="ct-testimonial">
-              <div class="ct-quote-mark" aria-hidden="true">“</div>
-              <blockquote>"The laboratory fume hoods and safety equipment from Vishal Steel Products have been game-changers for our research facility. Their technical expertise in laboratory safety compliance is unmatched. Zero safety incidents in 3 years of operation."</blockquote>
-              <div class="ct-client"><strong>Dr. Priya Sharma</strong><span>Research Director, CSIR Laboratory</span></div>
-            </article>
-            <article class="ct-testimonial">
-              <div class="ct-quote-mark" aria-hidden="true">“</div>
-              <blockquote>"Their complete HVAC turnkey solution revolutionized our manufacturing facility. The system integration was flawless, and their ongoing technical support is outstanding. Our energy efficiency improved by 35% while maintaining optimal climate control."</blockquote>
-              <div class="ct-client"><strong>Amit Desai</strong><span>Operations Manager, Tata Manufacturing</span></div>
-            </article>
-            <article class="ct-testimonial">
-              <div class="ct-quote-mark" aria-hidden="true">“</div>
-              <blockquote>"The warehouse rack systems and industrial storage solutions have maximized our space utilization by 60%. Their engineering team's attention to detail and post-installation support demonstrates why they're industry leaders in multi-material manufacturing."</blockquote>
-              <div class="ct-client"><strong>Vikram Singh</strong><span>Logistics Director, Reliance Industries</span></div>
-            </article>
-            <article class="ct-testimonial">
-              <div class="ct-quote-mark" aria-hidden="true">“</div>
-              <blockquote>"The security lockers from Vishal Steel Products have exceeded our expectations. Robust construction, sleek design, and competitive pricing make them our preferred vendor for security solutions."</blockquote>
-              <div class="ct-client"><strong>Vikram Malhotra</strong><span>Security Solutions Manager</span></div>
-            </article>
-          </div>
-        </div>
-        <div class="ct-slider-progress" role="progressbar" aria-label="Testimonial position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="20" id="ct-progress"><span></span></div>
-      </div>
-    </section>
+<section class="stats" aria-label="Chameza Group in numbers">
+  <div class="wrap stats__g">
+    <div class="st"><b><span data-count="40">40</span><i>+</i></b><span>Years of Excellence</span></div>
+    <div class="st"><b><span data-count="500">500</span><i>+</i></b><span>Projects</span></div>
+    <div class="st"><b><span data-count="250">250</span><i>+</i></b><span>Satisfied Clients</span></div>
+    <div class="st"><b><span data-count="15">15</span><i>+</i></b><span>Major Industrial Hubs</span></div>
+  </div>
+</section>
 
-    <section class="ct-presence" id="chameza-presence">
-      <div class="ct-wrap">
-        <div class="ct-presence__head ct-reveal">
-          <p class="ct-eyebrow">Chameza Group Nationwide Presence</p>
-          <h2 class="ct-title">Multi-Material Manufacturing Across 15+ Major Industrial Hubs</h2>
-          <p class="ct-copy">40+ Years of Excellence: Delivering Healthcare, Laboratory, Industrial &amp; HVAC Solutions Pan-India.</p>
-        </div>
-        <div class="ct-presence__layout">
-          <div class="ct-presence-visual ct-reveal" aria-label="Chameza Group nationwide industrial presence visual">
-            <div class="ct-presence-visual__grid"></div><div class="ct-presence-visual__line"></div>
-            <div class="ct-presence-visual__copy"><strong>Pan-India</strong><span>Manufacturing &amp; Operations Network</span></div>
-          </div>
-          <div>
-            <div class="ct-location-grid">
-              <article class="ct-location"><h3>Mumbai – Vasai</h3><p><b>Manufacturing Headquarters</b>Healthcare &amp; HVAC Solutions</p></article>
-              <article class="ct-location"><h3>Delhi NCR</h3><p><b>North India Operations</b>Industrial &amp; Laboratory Solutions</p></article>
-              <article class="ct-location"><h3>Bangalore</h3><p><b>Tech &amp; Research Hub</b>Laboratory Fume Hoods &amp; IT Furniture</p></article>
-              <article class="ct-location"><h3>Chennai</h3><p><b>South Regional Center</b>Healthcare &amp; Industrial Solutions</p></article>
-              <article class="ct-location"><h3>Pune</h3><p><b>Manufacturing &amp; HVAC Hub</b>Complete Turnkey Solutions</p></article>
-              <article class="ct-location"><h3>Hyderabad</h3><p><b>Pharma &amp; IT Solutions</b>Laboratory &amp; Office Furniture</p></article>
-              <article class="ct-location"><h3>Kolkata</h3><p><b>Eastern Region Center</b>Industrial &amp; Educational Solutions</p></article>
-              <article class="ct-location"><h3>Ahmedabad</h3><p><b>West Zone Operations</b>Chemical &amp; Industrial Solutions</p></article>
-            </div>
-            <p class="ct-presence__note">The locations listed represent the eight supplied regional centers and operations hubs.</p>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="ind" id="ct-industries">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eyebrow">Multi-Industry Excellence</p><h2 class="t">One Group. <em>Expertise</em> Across Industries.</h2></div>
+      <p class="copy">Integrated manufacturing capabilities and dependable execution for demanding environments, from healthcare facilities to industrial operations.</p>
+    </div>
+    <div class="acc" id="acc">
+      <article class="acc__i on" tabindex="0">
+        <div class="acc__photo"><img src="./assets/images/hospital1.png" alt="Hospital and laboratory furniture" loading="lazy"></div>
+        <div class="acc__top"><span class="acc__n">01 / HEALTHCARE</span><div class="acc__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M7 7h10v10H7z"/></svg></div></div>
+        <span class="acc__vt" aria-hidden="true">Healthcare &amp; Laboratory</span>
+        <div class="acc__body"><span class="acc__tag">Healthcare / Laboratory</span><h3>Healthcare &amp; Laboratory</h3><p>Hospital beds, medical trolleys and laboratory fume hoods engineered for demanding healthcare and research environments.</p></div>
+        <span class="acc__arrow" aria-hidden="true">↗</span>
+      </article>
+      <article class="acc__i" tabindex="0">
+        <div class="acc__photo"><img src="./assets/images/fabrication1.png" alt="Industrial steel manufacturing" loading="lazy"></div>
+        <div class="acc__top"><span class="acc__n">02 / INDUSTRIAL</span><div class="acc__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13M2 21h20M8 21v-6h8v6"/></svg></div></div>
+        <span class="acc__vt" aria-hidden="true">Industrial Solutions</span>
+        <div class="acc__body"><span class="acc__tag">Steel / Metal / Wood</span><h3>Industrial Solutions</h3><p>Heavy-duty warehouse racks, steel storage systems and custom furniture built for reliable industrial operations.</p></div>
+        <span class="acc__arrow" aria-hidden="true">↗</span>
+      </article>
+      <article class="acc__i" tabindex="0">
+        <div class="acc__photo"><img src="./assets/images/client1.png" alt="HVAC and industrial project execution" loading="lazy"></div>
+        <div class="acc__top"><span class="acc__n">03 / HVAC</span><div class="acc__ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18M7 3l5 4 5-4M7 21l5-4 5 4"/></svg></div></div>
+        <span class="acc__vt" aria-hidden="true">HVAC Turnkey Systems</span>
+        <div class="acc__body"><span class="acc__tag">Design / Execution</span><h3>HVAC Turnkey Systems</h3><p>Complete HVAC system design and installation for facilities that need dependable climate control and air quality management.</p></div>
+        <span class="acc__arrow" aria-hidden="true">↗</span>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="ct-gallery" aria-label="Manufacturing and project gallery">
-      <div class="ct-wrap">
-        <div class="ct-gallery__heading">
-          <p class="ct-eyebrow">Inside Our Work</p>
-          <h2 class="ct-title">Built with Precision. Delivered with Confidence.</h2>
-        </div>
-        <div class="ct-gallery__grid">
-          <div class="ct-image ct-gallery__item">
-            <!-- IMAGE SPACE 2: Steel manufacturing / project installation -->
-            <img src="./assets/images/client1.png" alt="Steel manufacturing and project installation" loading="lazy" decoding="async">
-          </div>
-        </div>
+<section class="tst" id="client-success-stories" aria-roledescription="carousel" aria-label="Client success stories">
+  <div class="wrap tst__g">
+    <div>
+      <p class="eyebrow">Client Success Stories</p>
+      <h2 class="t">Real Results from <em>Industry Leaders</em> Worldwide</h2>
+      <p class="copy">Discover how leading organizations across healthcare, laboratory, industrial, and commercial sectors have transformed their operations with our comprehensive multi-material manufacturing solutions.</p>
+      <div class="ctl" role="group" aria-label="Testimonial controls">
+        <button type="button" id="ctPrev" aria-label="Previous testimonial">←</button>
+        <button type="button" id="ctNext" aria-label="Next testimonial">→</button>
+        <output id="ctCount" aria-live="off">01 <span>/ 05</span></output>
       </div>
-    </section>
+    </div>
+    <div class="deck" id="deck" data-cursor="Drag">
+      <article class="card k1">
+        <div class="qm" aria-hidden="true">“</div>
+        <blockquote>"Vishal Steel Products transformed our entire hospital infrastructure. Their medical trolleys and hospital beds exceeded all safety standards, and the installation team's professionalism was exceptional. We've seen 40% improvement in operational efficiency since implementation."</blockquote>
+        <div class="who"><strong>Dr. Rajesh Mehta</strong><span>Medical Director, Apollo Healthcare</span></div>
+      </article>
+      <article class="card k2">
+        <div class="qm" aria-hidden="true">“</div>
+        <blockquote>"The laboratory fume hoods and safety equipment from Vishal Steel Products have been game-changers for our research facility. Their technical expertise in laboratory safety compliance is unmatched. Zero safety incidents in 3 years of operation."</blockquote>
+        <div class="who"><strong>Dr. Priya Sharma</strong><span>Research Director, CSIR Laboratory</span></div>
+      </article>
+      <article class="card k3">
+        <div class="qm" aria-hidden="true">“</div>
+        <blockquote>"Their complete HVAC turnkey solution revolutionized our manufacturing facility. The system integration was flawless, and their ongoing technical support is outstanding. Our energy efficiency improved by 35% while maintaining optimal climate control."</blockquote>
+        <div class="who"><strong>Amit Desai</strong><span>Operations Manager, Tata Manufacturing</span></div>
+      </article>
+      <article class="card k4">
+        <div class="qm" aria-hidden="true">“</div>
+        <blockquote>"The warehouse rack systems and industrial storage solutions have maximized our space utilization by 60%. Their engineering team's attention to detail and post-installation support demonstrates why they're industry leaders in multi-material manufacturing."</blockquote>
+        <div class="who"><strong>Vikram Singh</strong><span>Logistics Director, Reliance Industries</span></div>
+      </article>
+      <article class="card k5">
+        <div class="qm" aria-hidden="true">“</div>
+        <blockquote>"The security lockers from Vishal Steel Products have exceeded our expectations. Robust construction, sleek design, and competitive pricing make them our preferred vendor for security solutions."</blockquote>
+        <div class="who"><strong>Vikram Malhotra</strong><span>Security Solutions Manager</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
-    <section class="ct-closing">
-      <div class="ct-wrap ct-closing__inner">
-        <h2>Partner with a group built on 40+ years of manufacturing excellence.</h2>
-        <a href="contact.html">Discuss Your Requirements →</a>
+<section class="pres" id="chameza-presence">
+  <div class="wrap">
+    <p class="eyebrow">Chameza Group Nationwide Presence</p>
+    <h2 class="t">Multi-Material Manufacturing Across <em>15+</em> Major Industrial Hubs</h2>
+    <p class="copy">40+ Years of Excellence: Delivering Healthcare, Laboratory, Industrial &amp; HVAC Solutions Pan-India.</p>
+    <div class="pres__stage" id="presenceStage">
+      <div class="pres__globe" id="presenceGlobe">
+        <img src="./assets/images/chameza-world-hemisphere.svg" alt="" width="1200" height="1200" decoding="async">
+        <svg class="pres__pins" id="presencePins" viewBox="0 0 1200 1200" role="group" aria-label="Interactive map locations"></svg>
       </div>
-    </section>
-  </main>
-  <div id="footer-placeholder"></div>
-  <script>
-    (() => {
-      "use strict";
-      const root=document.body;
-      const reduce=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const track=document.getElementById("ct-track");
-      const cards=track?[...track.children]:[];
-      const prev=document.getElementById("ct-prev");
-      const next=document.getElementById("ct-next");
-      const progress=document.querySelector("#ct-progress span");
-      const progressHost=document.getElementById("ct-progress");
-      let index=0,resizeFrame=0;
-      const visibleCount=()=>window.innerWidth<=760?1:window.innerWidth<=1050?2:3;
-      const maxIndex=()=>Math.max(0,cards.length-visibleCount());
-      function updateSlider(){
-        if(!track||!cards.length)return;
-        index=Math.max(0,Math.min(index,maxIndex()));
-        const gap=parseFloat(getComputedStyle(track).gap)||0;
-        const width=cards[0].getBoundingClientRect().width;
-        track.style.transform=`translate3d(${-index*(width+gap)}px,0,0)`;
-        const value=Math.round(((index+visibleCount())/cards.length)*100);
-        if(progress)progress.style.width=value+"%";
-        if(progressHost)progressHost.setAttribute("aria-valuenow",String(value));
-        if(prev)prev.disabled=index===0;
-        if(next)next.disabled=index>=maxIndex();
+      <aside class="pres__info" id="presenceInfo" aria-live="polite" aria-atomic="true">
+        <h3 id="presenceCity">Mumbai – Vasai</h3>
+        <span class="pres__info-label" id="presenceRole">Manufacturing Headquarters</span>
+        <p class="pres__info-services" id="presenceServices">Healthcare &amp; HVAC Solutions</p>
+        <p class="pres__instructions">Select a pin to explore our regional network</p>
+      </aside>
+    </div>
+    <nav class="pres__nav" id="presenceNav" aria-label="Choose a regional location">
+      <button type="button" data-location-index="0">Mumbai – Vasai</button>
+      <button type="button" data-location-index="1">Delhi NCR</button>
+      <button type="button" data-location-index="2">Bangalore</button>
+      <button type="button" data-location-index="3">Chennai</button>
+      <button type="button" data-location-index="4">Pune</button>
+      <button type="button" data-location-index="5">Hyderabad</button>
+      <button type="button" data-location-index="6">Kolkata</button>
+      <button type="button" data-location-index="7">Ahmedabad</button>
+    </nav>
+    <div class="pres__source" aria-hidden="true">
+      <article class="loc"><h3>Mumbai – Vasai</h3><p><b>Manufacturing Headquarters</b>Healthcare &amp; HVAC Solutions</p></article>
+      <article class="loc"><h3>Delhi NCR</h3><p><b>North India Operations</b>Industrial &amp; Laboratory Solutions</p></article>
+      <article class="loc"><h3>Bangalore</h3><p><b>Tech &amp; Research Hub</b>Laboratory Fume Hoods &amp; IT Furniture</p></article>
+      <article class="loc"><h3>Chennai</h3><p><b>South Regional Center</b>Healthcare &amp; Industrial Solutions</p></article>
+      <article class="loc"><h3>Pune</h3><p><b>Manufacturing &amp; HVAC Hub</b>Complete Turnkey Solutions</p></article>
+      <article class="loc"><h3>Hyderabad</h3><p><b>Pharma &amp; IT Solutions</b>Laboratory &amp; Office Furniture</p></article>
+      <article class="loc"><h3>Kolkata</h3><p><b>Eastern Region Center</b>Industrial &amp; Educational Solutions</p></article>
+      <article class="loc"><h3>Ahmedabad</h3><p><b>West Zone Operations</b>Chemical &amp; Industrial Solutions</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="gal" aria-label="Manufacturing and project gallery">
+  <div class="wrap">
+    <p class="eyebrow">Inside Our Work</p>
+    <h2 class="t">Built with <em>Precision.</em> Delivered with Confidence.</h2>
+    <div class="frame" id="frame" data-cursor="Look">
+      <img src="./assets/images/client1.png" alt="Steel manufacturing and project installation" loading="lazy" decoding="async">
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2>Partner with a group built on <em>40+ years</em> of manufacturing excellence.</h2>
+    <a class="btn" href="contact.html">Discuss Your Requirements <span aria-hidden="true">→</span></a>
+  </div>
+</section>
+</main>
+<div id="footer-placeholder"></div>
+
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover:hover) and (pointer:fine)").matches;
+
+  function cleanupIntro(){ const i = $("#ct-intro"); if (i) i.remove(); root.classList.remove("ct-locked"); }
+
+  /* split text (keeps inline <em>) into masked words or chars */
+  function split(el, mode, label){
+    if (!el) return [];
+    if (el._p) return el._p;
+    if (label !== false) el.setAttribute("aria-label", el.textContent.replace(/\s+/g, " ").trim());
+    const parts = [];
+    const walk = (node, parent) => node.childNodes.forEach(ch => {
+      if (ch.nodeType === 3){
+        ch.textContent.split(/(\s+)/).forEach(tok => {
+          if (!tok) return;
+          if (/^\s+$/.test(tok)){ parent.appendChild(document.createTextNode(" ")); return; }
+          const w = document.createElement("span"); w.className = "sw"; w.setAttribute("aria-hidden", "true");
+          const mk = t => { const c = document.createElement("span"); c.className = "sc"; c.textContent = t; w.appendChild(c); parts.push(c); };
+          if (mode === "chars") Array.from(tok).forEach(mk); else mk(tok);
+          parent.appendChild(w);
+        });
+      } else if (ch.nodeType === 1){
+        const clone = ch.cloneNode(false); parent.appendChild(clone); walk(ch, clone);
       }
-      prev?.addEventListener("click",()=>{index=Math.max(0,index-1);updateSlider()});
-      next?.addEventListener("click",()=>{index=Math.min(maxIndex(),index+1);updateSlider()});
-      window.addEventListener("resize",()=>{cancelAnimationFrame(resizeFrame);resizeFrame=requestAnimationFrame(updateSlider)},{passive:true});
-      updateSlider();
-      if(!reduce){
-        if("IntersectionObserver"in window){
-          root.classList.add("ct-motion");
-          const observer=new IntersectionObserver((entries,obs)=>entries.forEach(entry=>{
-            if(entry.isIntersecting){entry.target.classList.add("is-visible");obs.unobserve(entry.target)}
-          }),{threshold:.12,rootMargin:"0px 0px -45px 0px"});
-          document.querySelectorAll(".ct-reveal").forEach((el)=>observer.observe(el));
-          root.classList.add("ct-animations-ready");
-        }
-        window.addEventListener("DOMContentLoaded",()=>{
-          if(window.gsap&&window.ScrollTrigger){
-            gsap.registerPlugin(ScrollTrigger);
-            gsap.from(".ct-hero__content > *",{y:26,opacity:0,duration:.85,stagger:.11,ease:"power3.out",delay:.12});
-            gsap.from(".ct-hero__main",{clipPath:"inset(0 0 100% 0)",duration:1.25,ease:"power3.inOut",delay:.2});
-            ScrollTrigger.refresh();
-          }
-        },{once:true});
-      }
-      window.addEventListener("load",updateSlider,{once:true});
+    });
+    const frag = document.createDocumentFragment();
+    walk(el, frag);
+    el.replaceChildren(frag);
+    el._p = parts;
+    return parts;
+  }
 
-      // Auto-advance testimonials; pause while the visitor interacts with the slider.
-      if(track && cards.length > visibleCount() && !reduce){
-        const viewport=document.querySelector(".ct-testimonial-viewport");
-        let autoTimer=window.setInterval(()=>{
-          index=index>=maxIndex()?0:index+1;
-          updateSlider();
-        },4800);
-        const pause=()=>{if(autoTimer){clearInterval(autoTimer);autoTimer=null;}};
-        const resume=()=>{if(!autoTimer)autoTimer=window.setInterval(()=>{
-          index=index>=maxIndex()?0:index+1;
-          updateSlider();
-        },4800);};
-        viewport?.addEventListener("mouseenter",pause);
-        viewport?.addEventListener("mouseleave",resume);
-        viewport?.addEventListener("focusin",pause);
-        viewport?.addEventListener("focusout",resume);
-        prev?.addEventListener("click",()=>{pause();resume();});
-        next?.addEventListener("click",()=>{pause();resume();});
+  /* ---------- Accordion ---------- */
+  const acc = $$(".acc__i");
+  const openAcc = el => acc.forEach(x => x.classList.toggle("on", x === el));
+  acc.forEach(x => {
+    x.addEventListener("pointerenter", e => { if (e.pointerType === "mouse") openAcc(x); });
+    x.addEventListener("click", () => openAcc(x));
+    x.addEventListener("focus", () => openAcc(x));
+  });
+
+  /* ---------- Testimonial deck ---------- */
+  const cards = $$("#deck .card"), n = cards.length, count = $("#ctCount");
+  let active = 0, busy = false, timer = null;
+  const layout = () => {
+    cards.forEach((c, i) => {
+      const o = (i - active + n) % n;
+      c.style.setProperty("--o", o);
+      c.classList.toggle("far", o > 3);
+      const top = o === 0;
+      c.setAttribute("aria-hidden", String(!top));
+      if (top) c.removeAttribute("inert"); else c.setAttribute("inert", "");
+    });
+    count.innerHTML = `${String(active + 1).padStart(2, "0")} <span>/ ${String(n).padStart(2, "0")}</span>`;
+  };
+  const nextCard = () => {
+    if (busy) return; busy = true;
+    const top = cards[active];
+    top.classList.add("fly");
+    setTimeout(() => {
+      active = (active + 1) % n;
+      top.classList.add("nt"); layout(); top.classList.remove("fly");
+      void top.offsetWidth; top.classList.remove("nt"); busy = false;
+    }, 460);
+  };
+  const prevCard = () => {
+    if (busy) return; busy = true;
+    active = (active - 1 + n) % n;
+    const c = cards[active];
+    c.classList.add("nt", "fly"); layout(); void c.offsetWidth;
+    c.classList.remove("nt");
+    requestAnimationFrame(() => { c.classList.remove("fly"); setTimeout(() => { busy = false; }, 600); });
+  };
+  const play = () => { if (!reduced && !timer) timer = setInterval(nextCard, 5200); };
+  const stop = () => { clearInterval(timer); timer = null; };
+  $("#ctNext").addEventListener("click", () => { nextCard(); stop(); play(); });
+  $("#ctPrev").addEventListener("click", () => { prevCard(); stop(); play(); });
+  const deck = $("#deck");
+  let sx = null;
+  deck.addEventListener("pointerdown", e => { sx = e.clientX; stop(); });
+  addEventListener("pointerup", e => { if (sx === null) return; const dx = e.clientX - sx; sx = null; if (dx < -45) nextCard(); else if (dx > 45) prevCard(); play(); });
+  deck.addEventListener("mouseenter", stop); deck.addEventListener("mouseleave", play);
+  addEventListener("keydown", e => { if (!deck.matches(":hover") && !$("#client-success-stories").contains(document.activeElement)) return; if (e.key === "ArrowRight") nextCard(); if (e.key === "ArrowLeft") prevCard(); });
+  layout(); play();
+
+  /* ---------- Interactive orthographic Earth ---------- */
+  const locations = $$(".pres__source .loc");
+  const pinsSvg = $("#presencePins"), info = $("#presenceInfo");
+  const city = $("#presenceCity"), role = $("#presenceRole"), services = $("#presenceServices");
+  const navButtons = $$("#presenceNav button");
+  const NS = "http://www.w3.org/2000/svg";
+  const pinCoords = [
+    { lat: 19.076, lon: 72.878, dx: -45, dy: -20 },
+    { lat: 28.614, lon: 77.209, dx: -15, dy: -45 },
+    { lat: 12.972, lon: 77.594, dx: -40, dy: -40 },
+    { lat: 13.083, lon: 80.271, dx: 70, dy: -20 },
+    { lat: 18.520, lon: 73.856, dx: 55, dy: 25 },
+    { lat: 17.385, lon: 78.487, dx: 50, dy: -25 },
+    { lat: 22.573, lon: 88.364, dx: 30, dy: -20 },
+    { lat: 23.023, lon: 72.571, dx: -65, dy: -40 }
+  ];
+  const makeSvg = (tag, attrs, parent) => {
+    const element = document.createElementNS(NS, tag);
+    Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
+    parent.appendChild(element);
+    return element;
+  };
+  const mapPins = locations.map((loc, index) => {
+    const { lat, lon } = pinCoords[index];
+    const phi = lat * Math.PI / 180, phi0 = 25 * Math.PI / 180, delta = (lon - 77) * Math.PI / 180;
+    const actualX = 600 + 550 * Math.cos(phi) * Math.sin(delta);
+    const actualY = 600 - 550 * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(delta));
+    const x = actualX + pinCoords[index].dx, y = actualY + pinCoords[index].dy;
+    const name = $("h3", loc).textContent.trim();
+    const group = makeSvg("g", {
+      class: "pres__pin",
+      transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`,
+      tabindex: "0",
+      role: "button",
+      "aria-pressed": "false",
+      "aria-label": `${name}: ${$("b", loc).textContent.trim()}; ${Array.from($("p", loc).childNodes).filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent.trim()).join(" ").trim()}`
+    }, pinsSvg);
+    makeSvg("title", {}, group).textContent = name;
+    makeSvg("line", { class: "pres__leader", x1: (actualX - x).toFixed(1), y1: (actualY - y).toFixed(1), x2: 0, y2: 0 }, group);
+    makeSvg("circle", { class: "pres__city-point", cx: (actualX - x).toFixed(1), cy: (actualY - y).toFixed(1), r: 5 }, group);
+    makeSvg("circle", { class: "pres__pin-pulse", cx: 0, cy: -10, r: 11, style: `animation-delay:${index * .22}s` }, group);
+    makeSvg("circle", { class: "pres__pin-hit", cx: 0, cy: -10, r: 25 }, group);
+    makeSvg("path", { class: "pres__pin-shape", d: "M0 0C-4-5-12-13-12-20a12 12 0 1 1 24 0C12-13 4-5 0 0Z" }, group);
+    makeSvg("circle", { class: "pres__pin-core", cx: 0, cy: -20, r: 3.2 }, group);
+    group.addEventListener("click", () => selectLocation(index));
+    group.addEventListener("keydown", event => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        selectLocation(index);
+      } else if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) {
+        event.preventDefault();
+        const next = event.key === "Home" ? 0 : event.key === "End" ? mapPins.length - 1 :
+          (index + (event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1) + mapPins.length) % mapPins.length;
+        mapPins[next].focus();
       }
-    })();
-  </script>
+    });
+    return group;
+  });
+  let activeLocation = -1, updateToken = 0;
+  function selectLocation(index) {
+    if (!locations[index] || index === activeLocation) return;
+    activeLocation = index;
+    const loc = locations[index], paragraph = $("p", loc);
+    const token = ++updateToken;
+    info.classList.add("is-changing");
+    mapPins.forEach((pin, i) => {
+      const active = i === index;
+      pin.classList.toggle("is-active", active);
+      pin.setAttribute("aria-pressed", String(active));
+    });
+    navButtons.forEach((button, i) => {
+      const active = i === index;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
+    });
+    window.setTimeout(() => {
+      if (token !== updateToken) return;
+      city.textContent = $("h3", loc).textContent.trim();
+      role.textContent = $("b", loc).textContent.trim();
+      services.textContent = Array.from(paragraph.childNodes)
+        .filter(node => node.nodeType === Node.TEXT_NODE)
+        .map(node => node.textContent.trim()).join(" ").trim();
+      info.classList.remove("is-changing");
+    }, reduced ? 0 : 100);
+  }
+  navButtons.forEach((button, index) => button.addEventListener("click", () => selectLocation(index)));
+  selectLocation(0);
+
+  const presenceStage = $("#presenceStage"), globe = $("#presenceGlobe");
+  if ("IntersectionObserver" in window) {
+    const revealEarth = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        presenceStage.classList.add("is-visible");
+        revealEarth.disconnect();
+      }
+    }, { threshold: .12 });
+    revealEarth.observe(presenceStage);
+  } else {
+    presenceStage.classList.add("is-visible");
+  }
+  if (!reduced) {
+    let parallaxTick = false;
+    const updateEarth = () => {
+      parallaxTick = false;
+      const bounds = presenceStage.getBoundingClientRect();
+      const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
+      const shift = (Math.max(0, Math.min(1, progress)) - .5) * 22;
+      globe.style.setProperty("--pres-shift", `${shift.toFixed(1)}px`);
+    };
+    const requestEarthUpdate = () => {
+      if (parallaxTick) return;
+      parallaxTick = true;
+      requestAnimationFrame(updateEarth);
+    };
+    addEventListener("scroll", requestEarthUpdate, { passive: true });
+    addEventListener("resize", requestEarthUpdate, { passive: true });
+    updateEarth();
+  }
+
+  /* ---------- progress + cursor + magnetic ---------- */
+  const bar = $("#ctProgress"); let tick = false;
+  const frame = () => { tick = false; const m = root.scrollHeight - innerHeight; bar.style.transform = `scaleX(${m > 0 ? scrollY / m : 0})`; };
+  addEventListener("scroll", () => { if (!tick){ tick = true; requestAnimationFrame(frame); } }, { passive: true }); frame();
+
+  if (fine && !reduced){
+    const c = document.createElement("div"); c.className = "ct-cursor"; c.setAttribute("aria-hidden", "true"); c.innerHTML = "<i></i>"; document.body.appendChild(c);
+    const lab = c.firstChild; let x = innerWidth / 2, y = innerHeight / 2, tx = x, ty = y;
+    addEventListener("mousemove", e => { tx = e.clientX; ty = e.clientY; }, { passive: true });
+    (function loop(){ x += (tx - x) * .18; y += (ty - y) * .18; c.style.transform = `translate3d(${x}px,${y}px,0) translate(-50%,-50%)`; requestAnimationFrame(loop); })();
+    document.addEventListener("mouseover", e => { const t = e.target.closest && e.target.closest("[data-cursor]"); if (t){ lab.textContent = t.dataset.cursor; c.classList.add("on"); } else c.classList.remove("on"); });
+    $$(".btn,.ctl button").forEach(b => {
+      b.addEventListener("mousemove", e => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * .22}px,${(e.clientY - r.top - r.height / 2) * .3}px)`; });
+      b.addEventListener("mouseleave", () => { b.style.transform = ""; });
+    });
+  }
+
+  /* ---------- GSAP layer ---------- */
+  const start = () => {
+    const { gsap, ScrollTrigger } = window;
+    if (reduced || !gsap || !ScrollTrigger){ cleanupIntro(); return; }
+    gsap.registerPlugin(ScrollTrigger);
+    const hasIntro = !!$("#ct-intro");
+
+    let lenis = null;
+    if (window.Lenis){
+      lenis = new Lenis({ duration: 1.15, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true });
+      lenis.on("scroll", ScrollTrigger.update); gsap.ticker.add(t => lenis.raf(t * 1000)); gsap.ticker.lagSmoothing(0);
+      if (hasIntro) lenis.stop();
+      $$('a[href^="#"]').forEach(a => a.addEventListener("click", e => { const t = $(a.getAttribute("href")); if (t){ e.preventDefault(); lenis.scrollTo(t, { offset: -20, duration: 1.4 }); } }));
+    }
+
+    /* hero parts */
+    const h1 = $("#ct-hero-title");
+    const heroChars = split(h1, "chars");
+    const heroRest = $$(".hero .eyebrow,.hero__sub,.hero__desc,.hero .btn");
+    const heroIn = (tl, at) => {
+      const later = d => typeof at === "number" ? at + d : `${at}+=${d}`;
+      tl.fromTo(heroChars, { yPercent: 118 }, { yPercent: 0, duration: 1.1, ease: "power4.out", stagger: .028 }, at);
+      tl.fromTo(heroRest, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: .9, ease: "power3.out", stagger: .1, clearProps: "transform" }, later(.25));
+      tl.fromTo(".hero__photo-main", { clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)", duration: 1.25, ease: "expo.inOut", clearProps: "clipPath" }, at);
+      tl.fromTo(".hero__photo-main img", { scale: 1.18 }, { scale: 1, duration: 1.7, ease: "expo.out" }, at);
+      tl.fromTo(".hero__photo-small,.hero__photo-label,.hero__visual-index", { autoAlpha: 0, y: 35, rotate: 2 }, { autoAlpha: 1, y: 0, rotate: 0, duration: .9, ease: "power3.out", stagger: .14, clearProps: "transform" }, later(.45));
+    };
+
+    /* hero parallax */
+    gsap.to(".hero__visual", { y: -55, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    gsap.to(".hero__txt", { y: -40, ease: "none", scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: true } });
+    if (fine){
+      const ox = gsap.quickTo(".hero__photo-main img", "x", { duration: .8, ease: "power3" }), oy = gsap.quickTo(".hero__photo-main img", "y", { duration: .8, ease: "power3" });
+      $(".hero").addEventListener("pointermove", e => { ox((e.clientX / innerWidth - .5) * 10); oy((e.clientY / innerHeight - .5) * 8); });
+    }
+
+    /* stats count-up */
+    $$("[data-count]").forEach(el => {
+      const target = +el.dataset.count, o = { v: 0 };
+      ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () => gsap.to(o, { v: target, duration: 2, ease: "power3.out", onUpdate: () => { el.textContent = Math.round(o.v); } }) });
+    });
+    gsap.fromTo(".st", { y: 50, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: .9, ease: "power3.out", stagger: .12, clearProps: "transform,opacity,visibility", scrollTrigger: { trigger: ".stats__g", start: "top 88%" } });
+
+    /* headings word by word */
+    $$(".t").forEach(h => gsap.fromTo(split(h, "words"), { yPercent: 118 }, { yPercent: 0, duration: 1, ease: "power4.out", stagger: .06, scrollTrigger: { trigger: h, start: "top 86%" } }));
+    gsap.from(split($(".end h2"), "words"), { yPercent: 118, duration: 1.1, ease: "power4.out", stagger: .07, scrollTrigger: { trigger: ".end", start: "top 70%" } });
+    gsap.fromTo(".eyebrow,.head .copy,.tst .copy,.pres .copy", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: .8, ease: "power3.out", clearProps: "transform,opacity,visibility", scrollTrigger: { trigger: ".ind", start: "top 90%" } });
+
+    /* accordion, deck and globe entrances */
+    gsap.fromTo(".acc__i", { y: 70, autoAlpha: 0, rotate: 1.5 }, { y: 0, autoAlpha: 1, rotate: 0, duration: 1, ease: "power3.out", stagger: .16, clearProps: "transform,opacity,visibility", scrollTrigger: { trigger: ".acc", start: "top 85%" } });
+    gsap.fromTo(".deck", { x: 90, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 1.2, ease: "power3.out", clearProps: "transform,opacity,visibility", scrollTrigger: { trigger: ".deck", start: "top 85%" } });
+
+    /* gallery: frame grows to full width as you scroll */
+    gsap.fromTo("#frame", { clipPath: "inset(12% 16% 12% 16% round 56px)" }, { clipPath: "inset(0% 0% 0% 0% round 28px)", ease: "none", scrollTrigger: { trigger: "#frame", start: "top 92%", end: "top 18%", scrub: .8 } });
+    gsap.fromTo("#frame img", { scale: 1.4 }, { scale: 1, ease: "none", scrollTrigger: { trigger: "#frame", start: "top 92%", end: "bottom 40%", scrub: .8 } });
+
+    addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
+    document.fonts && document.fonts.ready.then(() => ScrollTrigger.refresh());
+    document.addEventListener("vs:components-loaded", () => ScrollTrigger.refresh(), { once: true });
+
+    /* ---------- intro: years count up, curtain lifts, hero builds ---------- */
+    if (!hasIntro){ heroIn(gsap.timeline(), .1); return; }
+    const intro = $("#ct-intro"), num = $("#ctiNum"), o = { v: 1986 };
+    gsap.set($(".cti__num"), { autoAlpha: 0 });
+    const nav = $("#navbar-placeholder"); gsap.set(nav, { autoAlpha: 0 });
+    const tl = gsap.timeline({ onComplete: () => { cleanupIntro(); gsap.set(nav, { clearProps: "opacity,visibility" }); lenis && lenis.start(); ScrollTrigger.refresh(); } });
+    tl.fromTo(".cti__top>*,.cti__bot>*", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: .7, stagger: .08, ease: "power3.out" }, 0)
+      .fromTo(".cti__num", { autoAlpha: 0, scale: .9 }, { autoAlpha: 1, scale: 1, duration: .9, ease: "power3.out" }, .15)
+      .to(o, { v: 2026, duration: 2.3, ease: "power3.inOut", onUpdate: () => { num.textContent = Math.round(o.v); } }, .6)
+      .to(num, { yPercent: -110, duration: .45, ease: "power3.in" }, 3.1)
+      .add(() => { num.textContent = "40+"; }, 3.55)
+      .fromTo(num, { yPercent: 110 }, { yPercent: 0, duration: .6, ease: "power3.out", immediateRender: false }, 3.56)
+      .addLabel("out", 4.5)
+      .to(".cti__num,.cti__top,.cti__bot", { yPercent: -30, autoAlpha: 0, duration: .8, ease: "power3.in" }, "out-=.1")
+      .to(intro, { clipPath: "inset(0 0 100% 0)", duration: 1.2, ease: "expo.inOut" }, "out")
+      .to(nav, { autoAlpha: 1, duration: .9, ease: "power2.out" }, "out+=.7");
+    heroIn(tl, "out+=.35");
+  };
+  document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", () => { try { start(); } catch (e) { console.error(e); cleanupIntro(); } }, { once: true }) : (() => { try { start(); } catch (e) { console.error(e); cleanupIntro(); } })();
+})();
+</script>
 </body>
 </html>

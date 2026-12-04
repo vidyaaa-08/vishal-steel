@@ -1,295 +1,238 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="vs-html">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Expert design consultation for steel, healthcare, laboratory, industrial and HVAC solutions from Vishal Steel Products.">
-  <meta name="theme-color" content="#F5F5F5">
-  <title>Design Consultation | VISHAL STEEL PRODUCTS</title>
-  <script src="./includes.js" defer></script>
-  <style>
-    :root{
-      --navy:#202124;--blue:#202124;--slate:#6b6d72;--steel:#F5F5F5;
-      --silver:#6b6d72;--ivory:#F5F5F5;--white:#fff;--ink:#202124;
-      --muted:#4C626D;--line:rgba(32, 33, 36,.17);
-      --gutter:clamp(20px,5.5vw,82px);--max:1400px;
-      --ease:cubic-bezier(.2,.75,.2,1)
-    }
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth;scroll-padding-top:110px}
-    body{margin:0;min-width:320px;background:var(--ivory);color:var(--ink);font-family:Arial,Helvetica,sans-serif;overflow-x:clip}
-    a{color:inherit}
-    .dc-page *, .dc-page *:before, .dc-page *:after{box-sizing:border-box}
-    .dc-shell{width:min(calc(100% - var(--gutter)*2),var(--max));margin-inline:auto}
-    .dc-eyebrow{display:flex;align-items:center;gap:11px;margin:0 0 18px;color:var(--slate);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
-    .dc-eyebrow:before{content:"";width:28px;height:1px;background:currentColor}
-    .dc-heading{margin:0;font-size:clamp(2.8rem,6.5vw,6rem);font-weight:800;line-height:.9;letter-spacing:-.085em}
-    .dc-copy{max-width:570px;margin:18px 0 0;color:var(--muted);font-size:14px;line-height:1.9}
-
-    /* DISTINCT HERO: light editorial layout with photographic panel */
-    .dc-hero{position:relative;padding:clamp(64px,8vw,112px) 0 0;background:var(--ivory);overflow:hidden}
-    .dc-hero__grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(360px,.95fr);gap:clamp(35px,6vw,90px);align-items:center}
-    .dc-hero__copy{position:relative;z-index:2;padding:15px 0 36px}
-    .dc-hero__title{max-width:790px;margin:0;font-size:clamp(3.4rem,7.3vw,7.5rem);font-weight:850;line-height:.83;letter-spacing:-.095em}
-    .dc-hero__title span{display:block;color:var(--slate)}
-    .dc-hero__description{max-width:570px;margin:26px 0 0;color:#405965;font-size:15px;line-height:1.9}
-    .dc-hero__actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:30px}
-    .dc-hero__button{display:inline-flex;align-items:center;gap:28px;padding:16px 20px;background:var(--navy);color:#fff;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;transition:background .25s,transform .25s}
-    .dc-hero__button:hover{background:var(--slate);transform:translateY(-3px)}
-    .dc-hero__button span{font-size:17px}
-    .dc-hero__textlink{color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.1em;text-decoration:none;text-transform:uppercase;border-bottom:1px solid var(--slate);padding-bottom:6px}
-    .dc-hero__visual{position:relative;min-height:clamp(390px,48vw,650px);background:#cbd5d9}
-    .dc-hero__visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-    .dc-hero__visual:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(32, 33, 36,.55))}
-    .dc-hero__visual-label{position:absolute;z-index:1;left:24px;right:24px;bottom:22px;display:flex;justify-content:space-between;gap:16px;color:#fff;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .dc-hero__visual-label span:last-child{color:#F5F5F5}
-    .dc-hero__bottom{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(55px,7vw,92px);border-top:1px solid var(--line)}
-    .dc-service{padding:25px 30px 27px 0}
-    .dc-service+.dc-service{padding-left:30px;border-left:1px solid var(--line)}
-    .dc-service__index{display:block;margin-bottom:17px;color:var(--slate);font-size:9px;font-weight:800;letter-spacing:.16em}
-    .dc-service h2{max-width:320px;margin:0;font-size:clamp(19px,2vw,26px);line-height:1.12;letter-spacing:-.05em}
-    .dc-service p{max-width:370px;margin:11px 0 0;color:var(--muted);font-size:12px;line-height:1.8}
-
-    /* CAPABILITIES: dark editorial band with numbered rows */
-    .dc-expertise{padding:clamp(75px,9vw,125px) 0;background:var(--navy);color:#fff}
-    .dc-expertise__intro{display:grid;grid-template-columns:1fr .72fr;gap:60px;align-items:end;margin-bottom:55px}
-    .dc-expertise .dc-eyebrow{color:#B7C9D0}
-    .dc-expertise .dc-heading{max-width:760px}
-    .dc-expertise .dc-heading .accent{color:#6b6d72}
-    .dc-expertise .dc-copy{color:#C4D0D5;margin:0 0 4px}
-    .dc-expertise__statement{display:grid;grid-template-columns:.9fr 1.1fr;gap:35px;align-items:end;margin-bottom:48px;padding:30px 0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
-    .dc-expertise__statement h3{max-width:600px;margin:0;font-size:clamp(28px,4.4vw,55px);line-height:.95;letter-spacing:-.075em}
-    .dc-expertise__statement h3 span{color:#6b6d72}
-    .dc-expertise__statement p{max-width:520px;margin:0;color:#C4D0D5;font-size:13px;line-height:1.85}
-    .dc-expertise__grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:55px}
-    .dc-expertise-card{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) 35px;gap:18px;align-items:start;padding:26px 0;border-bottom:1px solid rgba(255,255,255,.2);transition:padding .3s}
-    .dc-expertise-card:hover{padding-left:9px}
-    .dc-expertise-card__num{padding-top:5px;color:#6b6d72;font-size:10px;font-weight:800;letter-spacing:.12em}
-    .dc-expertise-card h3{margin:0;color:#fff;font-size:clamp(20px,2vw,27px);letter-spacing:-.055em}
-    .dc-expertise-card p{max-width:480px;margin:9px 0 0;color:#C4D0D5;font-size:12px;line-height:1.8}
-    .dc-expertise-card a{display:grid;width:32px;height:32px;place-items:center;border:1px solid rgba(255,255,255,.4);border-radius:50%;color:#fff;text-decoration:none;transition:background .25s,color .25s,transform .25s}
-    .dc-expertise-card a:hover{background:#fff;color:var(--navy);transform:translate(3px,-3px)}
-
-    /* PORTFOLIO: clean light project index */
-    .dc-portfolio{padding:clamp(76px,9vw,128px) 0;background:#fff}
-    .dc-portfolio__intro{display:flex;justify-content:space-between;align-items:end;gap:45px;margin-bottom:48px}
-    .dc-portfolio__intro .dc-heading{max-width:760px}
-    .dc-portfolio__intro .dc-heading .accent{color:var(--slate)}
-    .dc-portfolio__intro .dc-copy{max-width:390px;margin:0 0 4px}
-    .dc-portfolio__grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:38px 22px}
-    .dc-project{min-width:0}
-    .dc-project__frame{position:relative;overflow:hidden;background:var(--steel);aspect-ratio:1.25/1}
-    .dc-project__frame:after{content:"";position:absolute;inset:0;border:1px solid rgba(32, 33, 36,.08);pointer-events:none}
-    .dc-project__frame img{display:block;width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease),filter .5s}
-    .dc-project:hover .dc-project__frame img{transform:scale(1.055);filter:saturate(1.08)}
-    .dc-project__meta{display:flex;align-items:center;gap:10px;margin:17px 0 9px;color:var(--slate);font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-    .dc-project__meta:before{content:"";width:22px;height:1px;background:currentColor}
-    .dc-project__title{margin:0;color:var(--navy);font-size:clamp(21px,2.1vw,29px);line-height:1.04;letter-spacing:-.06em}
-    .dc-project__title span{display:block;margin-top:8px;color:#536A75;font-size:13px;font-weight:400;line-height:1.55;letter-spacing:0}
-    .dc-project__number{float:right;color:#6b6d72;font-size:11px;font-weight:700;letter-spacing:.1em}
-
-    .dc-end{padding:65px 0;background:var(--steel)}
-    .dc-end__inner{display:flex;align-items:center;justify-content:space-between;gap:35px}
-    .dc-end h2{max-width:760px;margin:0;font-size:clamp(34px,5vw,62px);line-height:.92;letter-spacing:-.075em}
-    .dc-end a{display:inline-flex;align-items:center;gap:25px;padding:17px 22px;background:var(--navy);color:#fff;text-decoration:none;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;transition:background .25s,transform .25s}
-    .dc-end a:hover{background:var(--slate);transform:translateY(-3px)}
-    .dc-end a span{font-size:17px}
-
-    .dc-reveal{opacity:1;transform:none}
-    body.dc-motion .dc-reveal{opacity:0;transform:translateY(25px)}
-    body.dc-motion .dc-reveal.is-visible{opacity:1;transform:none;transition:opacity .7s var(--ease),transform .7s var(--ease)}
-    .dc-backtop{position:fixed;right:22px;bottom:22px;z-index:1200;display:grid;width:48px;height:48px;place-items:center;border:0;border-radius:50%;background:var(--navy);color:#fff;box-shadow:0 8px 24px rgba(32, 33, 36,.22);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
-    .dc-backtop.is-visible{opacity:1;visibility:visible;transform:none}
-    .dc-backtop svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
-    @media(max-width:950px){
-      .dc-hero__grid{grid-template-columns:1fr  .85fr;gap:30px}
-      .dc-hero__title{font-size:clamp(3.2rem,8vw,6rem)}
-      .dc-expertise__intro{gap:30px}
-      .dc-portfolio__grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    }
-    @media(max-width:720px){
-      :root{--gutter:20px}
-      .dc-hero{padding-top:60px}
-      .dc-hero__grid{grid-template-columns:1fr;gap:28px}
-      .dc-hero__copy{padding-bottom:0}
-      .dc-hero__title{font-size:clamp(3.5rem,13vw,6rem)}
-      .dc-hero__description{font-size:13px}
-      .dc-hero__visual{min-height:390px}
-      .dc-hero__bottom{grid-template-columns:1fr;margin-top:50px}
-      .dc-service,.dc-service+.dc-service{padding:20px 0;border-left:0}
-      .dc-service+.dc-service{border-top:1px solid var(--line)}
-      .dc-expertise__intro{grid-template-columns:1fr;gap:18px;margin-bottom:35px}
-      .dc-expertise__statement{grid-template-columns:1fr;gap:16px;padding:25px 0;margin-bottom:28px}
-      .dc-expertise__grid{grid-template-columns:1fr}
-      .dc-portfolio__intro{display:block}
-      .dc-portfolio__intro .dc-copy{margin-top:18px}
-      .dc-end__inner{align-items:flex-start;flex-direction:column}
-    }
-    @media(max-width:520px){
-      :root{--gutter:17px}
-      .dc-heading{font-size:clamp(2.25rem,11vw,3rem)}
-      .dc-hero__title{font-size:clamp(3rem,14vw,4.5rem)}
-      .dc-hero__visual{min-height:300px}
-      .dc-hero__visual-label{left:15px;right:15px;bottom:15px;font-size:8px}
-      .dc-hero__actions{gap:16px}
-      .dc-expertise,.dc-portfolio{padding-block:65px 75px}
-      .dc-expertise-card{grid-template-columns:30px minmax(0,1fr) 32px;gap:10px;padding:22px 0}
-      .dc-portfolio__grid{grid-template-columns:1fr;row-gap:30px}
-      .dc-project__frame{aspect-ratio:1.2/1}
-      .dc-end{padding:50px 0}
-      .dc-backtop{right:15px;bottom:15px;width:44px;height:44px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      html{scroll-behavior:auto}
-      *,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-      .dc-reveal,body.dc-motion .dc-reveal{opacity:1!important;transform:none!important}
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Expert design consultation for steel, healthcare, laboratory, industrial and HVAC solutions from Vishal Steel Products.">
+<meta name="theme-color" content="#171719">
+<title>Design Consultation | VISHAL STEEL PRODUCTS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="./includes.js" defer></script>
+<style>
+:root{--red:#A30F20;--bur:#780B18;--ch:#171719;--iv:#F3F0E9;--st:#D6D0C6;--mu:#777;--g:clamp(20px,5.5vw,84px);--s:'Instrument Serif','Times New Roman',serif;--b:'Archivo',Arial,Helvetica,sans-serif}
+body.dc{margin:0;background:var(--iv);color:var(--ch);font-family:var(--b);overflow-x:clip}
+.dc *,.dc *::before,.dc *::after{box-sizing:border-box}
+.dc :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.dc h1,.dc h2,.dc h3,.dc p{margin:0}
+.dc h1,.dc h2,.dc h3{font-family:var(--s);font-weight:400;letter-spacing:-.02em;line-height:.92}
+.ln{display:block;overflow:hidden;padding-bottom:.1em}.ln>span{display:block}
+.w{display:inline-block}
+.lb{font:600 12px var(--b);letter-spacing:.18em;text-transform:uppercase;display:flex;gap:10px;align-items:center;color:var(--red)}
+.lb i{font-style:normal;font-weight:400;color:var(--mu)}
+.bt{display:inline-flex;gap:18px;align-items:center;min-height:56px;padding:0 26px;background:var(--red);color:#fff;font:600 14px var(--b);text-decoration:none;transition:background .25s,color .25s,transform .25s}
+.bt:hover{background:#fff;color:var(--red);transform:translateY(-3px)}
+.tl{color:inherit;font:600 14px var(--b);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:6px;transition:color .25s}
+.tl:hover{color:var(--red)}
+/* HERO: drafting table */
+.h{position:relative;background:var(--ch);color:var(--iv);padding:clamp(70px,9vw,130px) var(--g) 0;overflow:hidden}
+.gr{position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(243,240,233,.07) 1px,transparent 1px) 0 0/80px 80px,linear-gradient(90deg,rgba(243,240,233,.07) 1px,transparent 1px) 0 0/80px 80px;-webkit-mask-image:radial-gradient(ellipse at 70% 40%,#000 15%,transparent 75%);mask-image:radial-gradient(ellipse at 70% 40%,#000 15%,transparent 75%)}
+.h-in{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(30px,6vw,90px);align-items:center}
+.h .lb{color:var(--iv)}.h .lb i{color:var(--red)}
+.h h1{font-size:clamp(4rem,9.6vw,10.8rem);margin:24px 0 28px}
+.h-p{max-width:50ch;font-size:15px;line-height:1.85;color:rgba(243,240,233,.76)}
+.h-a{display:flex;gap:26px;align-items:center;flex-wrap:wrap;margin-top:34px}
+.h-f{position:relative;margin:0;width:100%;aspect-ratio:4/5;max-height:78vh;justify-self:end}
+.h-img{position:absolute;inset:0;overflow:hidden;background:var(--bur)}
+.h-img img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;display:block}
+.cm{position:absolute;width:24px;height:24px;border:0 solid var(--red)}
+.cm:nth-of-type(1){top:-12px;left:-12px;border-width:2px 0 0 2px}.cm:nth-of-type(2){top:-12px;right:-12px;border-width:2px 2px 0 0}.cm:nth-of-type(3){bottom:-12px;left:-12px;border-width:0 0 2px 2px}.cm:nth-of-type(4){bottom:-12px;right:-12px;border-width:0 2px 2px 0}
+.h-f figcaption{position:absolute;left:0;right:0;top:calc(100% + 22px);display:flex;justify-content:space-between;gap:12px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(243,240,233,.7)}
+.h-f figcaption b{color:var(--red);font-weight:600}
+.sp{position:absolute;left:-64px;bottom:12%;width:132px;aspect-ratio:1;border-radius:50%;background:var(--red);display:grid;place-items:center;box-shadow:0 20px 40px -14px rgba(0,0,0,.6)}
+.sp svg{position:absolute;inset:0;width:100%;height:100%;fill:#fff;font:600 11.5px var(--b);letter-spacing:.14em;text-transform:uppercase}
+.sp span{font:400 2.1rem var(--s);color:#fff}
+.sv{position:relative;display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(90px,10vw,150px)}
+.sv article{position:relative;padding:34px 30px 44px 0}
+.sv article+article{padding-left:30px}
+.sv .l2{position:absolute;top:0;left:0;right:0;height:1px;background:rgba(243,240,233,.35);transform-origin:left}
+.sv .l2::after{content:"";position:absolute;left:0;top:-1px;width:44px;height:3px;background:var(--red)}
+.sv small{display:block;margin-bottom:18px;font:600 11px var(--b);letter-spacing:.16em;color:var(--red)}
+.sv h2{font-size:clamp(1.9rem,2.8vw,2.9rem);max-width:13ch}
+.sv p{margin-top:14px;max-width:38ch;font-size:13px;line-height:1.8;color:rgba(243,240,233,.7)}
+/* EXPERTISE: sideways scroll */
+.ex{padding:clamp(80px,11vw,160px) var(--g) clamp(60px,8vw,110px);background:var(--iv)}
+.ex-h{display:grid;grid-template-columns:1.2fr .7fr;gap:clamp(30px,6vw,90px);align-items:end}
+.ex-h h2{font-size:clamp(3.2rem,8vw,8.6rem);margin-top:22px}
+.ex-h p{font-size:15px;line-height:1.85;color:#4a4a4d;max-width:46ch}
+.st{margin:clamp(70px,10vw,150px) 0 0;max-width:16ch;font-size:clamp(2.6rem,7vw,7.6rem);line-height:.95}
+.st em{font-style:normal;color:var(--red)}
+.hx{position:relative;margin-top:clamp(50px,7vw,100px)}
+.hx-t{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:16px}
+.hx-p{display:none}
+.cd{position:relative;display:flex;flex-direction:column;min-height:340px;padding:28px;background:#fff;border:1px solid rgba(23,23,25,.12);transition:background .35s,color .35s}
+.cd:nth-child(3n+2){background:var(--st)}
+.cd .no{font:400 clamp(5rem,9vw,9rem)/.8 var(--s);color:var(--red)}
+.cd h3{margin-top:auto;font-size:clamp(2rem,3vw,3.1rem)}
+.cd p{margin:14px 0 22px;font-size:14px;line-height:1.7;color:#4a4a4d;transition:color .35s}
+.cd a{align-self:flex-start;color:inherit;font:600 14px var(--b);text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:5px}
+.cd:hover{background:var(--ch);color:var(--iv)}.cd:hover p{color:rgba(243,240,233,.75)}
+.hz .hx{height:100vh;display:flex;align-items:center;overflow:hidden;margin:0 calc(var(--g)*-1)}
+.hz .hx-t{display:flex;gap:2vw;padding:0 var(--g);width:max-content}
+.hz .cd{width:min(36vw,500px);height:62vh}
+.hz .cd:nth-child(even){margin-top:8vh}.hz .cd:nth-child(odd){margin-top:-6vh}
+.hz .hx-p{display:block;position:absolute;left:var(--g);right:var(--g);bottom:7vh;height:2px;background:rgba(23,23,25,.15)}
+.hz .hx-p i{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+/* PORTFOLIO: stacking cards */
+.pf{background:var(--bur);color:var(--iv);padding:clamp(80px,11vw,160px) var(--g) clamp(80px,10vw,140px)}
+.pf-h{display:grid;grid-template-columns:1.2fr .7fr;gap:clamp(30px,6vw,90px);align-items:end}
+.pf .lb{color:var(--iv)}.pf .lb i{color:var(--st)}
+.pf-h h2{font-size:clamp(3.2rem,8vw,8.6rem);margin-top:22px}
+.pf-h p{font-size:15px;line-height:1.85;color:rgba(243,240,233,.78);max-width:44ch}
+.stk{margin-top:clamp(50px,7vw,100px)}
+.pj{position:sticky;top:calc(84px + var(--i)*14px);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);height:min(72vh,640px);margin-bottom:clamp(30px,6vh,70px);background:var(--iv);color:var(--ch);box-shadow:0 -24px 50px -22px rgba(0,0,0,.5);transform-origin:center top}
+.pj-i{position:relative;overflow:hidden;background:var(--ch)}
+.pj-i img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.pj-m{display:flex;flex-direction:column;padding:clamp(22px,3vw,44px)}
+.pj-n{font:400 clamp(5rem,10vw,10rem)/.8 var(--s);color:var(--red)}
+.pj-m small{margin-top:auto;font:600 11px var(--b);letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.pj-m h3{margin-top:12px;font-size:clamp(2.3rem,3.6vw,3.8rem)}
+.pj-m p{margin-top:14px;font-size:14px;line-height:1.7;color:#4a4a4d}
+/* END */
+.ct{position:relative;background:var(--ch);color:var(--iv);padding:clamp(100px,14vw,200px) var(--g);overflow:hidden;isolation:isolate}
+.ct h2{font-size:clamp(3.2rem,9vw,9.6rem);max-width:13ch;margin-bottom:clamp(34px,5vw,64px)}
+.ct .big{position:absolute;right:-2vw;bottom:-5vw;z-index:-1;font:400 clamp(10rem,32vw,36rem)/.7 var(--s);color:transparent;-webkit-text-stroke:1px rgba(243,240,233,.14);white-space:nowrap}
+.bk{position:fixed;right:22px;bottom:22px;z-index:1200;display:grid;width:48px;height:48px;place-items:center;border:0;border-radius:50%;background:var(--red);color:#fff;cursor:pointer;opacity:0;visibility:hidden;transform:translateY(8px);transition:.25s}
+.bk.on{opacity:1;visibility:visible;transform:none}
+.bk svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+@media(max-width:900px){
+.h-in,.ex-h,.pf-h{grid-template-columns:1fr}
+.h-f{max-height:none;aspect-ratio:1/1.05;margin-bottom:46px}
+.sp{left:auto;right:-10px;bottom:auto;top:-40px;width:104px}.sp svg{font-size:12px}
+.sv{grid-template-columns:1fr}.sv article,.sv article+article{padding:26px 0 30px}
+.pj{grid-template-columns:1fr;grid-template-rows:auto auto;height:auto;top:calc(70px + var(--i)*10px)}
+.pj-i{aspect-ratio:16/10}.pj-m small{margin-top:22px}.pj-n{font-size:5rem}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+</style>
 </head>
-<body class="vs-page dc-page">
-  <div id="navbar-placeholder"></div>
-  <main>
-    <section class="dc-hero" aria-labelledby="dc-hero-title">
-      <div class="dc-shell">
-        <div class="dc-hero__grid">
-          <div class="dc-hero__copy dc-reveal">
-            <p class="dc-eyebrow">Design Consultation / Vishal Steel Products</p>
-            <h1 class="dc-hero__title" id="dc-hero-title">Ideas shaped<br>into <span>solutions.</span></h1>
-            <p class="dc-hero__description">Part of the Chameza Group with 40+ years of excellence, we transform complex manufacturing challenges into comprehensive solutions across healthcare, laboratory, industrial, and HVAC sectors.</p>
-            <div class="dc-hero__actions">
-              <a class="dc-hero__button" href="./contact.html">Discuss your project <span>↗</span></a>
-              <a class="dc-hero__textlink" href="#expertise">Explore capabilities</a>
-            </div>
-          </div>
-          <figure class="dc-hero__visual dc-reveal">
-            <img src="./assets/images/Design-Consultation.png" alt="Medical equipment design consultation" fetchpriority="high">
-            <figcaption class="dc-hero__visual-label"><span>Design / Engineering / Precision</span><span>V STEEL / 01</span></figcaption>
-          </figure>
-        </div>
-        <div class="dc-hero__bottom" aria-label="Design consultation service categories">
-          <article class="dc-service dc-reveal">
-            <span class="dc-service__index">01 / Healthcare & laboratory</span>
-            <h2>Healthcare &amp; Laboratory Design</h2>
-            <p>Specialized design consultation for hospital furniture, medical equipment, and all types of laboratory fume hoods with safety compliance.</p>
-          </article>
-          <article class="dc-service dc-reveal">
-            <span class="dc-service__index">02 / Industrial</span>
-            <h2>Industrial Solutions Design</h2>
-            <p>Expert design consultation for warehouse racks, workbenches, and industrial furniture optimized for maximum efficiency and durability.</p>
-          </article>
-          <article class="dc-service dc-reveal">
-            <span class="dc-service__index">03 / HVAC</span>
-            <h2>HVAC System Design</h2>
-            <p>Complete turnkey HVAC system design and consultation ensuring optimal climate control and air quality management for all industries.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+<body class="vs-page dc">
+<div id="navbar-placeholder"></div>
+<main>
+<section class="h" id="top" aria-labelledby="hh">
+  <div class="gr" aria-hidden="true"></div>
+  <div class="h-in">
+    <div>
+      <p class="lb"><i>[</i> Design Consultation <i>]</i> Vishal Steel Products</p>
+      <h1 id="hh"><span class="ln"><span>Ideas shaped</span></span><span class="ln"><span>into solutions.</span></span></h1>
+      <p class="h-p">Part of the Chameza Group with 40+ years of excellence, we transform complex manufacturing challenges into comprehensive solutions across healthcare, laboratory, industrial, and HVAC sectors.</p>
+      <div class="h-a"><a class="bt" href="./contact.html">Discuss your project <span aria-hidden="true">&nearr;</span></a><a class="tl" href="#expertise">Explore capabilities</a></div>
+    </div>
+    <figure class="h-f">
+      <div class="h-img"><img src="./assets/images/Design-Consultation.png" alt="Medical equipment design consultation" fetchpriority="high" onerror="this.style.display='none'"></div>
+      <i class="cm"></i><i class="cm"></i><i class="cm"></i><i class="cm"></i>
+      <div class="sp" aria-hidden="true"><svg viewBox="0 0 200 200"><defs><path id="cp" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#cp" textLength="480">Chameza Group &bull; 40+ years of excellence &bull; </textPath></text></svg><span>40+</span></div>
+      <figcaption><span>Design / Engineering / Precision</span><b>V STEEL / 01</b></figcaption>
+    </figure>
+  </div>
+  <div class="sv" aria-label="Design consultation service categories">
+    <article><i class="l2"></i><small>01 / Healthcare &amp; laboratory</small><h2>Healthcare &amp; Laboratory Design</h2><p>Specialized design consultation for hospital furniture, medical equipment, and all types of laboratory fume hoods with safety compliance.</p></article>
+    <article><i class="l2"></i><small>02 / Industrial</small><h2>Industrial Solutions Design</h2><p>Expert design consultation for warehouse racks, workbenches, and industrial furniture optimized for maximum efficiency and durability.</p></article>
+    <article><i class="l2"></i><small>03 / HVAC</small><h2>HVAC System Design</h2><p>Complete turnkey HVAC system design and consultation ensuring optimal climate control and air quality management for all industries.</p></article>
+  </div>
+</section>
 
-    <section class="dc-expertise" id="expertise" aria-labelledby="dc-expertise-title">
-      <div class="dc-shell">
-        <header class="dc-expertise__intro">
-          <div class="dc-reveal">
-            <p class="dc-eyebrow">Our Expertise</p>
-            <h2 class="dc-heading" id="dc-expertise-title">Comprehensive<br><span class="accent">Steel Solutions</span></h2>
-          </div>
-          <p class="dc-copy dc-reveal">From precision engineering to custom fabrication, Vishal Steel Products delivers innovative steel solutions tailored to your specific industrial and architectural requirements.</p>
-        </header>
-        <div class="dc-expertise__statement dc-reveal">
-          <h3>From concept to<br><span>confident execution.</span></h3>
-          <p>From precision engineering to custom fabrication, Vishal Steel Products delivers innovative steel solutions tailored to your specific industrial and architectural requirements.</p>
-        </div>
-        <div class="dc-expertise__grid">
-          <article class="dc-expertise-card dc-reveal"><span class="dc-expertise-card__num">01</span><div><h3>Custom Steel Design</h3><p>Innovative design solutions for complex industrial and architectural steel structures, tailored to your unique specifications.</p></div><a href="#portfolio-healthcare" aria-label="Learn more about Custom Steel Design">↗</a></article>
-          <article class="dc-expertise-card dc-reveal"><span class="dc-expertise-card__num">02</span><div><h3>Precision Fabrication</h3><p>State-of-the-art fabrication techniques ensuring highest quality, precision, and structural integrity for every steel component.</p></div><a href="#portfolio-laboratory" aria-label="Learn more about Precision Fabrication">↗</a></article>
-          <article class="dc-expertise-card dc-reveal"><span class="dc-expertise-card__num">03</span><div><h3>Engineering Consultation</h3><p>Comprehensive technical support from concept development to final implementation, ensuring optimal steel solution design.</p></div><a href="#portfolio-industrial" aria-label="Learn more about Engineering Consultation">↗</a></article>
-          <article class="dc-expertise-card dc-reveal"><span class="dc-expertise-card__num">04</span><div><h3>Industrial Steel Solutions</h3><p>Specialized steel solutions for diverse industrial applications, from manufacturing equipment to infrastructure projects.</p></div><a href="#portfolio-hvac" aria-label="Learn more about Industrial Steel Solutions">↗</a></article>
-          <article class="dc-expertise-card dc-reveal"><span class="dc-expertise-card__num">05</span><div><h3>Architectural Metalwork</h3><p>Innovative steel solutions for architectural projects, combining aesthetic design with structural excellence and durability.</p></div><a href="#portfolio-workstation" aria-label="Learn more about Architectural Metalwork">↗</a></article>
-          <article class="dc-expertise-card dc-reveal"><span class="dc-expertise-card__num">06</span><div><h3>Quality Assurance</h3><p>Rigorous quality control and testing processes ensuring highest standards of material strength, durability, and performance.</p></div><a href="#portfolio-commercial" aria-label="Learn more about Quality Assurance">↗</a></article>
-        </div>
-      </div>
-    </section>
+<section class="ex" id="expertise" aria-labelledby="eh">
+  <div class="ex-h">
+    <div class="rv"><p class="lb"><i>[</i> Our Expertise <i>]</i></p><h2 id="eh"><span class="ln"><span>Comprehensive</span></span><span class="ln"><span>Steel Solutions</span></span></h2></div>
+    <p class="fd">From precision engineering to custom fabrication, Vishal Steel Products delivers innovative steel solutions tailored to your specific industrial and architectural requirements.</p>
+  </div>
+  <h3 class="st split">From concept to confident execution.</h3>
+  <div class="hx">
+    <div class="hx-t">
+      <article class="cd"><span class="no">01</span><h3>Custom Steel Design</h3><p>Innovative design solutions for complex industrial and architectural steel structures, tailored to your unique specifications.</p><a href="#portfolio-healthcare" aria-label="See the Custom Steel Design project">See the project &nearr;</a></article>
+      <article class="cd"><span class="no">02</span><h3>Precision Fabrication</h3><p>State-of-the-art fabrication techniques ensuring highest quality, precision, and structural integrity for every steel component.</p><a href="#portfolio-laboratory" aria-label="See the Precision Fabrication project">See the project &nearr;</a></article>
+      <article class="cd"><span class="no">03</span><h3>Engineering Consultation</h3><p>Comprehensive technical support from concept development to final implementation, ensuring optimal steel solution design.</p><a href="#portfolio-industrial" aria-label="See the Engineering Consultation project">See the project &nearr;</a></article>
+      <article class="cd"><span class="no">04</span><h3>Industrial Steel Solutions</h3><p>Specialized steel solutions for diverse industrial applications, from manufacturing equipment to infrastructure projects.</p><a href="#portfolio-hvac" aria-label="See the Industrial Steel Solutions project">See the project &nearr;</a></article>
+      <article class="cd"><span class="no">05</span><h3>Architectural Metalwork</h3><p>Innovative steel solutions for architectural projects, combining aesthetic design with structural excellence and durability.</p><a href="#portfolio-workstation" aria-label="See the Architectural Metalwork project">See the project &nearr;</a></article>
+      <article class="cd"><span class="no">06</span><h3>Quality Assurance</h3><p>Rigorous quality control and testing processes ensuring highest standards of material strength, durability, and performance.</p><a href="#portfolio-commercial" aria-label="See the Quality Assurance project">See the project &nearr;</a></article>
+    </div>
+    <div class="hx-p" aria-hidden="true"><i></i></div>
+  </div>
+</section>
 
-    <section class="dc-portfolio" id="portfolio" aria-labelledby="dc-portfolio-title">
-      <div class="dc-shell">
-        <header class="dc-portfolio__intro">
-          <div class="dc-reveal">
-            <p class="dc-eyebrow">Design Portfolio</p>
-            <h2 class="dc-heading" id="dc-portfolio-title">Expert design<br><span class="accent">across industries.</span></h2>
-          </div>
-          <p class="dc-copy dc-reveal">Showcasing our design expertise in multi-material manufacturing solutions with specialized consultation services for healthcare, laboratory, industrial, and commercial sectors.</p>
-        </header>
-        <div class="dc-portfolio__grid">
-          <article class="dc-project dc-reveal" id="portfolio-healthcare">
-            <div class="dc-project__frame"><img src="./assets/images/Design-Consultation.png" alt="Medical Equipment Design Consultation" loading="lazy" decoding="async"></div>
-            <p class="dc-project__meta">Healthcare Design <span class="dc-project__number">01</span></p>
-            <h3 class="dc-project__title">Healthcare Design<span>Medical Equipment Design Consultation</span></h3>
-          </article>
-          <article class="dc-project dc-reveal" id="portfolio-laboratory">
-            <div class="dc-project__frame"><img src="./assets/images/Design-Consultation1.png" alt="Fume Hood Safety Design Solutions" loading="lazy" decoding="async"></div>
-            <p class="dc-project__meta">Laboratory Design <span class="dc-project__number">02</span></p>
-            <h3 class="dc-project__title">Laboratory Design<span>Fume Hood Safety Design Solutions</span></h3>
-          </article>
-          <article class="dc-project dc-reveal" id="portfolio-industrial">
-            <div class="dc-project__frame"><img src="./assets/images/Design-Consultation2.png" alt="Warehouse Storage System Design" loading="lazy" decoding="async"></div>
-            <p class="dc-project__meta">Industrial Design <span class="dc-project__number">03</span></p>
-            <h3 class="dc-project__title">Industrial Design<span>Warehouse Storage System Design</span></h3>
-          </article>
-          <article class="dc-project dc-reveal" id="portfolio-hvac">
-            <div class="dc-project__frame"><img src="./assets/images/Design-Consultation3.png" alt="Climate Control System Design" loading="lazy" decoding="async"></div>
-            <p class="dc-project__meta">HVAC Design <span class="dc-project__number">04</span></p>
-            <h3 class="dc-project__title">HVAC Design<span>Climate Control System Design</span></h3>
-          </article>
-          <article class="dc-project dc-reveal" id="portfolio-workstation">
-            <div class="dc-project__frame"><img src="./assets/images/Design-Consultation4.png" alt="Ergonomic Workbench Design" loading="lazy" decoding="async"></div>
-            <p class="dc-project__meta">Workstation Design <span class="dc-project__number">05</span></p>
-            <h3 class="dc-project__title">Workstation Design<span>Ergonomic Workbench Design</span></h3>
-          </article>
-          <article class="dc-project dc-reveal" id="portfolio-commercial">
-            <div class="dc-project__frame"><img src="./assets/images/Design-Consultation5.png" alt="Office Space Design Solutions" loading="lazy" decoding="async"></div>
-            <p class="dc-project__meta">Commercial Design <span class="dc-project__number">06</span></p>
-            <h3 class="dc-project__title">Commercial Design<span>Office Space Design Solutions</span></h3>
-          </article>
-        </div>
-      </div>
-    </section>
+<section class="pf" id="portfolio" aria-labelledby="ph">
+  <div class="pf-h">
+    <div class="rv"><p class="lb"><i>[</i> Design Portfolio <i>]</i></p><h2 id="ph"><span class="ln"><span>Expert design</span></span><span class="ln"><span>across industries.</span></span></h2></div>
+    <p class="fd">Showcasing our design expertise in multi-material manufacturing solutions with specialized consultation services for healthcare, laboratory, industrial, and commercial sectors.</p>
+  </div>
+  <div class="stk">
+    <article class="pj" id="portfolio-healthcare" style="--i:0"><div class="pj-i"><img src="./assets/images/Design-Consultation.png" alt="Medical Equipment Design Consultation" loading="lazy" decoding="async" onerror="this.style.display='none'"></div><div class="pj-m"><span class="pj-n">01</span><small>Healthcare Design</small><h3>Healthcare Design</h3><p>Medical Equipment Design Consultation</p></div></article>
+    <article class="pj" id="portfolio-laboratory" style="--i:1"><div class="pj-i"><img src="./assets/images/Design-Consultation1.png" alt="Fume Hood Safety Design Solutions" loading="lazy" decoding="async" onerror="this.style.display='none'"></div><div class="pj-m"><span class="pj-n">02</span><small>Laboratory Design</small><h3>Laboratory Design</h3><p>Fume Hood Safety Design Solutions</p></div></article>
+    <article class="pj" id="portfolio-industrial" style="--i:2"><div class="pj-i"><img src="./assets/images/Design-Consultation2.png" alt="Warehouse Storage System Design" loading="lazy" decoding="async" onerror="this.style.display='none'"></div><div class="pj-m"><span class="pj-n">03</span><small>Industrial Design</small><h3>Industrial Design</h3><p>Warehouse Storage System Design</p></div></article>
+    <article class="pj" id="portfolio-hvac" style="--i:3"><div class="pj-i"><img src="./assets/images/Design-Consultation3.png" alt="Climate Control System Design" loading="lazy" decoding="async" onerror="this.style.display='none'"></div><div class="pj-m"><span class="pj-n">04</span><small>HVAC Design</small><h3>HVAC Design</h3><p>Climate Control System Design</p></div></article>
+    <article class="pj" id="portfolio-workstation" style="--i:4"><div class="pj-i"><img src="./assets/images/Design-Consultation4.png" alt="Ergonomic Workbench Design" loading="lazy" decoding="async" onerror="this.style.display='none'"></div><div class="pj-m"><span class="pj-n">05</span><small>Workstation Design</small><h3>Workstation Design</h3><p>Ergonomic Workbench Design</p></div></article>
+    <article class="pj" id="portfolio-commercial" style="--i:5"><div class="pj-i"><img src="./assets/images/Design-Consultation5.png" alt="Office Space Design Solutions" loading="lazy" decoding="async" onerror="this.style.display='none'"></div><div class="pj-m"><span class="pj-n">06</span><small>Commercial Design</small><h3>Commercial Design</h3><p>Office Space Design Solutions</p></div></article>
+  </div>
+</section>
 
-    <section class="dc-end">
-      <div class="dc-shell dc-end__inner dc-reveal">
-        <h2>Have a requirement to solve?<br>Let's plan the next step.</h2>
-        <a href="./contact.html">Start a conversation <span>↗</span></a>
-      </div>
-    </section>
-  </main>
-  <div id="footer-placeholder"></div>
-  <button class="dc-backtop" type="button" aria-label="Back to top">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-  </button>
-  <script>
-    (() => {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-      const revealItems = document.querySelectorAll(".dc-reveal");
-      if (!reduced && "IntersectionObserver" in window) {
-        document.body.classList.add("dc-motion");
-        const observer = new IntersectionObserver(entries => {
-          entries.forEach(entry => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              observer.unobserve(entry.target);
-            }
-          });
-        }, {threshold:.08, rootMargin:"0px 0px -25px 0px"});
-        revealItems.forEach((item,index) => {
-          item.style.transitionDelay = `${(index % 3) * 70}ms`;
-          observer.observe(item);
-        });
-      }
-      const backTop = document.querySelector(".dc-backtop");
-      const updateBackTop = () => backTop.classList.toggle("is-visible", window.scrollY > 280);
-      window.addEventListener("scroll", updateBackTop, {passive:true});
-      backTop.addEventListener("click", () => window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
-      updateBackTop();
-    })();
-  </script>
+<section class="ct" aria-labelledby="ch">
+  <h2 id="ch" class="rv"><span class="ln"><span>Have a requirement</span></span><span class="ln"><span>to solve? Let&rsquo;s plan</span></span><span class="ln"><span>the next step.</span></span></h2>
+  <a class="bt fd" href="./contact.html">Start a conversation <span aria-hidden="true">&nearr;</span></a>
+  <span class="big" aria-hidden="true">V STEEL</span>
+</section>
+</main>
+<div id="footer-placeholder"></div>
+<button class="bk" type="button" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
+<script>
+(()=>{
+const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let L=null;
+const bk=document.querySelector('.bk');
+const upd=()=>bk.classList.toggle('on',scrollY>400);
+addEventListener('scroll',upd,{passive:true});upd();
+bk.addEventListener('click',()=>L?L.scrollTo(0):scrollTo({top:0,behavior:rm?'auto':'smooth'}));
+document.querySelectorAll('.split').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ')});
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{
+  const t=document.querySelector(a.getAttribute('href'));if(!t||!L)return;
+  e.preventDefault();L.scrollTo(t,{offset:-90});
+}));
+function go(){
+  if(rm||!window.gsap||!window.ScrollTrigger)return;
+  const {gsap,ScrollTrigger}=window;gsap.registerPlugin(ScrollTrigger);
+  if(window.Lenis){L=new Lenis({lerp:.085,smoothWheel:true});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>L.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  // hero: one orchestrated entrance, then drift
+  gsap.from('.h h1 .ln>span',{yPercent:110,duration:1.2,stagger:.12,ease:'power4.out'});
+  gsap.from('.h .lb,.h-p,.h-a',{opacity:0,y:20,duration:.9,stagger:.1,delay:.5});
+  gsap.from('.h-img',{clipPath:'inset(100% 0% 0% 0%)',duration:1.5,ease:'power3.inOut',delay:.2});
+  gsap.from('.cm',{scale:0,duration:.6,stagger:.08,delay:1.2,ease:'back.out(2)'});
+  gsap.from('.sp',{scale:0,rotation:-90,duration:1,delay:1.3,ease:'back.out(1.6)'});
+  gsap.from('.h-f figcaption',{opacity:0,y:10,duration:.8,delay:1.5});
+  gsap.to('.h-img img',{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.h',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.sp svg',{rotation:360,ease:'none',scrollTrigger:{trigger:'.h',start:'top top',end:'bottom top',scrub:true}});
+  gsap.from('.sv .l2',{scaleX:0,duration:1.2,stagger:.15,ease:'power3.inOut',scrollTrigger:{trigger:'.sv',start:'top 92%',once:true}});
+  gsap.from('.sv article>:not(.l2)',{opacity:0,y:26,duration:.9,stagger:.06,scrollTrigger:{trigger:'.sv',start:'top 90%',once:true}});
+  // headings and copy
+  gsap.utils.toArray('.rv').forEach(b=>{
+    gsap.from(b.querySelectorAll('.ln>span'),{yPercent:110,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:b,start:'top 85%',once:true}});
+    const lb=b.querySelector('.lb');if(lb)gsap.from(lb,{opacity:0,x:-20,duration:.8,scrollTrigger:{trigger:b,start:'top 88%',once:true}});
+  });
+  gsap.utils.toArray('.fd').forEach(e=>gsap.from(e,{opacity:0,y:28,duration:.9,scrollTrigger:{trigger:e,start:'top 90%',once:true}}));
+  gsap.fromTo('.split .w',{opacity:.12},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.split',start:'top 85%',end:'bottom 45%',scrub:true}});
+  // expertise: pinned sideways scroll on desktop, plain grid elsewhere
+  const mm=gsap.matchMedia();
+  mm.add('(min-width:901px)',()=>{
+    document.documentElement.classList.add('hz');
+    const t=document.querySelector('.hx-t'),d=()=>t.scrollWidth-innerWidth;
+    gsap.to(t,{x:()=>-d(),ease:'none',scrollTrigger:{trigger:'.hx',start:'top top',end:()=>'+='+d(),pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true,onUpdate:s=>gsap.set('.hx-p i',{scaleX:s.progress})}});
+    return()=>document.documentElement.classList.remove('hz');
+  });
+  // projects: cards stack, earlier ones recede, photos settle
+  const pj=gsap.utils.toArray('.pj');
+  pj.forEach((c,i)=>{
+    if(pj[i+1])gsap.to(c,{scale:.94,ease:'none',scrollTrigger:{trigger:pj[i+1],start:'top bottom',end:'top '+(84+(i+1)*14)+'px',scrub:true}});
+    gsap.fromTo(c.querySelector('img'),{scale:1.25},{scale:1,ease:'none',scrollTrigger:{trigger:c,start:'top bottom',end:'top 30%',scrub:true}});
+    gsap.from(c.querySelectorAll('.pj-m>*'),{opacity:0,y:24,duration:.8,stagger:.08,scrollTrigger:{trigger:c,start:'top 70%',once:true}});
+  });
+  gsap.from('.ct .big',{xPercent:20,ease:'none',scrollTrigger:{trigger:'.ct',start:'top bottom',end:'bottom bottom',scrub:true}});
+  addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
+}
+document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go,{once:true}):go();
+})();
+</script>
 </body>
 </html>
