@@ -14,7 +14,7 @@
 <script src="./includes.js" defer></script>
 <style>
 :root{
-  --red:#B51220;--bur:#8F0D18;--ch:#202124;--iv:#F3EEE8;--st:#D8CFC5;--mu:#5A554F;
+  --iv:#F3F0E9;--iv2:#EAE6DD;--ch:#202124;--mu:#626262;--red:#B51220;--bur:#8F0D18;--bd:#D8D3C9;--st:#D8D3C9;
   --g:clamp(20px,5vw,80px);
   --d:'Big Shoulders Display','Arial Narrow',Impact,sans-serif;
   --s:'Instrument Serif',Georgia,'Times New Roman',serif;
@@ -26,28 +26,33 @@ html:not(.lenis){scroll-behavior:smooth}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped,html.hc-locked{overflow:hidden}
-body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-family:var(--b)}
+body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-family:var(--b);line-height:1.6}
 .hc *,.hc *::before,.hc *::after{box-sizing:border-box}
 .hc main{overflow-x:clip}
 .hc :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.hc h1,.hc h2,.hc h3,.hc p{margin:0}
-.hc h1,.hc h2,.hc h3{font-family:var(--d);text-transform:uppercase;font-weight:800;line-height:.88;letter-spacing:.005em}
+.hc h1,.hc h2,.hc h3,.hc p,.hc ul{margin:0}
+.hc ul{padding:0;list-style:none}
+.hc h1,.hc h2,.hc h3{font-family:var(--d);text-transform:uppercase;font-weight:800;line-height:.9;letter-spacing:.005em}
 .ln{display:block;overflow:hidden;padding:.04em 0 .1em}.ln>span{display:block}
 .sw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .03em .14em 0;margin:-.06em 0 -.14em}
 .sc{display:inline-block;will-change:transform}
 .w{display:inline-block}
+.lab{display:flex;align-items:center;gap:12px;margin-bottom:24px;font-size:13px;font-weight:700;color:var(--red)}
+.lab span{font-weight:400;color:var(--mu)}
+.bt{display:inline-flex;align-items:center;gap:10px;padding:16px 30px;border:0;border-radius:999px;background:var(--red);color:#fff;font:700 15px var(--b);text-decoration:none;cursor:pointer;transition:background .25s,transform .25s}
+.bt:hover{background:var(--ch)}
+.bt.o{background:transparent;color:var(--ch);box-shadow:inset 0 0 0 2px var(--ch)}.bt.o:hover{background:var(--ch);color:#fff}
+.bt.w2{background:#fff;color:var(--ch)}.bt.w2:hover{background:var(--ch);color:#fff}
+.bt.o2{background:transparent;color:#fff;box-shadow:inset 0 0 0 2px #fff}.bt.o2:hover{background:#fff;color:var(--ch)}
 
-/* image frame (images are auto-discovered, see script) */
-.f{position:relative;margin:0;overflow:hidden;background:var(--st)}
-.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block;opacity:0;padding:clamp(8px,1.4vw,22px);transition:opacity .8s ease,transform 1.1s var(--ease)}
+.f{position:relative;margin:0;overflow:hidden;background:var(--iv2)}
+.f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .8s ease,transform 1.1s var(--ease)}
 .f img.ok{opacity:1}
 .f.miss{background:linear-gradient(135deg,var(--bur),var(--ch))}
 .f.miss img{display:none}
 .f.miss::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 14px,rgba(255,255,255,.06) 14px 15px)}
-
 .hc-progress{position:fixed;left:0;top:0;height:4px;width:100%;background:var(--red);transform-origin:left;transform:scaleX(0);z-index:2000;pointer-events:none}
 
-/* cursor */
 .hc-cursor{position:fixed;top:0;left:0;z-index:3000;pointer-events:none}
 .hc-cursor i{display:grid;place-items:center;width:88px;height:88px;border-radius:50%;background:var(--red);color:#fff;font:800 15px var(--d);font-style:normal;letter-spacing:.1em;text-transform:uppercase;transform:scale(0);transition:transform .35s var(--ease)}
 .hc-cursor.on i{transform:scale(1)}
@@ -63,137 +68,160 @@ body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-famil
 .hci-title{position:absolute;left:0;right:0;bottom:clamp(30px,9vh,100px);z-index:1;display:flex;justify-content:center;gap:.22em;padding:0 20px;visibility:hidden;font-family:var(--d);font-weight:500;text-transform:uppercase;font-size:clamp(4.4rem,12vw,18rem);line-height:.8}
 .hci-title span:last-child{color:var(--red);font-family:var(--s);font-weight:400;font-style:italic;text-transform:none;letter-spacing:-.03em}
 
-/* ===== 1. HERO: arch windows ===== */
-.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:clamp(20px,3vw,50px);padding:clamp(96px,13vh,140px) var(--g) clamp(40px,7vh,80px);overflow:hidden;
-  background:radial-gradient(ellipse at 85% 20%,#fff 0,transparent 50%),radial-gradient(ellipse at 0% 100%,var(--st),transparent 55%),var(--iv)}
-.hero__txt{position:relative;z-index:3}
-.brand{display:flex;align-items:center;gap:12px;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu);margin-bottom:3vh}
+/* ===== 1. HERO: photo background ===== */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(110px,16vh,160px) var(--g) 0;overflow:hidden;background:var(--iv2)}
+.hero__bg{position:absolute;inset:0}
+.hero__bg .f{position:absolute;inset:0}
+.hero__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(243,240,233,.97) 0,rgba(243,240,233,.9) 38%,rgba(243,240,233,.1) 78%),linear-gradient(transparent 62%,rgba(243,240,233,.9))}
+.hero__txt{position:relative;z-index:3;max-width:660px;padding-bottom:clamp(30px,6vh,64px)}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:3vh;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
 .brand b{display:inline-block;padding:5px 10px;background:var(--ch);color:#fff;font-family:var(--d);font-size:15px;letter-spacing:.06em}
-.hero h1{font-size:clamp(5rem,14.5vw,15rem);font-weight:900;line-height:.8;letter-spacing:-.01em}
-.hero h1 .ln:last-child{color:var(--red);font-family:var(--s);font-weight:400;font-style:italic;text-transform:capitalize;letter-spacing:-.035em;font-size:.94em;line-height:.9}
-.hero__sub{margin-top:3.4vh;font-size:clamp(11px,1.2vw,14px);font-weight:700;letter-spacing:.3em;color:var(--mu)}
-.hero__note{max-width:38ch;margin-top:4vh;font-size:15px;line-height:1.7;color:#3c3c3f}
-.hero__note strong{display:block;margin-bottom:6px;font:800 1.5rem/1 var(--d);text-transform:uppercase;letter-spacing:.02em;color:var(--ch)}
-.hint{display:inline-flex;align-items:center;gap:12px;margin-top:5vh;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--mu)}
-.hint i{display:grid;place-items:center;width:38px;height:38px;border:2px solid var(--ch);border-radius:50%;font-style:normal;animation:bob 1.8s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(7px)}}
-.hero__arches{position:relative;z-index:2;height:min(76vh,740px);display:grid;grid-template-columns:.82fr 1.25fr .92fr;gap:clamp(8px,1.4vw,22px);align-items:end}
-.arch{position:relative;overflow:hidden;border-radius:999px 999px 0 0;box-shadow:0 40px 60px -34px rgba(32,33,36,.55);background:var(--st)}
-.arch .f{position:absolute;inset:0;background:transparent}
-.arch--a{height:58%}.arch--b{height:100%}.arch--c{height:76%}
-.hc-badge{position:absolute;left:-4%;bottom:8%;z-index:5;display:grid;place-items:center;width:clamp(96px,10vw,140px);aspect-ratio:1;border-radius:50%;background:var(--ch);color:#fff;box-shadow:0 16px 36px rgba(32,33,36,.3)}
+.hero h1{font-size:clamp(3.2rem,7.4vw,7.2rem);font-weight:900;line-height:.86}
+.hero h1 .ln:last-child{color:var(--red);font-family:var(--s);font-weight:400;font-style:italic;text-transform:capitalize;letter-spacing:-.03em;font-size:.95em}
+.hero__sub{margin-top:3vh;font-size:12px;font-weight:700;letter-spacing:.28em;color:var(--mu)}
+.hero__note{max-width:42ch;margin-top:2.4vh;font-size:16px;line-height:1.7;color:#3c3c3f}
+.hero__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:4vh}
+.hc-badge{position:absolute;right:var(--g);bottom:150px;z-index:5;display:grid;place-items:center;width:clamp(96px,10vw,136px);aspect-ratio:1;border-radius:50%;background:var(--ch);color:#fff;box-shadow:0 16px 36px rgba(32,33,36,.3)}
 .hc-badge svg{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
 .hc-badge text{font:700 12.5px var(--b);letter-spacing:.14em;fill:currentColor}
 .hc-badge span{display:grid;place-items:center;width:34%;aspect-ratio:1;border-radius:50%;background:var(--red);font-size:clamp(14px,1.6vw,20px)}
 @keyframes spin{to{transform:rotate(360deg)}}
+.hero__stats{position:relative;z-index:3;display:grid;grid-template-columns:repeat(4,1fr);margin:0 calc(-1*var(--g));padding:0 var(--g);border-top:1px solid var(--bd);background:rgba(255,255,255,.78);backdrop-filter:blur(14px)}
+.hero__stats li{padding:20px 22px 20px 0}
+.hero__stats strong{display:block;font:800 1.5rem/1 var(--d);text-transform:uppercase;letter-spacing:.02em}
+.hero__stats span{font-size:14px;color:var(--mu)}
+
+/* ticker */
+.tick{overflow:hidden;background:var(--red);color:#fff;padding:16px 0}
+.tick div{display:flex;width:max-content;animation:tk 32s linear infinite}
+.tick span{padding-right:40px;font:800 clamp(1.5rem,2.6vw,2.2rem)/1 var(--d);text-transform:uppercase;white-space:nowrap}
+.tick span::after{content:"\2726";margin-left:40px;opacity:.55}
+@keyframes tk{to{transform:translateX(-50%)}}
 
 /* ===== 2. ABOUT ===== */
-.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding:clamp(90px,12vw,180px) var(--g);background:var(--iv)}
+.about{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding:clamp(80px,11vw,160px) var(--g);background:var(--iv)}
 .about__fig{position:sticky;top:12vh;align-self:start;aspect-ratio:3/4;border-radius:999px 999px 18px 18px;box-shadow:0 40px 60px -34px rgba(32,33,36,.5)}
-.about__fig.f img{padding:clamp(14px,2vw,30px)}
-.lab{display:flex;align-items:center;gap:12px;margin-bottom:28px;font-size:13px;font-weight:700;color:var(--red)}
-.lab span{font-weight:400;color:var(--mu)}
-.about h2{font-size:clamp(2.6rem,6.6vw,7.4rem);line-height:.92}
-.notes{display:grid;gap:16px;margin-top:clamp(36px,5vw,70px)}
-.note{display:grid;grid-template-columns:76px minmax(0,1fr);gap:22px;align-items:center;padding:24px 26px;border-radius:16px;background:color-mix(in srgb,var(--st) 38%,var(--iv));transition:transform .4s var(--ease),box-shadow .4s}
+.about h2{font-size:clamp(2.4rem,5.6vw,6rem);line-height:.94}
+.about__p{max-width:52ch;margin-top:26px;font-size:17px;color:var(--mu)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.chips li{padding:8px 16px;border:1px solid var(--bd);border-radius:999px;background:#fff;font-size:14px;font-weight:600}
+.notes{display:grid;gap:16px;margin-top:clamp(32px,4vw,56px)}
+.note{display:grid;grid-template-columns:76px minmax(0,1fr);gap:22px;align-items:center;padding:24px 26px;border:1px solid var(--bd);border-radius:16px;background:var(--iv2);transition:transform .4s var(--ease),box-shadow .4s}
 .note:hover{transform:translateY(-6px);box-shadow:0 26px 40px -26px rgba(32,33,36,.5)}
 .ring{position:relative;display:grid;place-items:center;width:76px;height:76px;font:800 1.4rem var(--d);color:var(--red)}
 .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);fill:none;stroke:var(--red);stroke-width:3;stroke-linecap:round}
-.ring svg circle:first-child{stroke:var(--st)}
-.note h3{font-size:clamp(1.6rem,2.6vw,2.4rem);color:var(--red);margin-bottom:6px}
+.ring svg circle:first-child{stroke:var(--bd)}
+.note h3{margin-bottom:6px;font-size:clamp(1.6rem,2.6vw,2.3rem);color:var(--red)}
 .note p{font-size:15px;line-height:1.7;color:#3c3c3f}
 
-/* ===== 3. STORY (sticky frame) ===== */
-.story{position:relative;background:var(--ch);color:#fff;padding:clamp(90px,12vw,170px) var(--g) 0}
-.hc .story__h{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.8rem,7vw,7.6rem);line-height:.96;letter-spacing:-.02em;max-width:14ch}
-.br{margin-bottom:26px;font:700 12px var(--b);letter-spacing:.22em;text-transform:uppercase}
+/* ===== 3. STORY ===== */
+.story{position:relative;background:var(--ch);color:#fff;padding:clamp(80px,11vw,150px) var(--g) 0}
+.story__head{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:clamp(24px,5vw,80px);align-items:end}
+.hc .story__h{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.6rem,6vw,6.2rem);line-height:.98;letter-spacing:-.02em}
+.story__p{color:rgba(255,255,255,.75);font-size:17px}
+.br{margin-bottom:22px;font:700 12px var(--b);letter-spacing:.22em;text-transform:uppercase}
 .br span{font-weight:400;opacity:.7;margin:0 6px}
 .story__grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6vw}
 .story__stick{position:sticky;top:0;height:100svh;display:grid;place-items:center}
-.story__frame{position:relative;width:min(100%,540px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--bur)}
-.sf{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease);background:#e9e3da}
+.story__frame{position:relative;width:min(100%,520px);aspect-ratio:4/5;border-radius:999px 999px 18px 18px;overflow:hidden;background:var(--bur)}
+.sf{position:absolute;inset:0;clip-path:inset(100% 0 0 0);transition:clip-path 1s var(--ease)}
 .sf.on{clip-path:inset(0)}
-.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:20px}
+.step{min-height:100svh;display:flex;flex-direction:column;justify-content:center;gap:18px;max-width:560px}
 .step .sn{font:800 1.4rem var(--d);letter-spacing:.1em;color:#ff5d6c}
-.hc .step h3{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.4rem,5vw,5.4rem);line-height:1;letter-spacing:-.02em;transition:opacity .5s}
-.step svg{width:clamp(110px,14vw,180px);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.hc .step h3{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.2rem,4.4vw,4.6rem);line-height:1;letter-spacing:-.02em;transition:opacity .5s}
+.step p{color:rgba(255,255,255,.75);font-size:16px}
+.step .chips li{background:transparent;border-color:rgba(255,255,255,.3);color:#fff}
+.step svg{width:clamp(100px,12vw,160px);fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
 .step .dr{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--ease)}
 .step.on .dr{stroke-dashoffset:0}
-.step:not(.on) h3{opacity:.3}
+.step:not(.on)>*{opacity:.3}
 
-/* ===== 4. CORRIDOR (horizontal) ===== */
+/* ===== 4. CORRIDOR ===== */
 .cor{position:relative;overflow-x:auto;background:var(--ch)}
 .cor__track{display:flex;width:max-content}
 .panel{--bg:var(--iv);position:relative;flex:none;width:100vw;min-height:100svh;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:center;gap:clamp(24px,5vw,80px);padding:clamp(80px,11vh,130px) var(--g);background:var(--bg);overflow:hidden}
-.p1{--bg:var(--iv)}.p2{--bg:var(--ch);color:#fff}.p3{--bg:var(--st)}.p4{--bg:var(--red);color:#fff}
-.panel .num{position:absolute;right:var(--g);top:5vh;font:900 clamp(10rem,26vw,28rem)/.75 var(--d);opacity:.09;pointer-events:none;user-select:none}
+.p1{--bg:var(--iv)}.p2{--bg:var(--ch);color:#fff}.p3{--bg:var(--iv2)}.p4{--bg:var(--red);color:#fff}
+.panel .num{position:absolute;right:var(--g);top:5vh;font:900 clamp(10rem,26vw,28rem)/.75 var(--d);opacity:.08;pointer-events:none;user-select:none}
 .pt{position:relative;z-index:3}
 .pt .no{display:block;margin-bottom:16px;font:800 1.4rem var(--d);letter-spacing:.1em;color:var(--red)}
 .p2 .no{color:#ff5d6c}.p4 .no{color:var(--ch)}
-.pt h3{font-size:clamp(2.8rem,6vw,6.6rem)}
-.pt p{margin:22px 0 28px;max-width:42ch;font-size:16px;line-height:1.75;opacity:.88}
+.pt h3{font-size:clamp(2.6rem,5.4vw,6rem)}
+.pt p{margin:20px 0 18px;max-width:42ch;font-size:16px;line-height:1.75;opacity:.9}
+.pl{display:grid;gap:8px;margin-bottom:28px;font-size:15px;font-weight:500}
+.pl li::before{content:"\2713";margin-right:10px;font-weight:700;color:var(--red)}
+.p2 .pl li::before{color:#ff5d6c}.p4 .pl li::before{color:#fff}
 .lk{display:inline-flex;align-items:center;gap:14px;padding-bottom:6px;border-bottom:2px solid currentColor;color:inherit;font-weight:700;font-size:14px;text-decoration:none;transition:gap .25s}
 .lk:hover{gap:26px}
-.pv{position:relative;height:min(72vh,680px)}
+.pv{position:relative;height:min(72vh,660px)}
 .pv .a{position:absolute;right:0;top:0;bottom:0;width:76%;border-radius:999px 999px 18px 18px;box-shadow:0 40px 60px -30px rgba(0,0,0,.55)}
-.p2 .pv .a{border-radius:40px}
-.p3 .pv .a{border-radius:50%}
-.p4 .pv .a{border-radius:18px 18px 999px 999px}
+.p2 .pv .a{border-radius:40px}.p3 .pv .a{border-radius:50%}.p4 .pv .a{border-radius:18px 18px 999px 999px}
 .pv .b{position:absolute;left:0;bottom:-3%;width:44%;aspect-ratio:1;border-radius:50%;border:10px solid var(--bg);z-index:2;box-shadow:0 24px 40px -22px rgba(0,0,0,.5)}
 .cor__dots{position:absolute;left:50%;bottom:22px;z-index:6;display:none;gap:10px;transform:translateX(-50%)}
 .cor.is-pin .cor__dots{display:flex}
-.cor__dots span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;color:rgba(128,128,128,.8);font:800 12px var(--b);background:rgba(243,238,232,.9);transition:.35s}
+.cor__dots span{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;border:2px solid currentColor;color:rgba(128,128,128,.8);font:800 12px var(--b);background:rgba(243,240,233,.9);transition:.35s}
 .cor__dots span.on{background:var(--red);border-color:var(--red);color:#fff;transform:scale(1.2)}
 
-/* ===== 5. DETAILS: gradient + sketches, photos grow in from the bottom-right corner ===== */
-.det{position:relative;color:#fff;padding:clamp(80px,10vw,140px) var(--g);background:linear-gradient(180deg,#141416 0%,#3d0a12 42%,var(--bur) 78%,var(--red) 100%)}
-.det__t{position:relative;z-index:2;max-width:900px;margin:0 auto;text-align:center}
-.hc .det h2{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.8rem,6.6vw,7rem);line-height:.96;letter-spacing:-.015em}
-.det__p{max-width:40ch;margin:24px auto 0;font-size:15px;line-height:1.7;color:rgba(255,255,255,.8)}
-.dsk{position:absolute;z-index:1;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;filter:url(#wob);overflow:visible;pointer-events:none}
-.dsk-l{left:5vw;bottom:9vh;width:min(25vw,340px)}
-.dsk-r{right:5vw;top:12vh;width:min(27vw,380px)}
+/* ===== 5. GALLERY ===== */
+.det{position:relative;color:#fff;padding:clamp(80px,10vw,140px) var(--g);background:linear-gradient(180deg,#141416 0%,#3d0a12 38%,var(--bur) 80%,var(--red) 100%);overflow:hidden}
+.det__t{position:relative;z-index:2;max-width:820px;margin:0 auto;text-align:center}
+.hc .det h2{font-family:var(--s);font-weight:400;text-transform:none;font-size:clamp(2.8rem,6.4vw,6.6rem);line-height:.96;letter-spacing:-.015em}
+.det__p{max-width:42ch;margin:22px auto 0;font-size:16px;color:rgba(255,255,255,.8)}
+.dsk{position:absolute;z-index:1;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.7;pointer-events:none}
+.dsk-l{left:3vw;top:14vh;width:min(18vw,240px)}
+.dsk-r{right:3vw;top:10vh;width:min(20vw,270px)}
 .dsk .dr{stroke-dasharray:1;stroke-dashoffset:0}
-.det__imgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:18px;margin-top:clamp(40px,6vw,70px)}
-.di{position:relative;margin:0;aspect-ratio:4/3;border-radius:14px;overflow:hidden}
+.det__grid{position:relative;z-index:2;display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(190px,21vw,290px);gap:16px;margin-top:clamp(40px,6vw,70px)}
+.di{position:relative;margin:0;border-radius:14px;overflow:hidden;grid-column:span 4}
+.di:nth-child(1){grid-column:span 5;grid-row:span 2}.di:nth-child(2){grid-column:span 4}.di:nth-child(3){grid-column:span 3}
+.di:nth-child(4){grid-column:span 4}.di:nth-child(5){grid-column:span 3}
 .di .f{position:absolute;inset:0;background:#2a1b1d}
-.det .f img{object-fit:cover;padding:0;transition:opacity .8s ease}
-.di::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.78),transparent 52%);pointer-events:none;z-index:1}
-.dc{position:absolute;left:clamp(16px,3vw,44px);bottom:clamp(18px,4vh,48px);z-index:2;display:flex;flex-direction:column;gap:8px;max-width:80%}
-.dc span{font:700 12px var(--b);letter-spacing:.22em}
-.dc strong{font:400 clamp(1.9rem,5.4vw,5.6rem)/.95 var(--s);letter-spacing:-.02em}
-.det.is-pin{height:100vh;height:100svh;padding:0;overflow:hidden}
-.det.is-pin .det__t{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;max-width:none;padding:0 5vw}
-.det.is-pin .det__imgs{position:absolute;inset:0;z-index:3;display:block;margin:0}
-.det.is-pin .di{position:absolute;inset:0;aspect-ratio:auto;border-radius:0}
+.di:hover .f img{transform:scale(1.07)}
+.di::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,12,14,.82),transparent 55%);pointer-events:none}
+.dc{position:absolute;left:20px;bottom:18px;right:20px;z-index:2;display:flex;flex-direction:column;gap:4px}
+.dc span{font:700 11px var(--b);letter-spacing:.22em;opacity:.8}
+.dc strong{font:400 clamp(1.5rem,2.4vw,2.3rem)/1 var(--s)}
 
-/* ===== 6. QUALITY / ECG ===== */
-.q{position:relative;background:var(--ch);color:#fff;padding:clamp(90px,12vw,180px) var(--g);overflow:hidden}
-.q>h2{font-size:clamp(3rem,9vw,10rem);max-width:11ch}
-.q>h2 span.r{color:var(--red)}
-.mon{position:relative;margin:clamp(40px,6vw,90px) 0;padding:clamp(18px,3vw,36px);border:1px solid rgba(255,255,255,.18);border-radius:20px;background:#0f1012;overflow:hidden}
-.mon::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
-.mon__top{position:relative;display:flex;justify-content:space-between;gap:12px;margin-bottom:12px;font:700 12px var(--b);letter-spacing:.2em;text-transform:uppercase;color:var(--st)}
-.mon__top i{display:inline-block;width:9px;height:9px;margin-right:10px;border-radius:50%;background:#ff4b5c;animation:blink 1.1s steps(2) infinite}
-@keyframes blink{50%{opacity:.15}}
-.mon svg{position:relative;display:block;width:100%;height:auto;fill:none;stroke:#ff4b5c;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px rgba(255,75,92,.85))}
-.mon path{stroke-dasharray:1400;stroke-dashoffset:1400;animation:ecg 3.6s linear infinite}
-@keyframes ecg{0%{stroke-dashoffset:1400;opacity:1}72%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
-.vit{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.4vw,36px)}
-.vit div{padding-top:20px;border-top:1px solid rgba(255,255,255,.25)}
-.vit h3{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:clamp(1.5rem,2.6vw,2.4rem)}
-.vit h3::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:#ff4b5c;animation:blink 1.6s steps(2) infinite}
-.vit p{font-size:14px;line-height:1.7;color:rgba(255,255,255,.72)}
+/* ===== 6. CUSTOMISE ===== */
+.cu{padding:clamp(80px,11vw,160px) var(--g);background:var(--iv)}
+.cu__h{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(24px,5vw,80px);align-items:end}
+.cu h2{font-size:clamp(2.4rem,5.6vw,6rem);line-height:.94}
+.cu__h p{color:var(--mu);font-size:17px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:clamp(36px,5vw,64px)}
+.cc{padding:30px 28px 32px;border:1px solid var(--bd);border-radius:16px;background:#fff;transition:transform .4s var(--ease),box-shadow .4s,border-color .3s}
+.cc:hover{transform:translateY(-6px);border-color:var(--red);box-shadow:0 26px 40px -28px rgba(32,33,36,.5)}
+.cc i{display:grid;place-items:center;width:46px;height:46px;margin-bottom:22px;border-radius:50%;background:var(--red);color:#fff;font:800 1.1rem var(--d);font-style:normal}
+.cc h3{margin-bottom:10px;font-size:1.9rem}
+.cc p{font-size:15px;color:var(--mu)}
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:clamp(50px,7vw,100px);border-top:2px solid var(--ch)}
+.flow div{position:relative;padding:26px 22px 0 0}
+.flow div::before{content:"";position:absolute;left:0;top:-7px;width:12px;height:12px;border-radius:50%;background:var(--red)}
+.flow b{display:block;font:800 1.9rem var(--d);text-transform:uppercase}
+.flow p{margin-top:6px;font-size:15px;color:var(--mu)}
 
+/* ===== 7. FAQ ===== */
+.faq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(30px,6vw,100px);padding:clamp(70px,9vw,130px) var(--g);background:var(--iv2)}
+.faq h2{font-size:clamp(2.4rem,5vw,5rem)}
+.faq details{border-top:1px solid var(--bd);padding:22px 0}
+.faq details:last-child{border-bottom:1px solid var(--bd)}
+.faq summary{display:flex;justify-content:space-between;gap:20px;font:800 1.6rem/1.1 var(--d);text-transform:uppercase;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--red);font-size:1.8rem;line-height:1;transition:transform .3s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;max-width:56ch;color:var(--mu)}
 
+/* ===== 8. CTA ===== */
+.cta{position:relative;overflow:hidden;padding:clamp(80px,11vw,160px) var(--g);background:var(--red);color:#fff}
+.cta h2{max-width:11ch;font-size:clamp(3rem,8.4vw,9rem);line-height:.88}
+.cta__r{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:30px;margin-top:clamp(30px,4vw,56px)}
+.cta__r p{max-width:36ch;color:rgba(255,255,255,.88);font-size:17px}
+.cta__b{display:flex;flex-wrap:wrap;gap:12px}
 
-/* responsive */
 @media(max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);padding-top:96px}
-  .hero h1{font-size:clamp(4.6rem,22vw,9rem)}
-  .hero__arches{height:46svh;grid-template-columns:.8fr 1.2fr .9fr}
-  .hc-badge{left:auto;right:2%;top:-16%;bottom:auto;width:90px}
-  .about{grid-template-columns:minmax(0,1fr)}
+  .hero{padding-top:100px}
+  .hero__bg::after{background:linear-gradient(180deg,rgba(243,240,233,.95),rgba(243,240,233,.8) 55%,rgba(243,240,233,.5))}
+  .hero__stats{grid-template-columns:1fr 1fr}.hero__stats li{padding:14px 10px 14px 0}
+  .hc-badge{display:none}
+  .about,.story__head,.cu__h,.faq{grid-template-columns:minmax(0,1fr)}
   .about__fig{position:relative;top:0;width:min(78%,420px);margin:0 auto}
   .note{grid-template-columns:58px minmax(0,1fr);padding:18px}
   .ring{width:58px;height:58px;font-size:1.1rem}
@@ -204,14 +232,13 @@ body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-famil
   .cor{overflow:visible}.cor__track{flex-direction:column;width:auto}
   .panel{width:auto;min-height:0;grid-template-columns:minmax(0,1fr);padding-top:80px;padding-bottom:80px}
   .pt{order:1}.pv{order:2;height:auto;aspect-ratio:1.05}
-  .vit{grid-template-columns:1fr 1fr}
-  .cta__pulse{width:56vw;right:-8vw;top:20%;opacity:.5}
+  .det__grid{grid-template-columns:1fr 1fr;grid-auto-rows:180px}
+  .di:nth-child(n){grid-column:span 1;grid-row:auto}.di:nth-child(1){grid-column:span 2}
+  .dsk{display:none}
+  .cg{grid-template-columns:1fr 1fr}.flow{grid-template-columns:1fr 1fr;row-gap:30px}
 }
-@media(prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
-  .mon path{stroke-dashoffset:0}
-}
+@media(max-width:560px){.cg{grid-template-columns:1fr}.hero__stats strong{font-size:1.25rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body class="vs-page hc">
@@ -236,46 +263,37 @@ body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-famil
 <main>
 
 <!-- 1. HERO -->
-<section class="hero" id="hero" aria-label="V STEEL Healthcare">
-
-<div class="hero__txt">
-  <div class="brand"><b>V STEEL</b> Engineering &amp; Manufacturing</div>
-
-  <h1 id="hcTitle">
-    <span class="ln"><span>BUILT</span></span>
-    <span class="ln"><span>BEYOND</span></span>
-    <span class="ln"><span>STANDARD</span></span>
-  </h1>
-
-  <p class="hero__sub">PRECISION ENGINEERED. PURPOSEFULLY BUILT.</p>
-
-  <p class="hero__note">
-    <strong>Made to meet demanding standards</strong>
-    From robust steel furniture to tailored storage and fabrication, every solution is shaped around practical use, lasting strength and exacting detail.
-  </p>
-
-  <a class="hint" href="#about">
-    <i aria-hidden="true">&darr;</i>Explore
-  </a>
-</div>
-
-  <div class="hero__arches">
-    <div class="arch arch--a"><figure class="f" data-k="bed" data-alt="Hospital bed" data-pos="30% 60%"></figure></div>
-    <div class="arch arch--b" id="hcMain" data-cursor="V STEEL"><figure class="f" data-k="hero" data-alt="V STEEL hospital furniture installation" data-pos="50% 55%"></figure></div>
-    <div class="arch arch--c"><figure class="f" data-k="trolley" data-alt="Medical trolley" data-pos="70% 50%"></figure></div>
-    <div class="hc-badge" aria-hidden="true">
-      <svg viewBox="0 0 200 200"><defs><path id="hcRing" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#hcRing">ENGINEERING &#10022; V STEEL &#10022; FABRICATION &#10022;</textPath></text></svg>
-      <span>&#10010;</span>
-    </div>
+<section class="hero" id="hero" aria-label="V STEEL custom steel fabrication">
+  <div class="hero__bg" id="hcMain"><figure class="f" data-k="hero" data-alt="V STEEL fabricated furniture installation" data-pos="60% 50%"></figure></div>
+  <div class="hero__txt">
+    <div class="brand"><b>V STEEL</b> Engineering &amp; Manufacturing</div>
+    <h1 id="hcTitle"><span class="ln"><span>BUILT BEYOND</span></span><span class="ln"><span>STANDARD</span></span></h1>
+    <p class="hero__sub">PRECISION ENGINEERED. PURPOSEFULLY BUILT.</p>
+    <p class="hero__note">From robust steel furniture to tailored storage and fabrication, every solution is shaped around practical use, lasting strength and exacting detail.</p>
+    <div class="hero__btns"><a class="bt" href="./contact.html">Get a quote</a><a class="bt o" href="#about">Explore</a></div>
   </div>
+  <div class="hc-badge" aria-hidden="true">
+    <svg viewBox="0 0 200 200"><defs><path id="hcRing" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs><text><textPath href="#hcRing">ENGINEERING &#10022; V STEEL &#10022; FABRICATION &#10022;</textPath></text></svg>
+    <span>&#10010;</span>
+  </div>
+  <ul class="hero__stats">
+    <li><strong>Made to order</strong><span>Sized to your space</span></li>
+    <li><strong>In-house fabrication</strong><span>Cut, folded and welded</span></li>
+    <li><strong>Durable finishes</strong><span>Built for daily use</span></li>
+    <li><strong>On-site installation</strong><span>Checked against layout</span></li>
+  </ul>
 </section>
+
+<div class="tick" aria-hidden="true"><div id="tick"></div></div>
 
 <!-- 2. ABOUT -->
 <section class="about" id="about">
-  <figure class="f about__fig" data-k="intro" data-alt="Hospital furniture detail" data-pos="25% 50%" data-cursor="Look"></figure>
+  <figure class="f about__fig" data-k="intro" data-alt="Fabricated steel furniture detail" data-pos="25% 50%" data-cursor="Look"></figure>
   <div>
     <p class="lab"><span>[</span> V STEEL Manufacturing <span>]</span></p>
     <h2 class="split">Thoughtfully engineered products. Precision-built solutions. Performance that lasts.</h2>
+    <p class="about__p rv">We work from your brief to a finished installation. Each piece is drawn, fabricated and finished in-house, so what you approve is exactly what arrives.</p>
+    <ul class="chips rv"><li>Furniture</li><li>Workstations</li><li>Storage</li><li>Cabinets</li><li>Lockers</li><li>Trolleys</li></ul>
     <div class="notes">
       <div class="note"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/><circle class="dr" pathLength="1" cx="38" cy="38" r="34"/></svg>01</div><div><h3>Built for real-world use</h3><p>Practical designs developed around the people, processes and spaces they serve.</p></div></div>
       <div class="note"><div class="ring"><svg viewBox="0 0 76 76"><circle cx="38" cy="38" r="34"/><circle class="dr" pathLength="1" cx="38" cy="38" r="34"/></svg>02</div><div><h3>Purposeful functionality</h3><p>Every detail considers accessibility, efficient workflows and ease of everyday operation.</p></div></div>
@@ -286,22 +304,24 @@ body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-famil
 
 <!-- 3. STORY -->
 <section class="story" id="sketch" aria-labelledby="skt">
-  <p class="br"><span>[</span> Engineering &amp; Fabrication <span>]</span></p>
-  <h2 class="story__h" id="skt">Smart design. Strong materials. Reliable execution.</h2>
+  <div class="story__head">
+    <div><p class="br"><span>[</span> Engineering &amp; Fabrication <span>]</span></p><h2 class="story__h" id="skt">Smart design. Strong materials. Reliable execution.</h2></div>
+    <p class="story__p">Every project follows the same discipline: understand the use, draw it accurately, build it strong and finish it cleanly. Scroll through three of the things we build most.</p>
+  </div>
   <div class="story__grid">
     <div class="story__stick">
       <div class="story__frame">
-        <figure class="f sf on" data-k="sk1" data-alt="Hospital bed and patient furniture" data-pos="35% 60%"></figure>
-        <figure class="f sf" data-k="sk2" data-alt="Medical trolleys and equipment" data-pos="75% 50%"></figure>
+        <figure class="f sf on" data-k="sk1" data-alt="Steel furniture and workstations" data-pos="35% 60%"></figure>
+        <figure class="f sf" data-k="sk2" data-alt="Fabricated trolleys and equipment" data-pos="75% 50%"></figure>
         <figure class="f sf" data-k="sk3" data-alt="Industrial storage and cabinets" data-pos="20% 45%"></figure>
       </div>
     </div>
     <div class="story__steps">
-      <div class="step on"><span class="sn">01</span><h3>Steel furniture &amp; workstations</h3>
+      <div class="step on"><span class="sn">01</span><h3>Steel furniture &amp; workstations</h3><p>Frames and tops sized for how your team actually works, from single desks to full workstation rows.</p><ul class="chips"><li>Tubular frames</li><li>Sheet steel</li><li>Custom tops</li></ul>
         <svg viewBox="0 0 180 110" aria-hidden="true"><path class="dr" pathLength="1" d="M10 20V96M10 70H170V96M10 56H120a20 20 0 0 1 20 20M40 56V40q0-10 10-10h20q10 0 10 10v16"/></svg></div>
-      <div class="step"><span class="sn">02</span><h3>Fabrication built for function</h3>
+      <div class="step"><span class="sn">02</span><h3>Fabrication built for function</h3><p>Cutting, folding and welding done to drawing, then finished for long service on busy floors.</p><ul class="chips"><li>Assemblies</li><li>Trolleys</li><li>Brackets &amp; frames</li></ul>
         <svg viewBox="0 0 180 110" aria-hidden="true"><path class="dr" pathLength="1" d="M20 20H160M20 20V70H160V20M20 45H160M30 70v10M150 70v10"/><circle class="dr" pathLength="1" cx="36" cy="92" r="10"/><circle class="dr" pathLength="1" cx="144" cy="92" r="10"/></svg></div>
-      <div class="step"><span class="sn">03</span><h3>Storage made to fit your space</h3>
+      <div class="step"><span class="sn">03</span><h3>Storage made to fit your space</h3><p>Cabinets, shelving and lockers planned around your room, your stock and the way people reach for it.</p><ul class="chips"><li>Cabinets</li><li>Shelving</li><li>Lockers</li></ul>
         <svg viewBox="0 0 180 110" aria-hidden="true"><path class="dr" pathLength="1" d="M50 8H130V102H50ZM90 8V102M50 40H130M50 72H130M78 56v8M102 56v8"/></svg></div>
     </div>
   </div>
@@ -312,70 +332,90 @@ body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-famil
   <div class="cor__track">
     <article class="panel p1" id="beds">
       <span class="num" aria-hidden="true">01</span>
-      <div class="pt"><span class="no">01</span><h3><span class="ln"><span>Steel Furniture &amp;</span></span><span class="ln"><span>Workstations</span></span></h3><p>Robust furniture and functional workstations engineered for demanding workplaces and everyday reliability.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Hospital%20Beds%20%26%20Patient%20Furniture." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
-      <div class="pv"><figure class="f a" data-k="bed" data-alt="Hospital bed" data-pos="40% 55%" data-cursor="Explore"></figure><figure class="f b" data-k="chair" data-alt="Patient chair" data-pos="85% 70%"></figure></div>
+      <div class="pt"><span class="no">01</span><h3><span class="ln"><span>Steel Furniture &amp;</span></span><span class="ln"><span>Workstations</span></span></h3><p>Robust furniture and functional workstations engineered for demanding workplaces and everyday reliability.</p><ul class="pl"><li>Tubular and sheet-steel frames</li><li>Steel, laminate or custom tops</li><li>Cable-friendly layouts</li></ul><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Steel%20Furniture%20%26%20Workstations." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="bed" data-alt="Steel furniture installation" data-pos="40% 55%" data-cursor="Explore"></figure><figure class="f b" data-k="chair" data-alt="Furniture detail" data-pos="85% 70%"></figure></div>
     </article>
     <article class="panel p2" id="trolleys">
       <span class="num" aria-hidden="true">02</span>
-      <div class="pt"><span class="no">02</span><h3><span class="ln"><span>Custom Metal</span></span><span class="ln"><span>Fabrication &amp;</span></span><span class="ln"><span>Assemblies</span></span></h3><p>Made-to-spec components and fabricated assemblies designed for strength, accuracy and consistent performance.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Medical%20Trolleys%20%26%20Mobility%20Equipment." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
-      <div class="pv"><figure class="f a" data-k="trolley" data-alt="Medical trolley" data-pos="70% 50%" data-cursor="Explore"></figure><figure class="f b" data-k="equip" data-alt="Medical equipment" data-pos="50% 25%"></figure></div>
+      <div class="pt"><span class="no">02</span><h3><span class="ln"><span>Custom Metal</span></span><span class="ln"><span>Fabrication &amp;</span></span><span class="ln"><span>Assemblies</span></span></h3><p>Made-to-spec components and fabricated assemblies designed for strength, accuracy and consistent performance.</p><ul class="pl"><li>Cutting, folding and welding</li><li>Built to your drawings</li><li>Painted or powder-coated finish</li></ul><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Custom%20Metal%20Fabrication." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="trolley" data-alt="Fabricated trolley" data-pos="70% 50%" data-cursor="Explore"></figure><figure class="f b" data-k="equip" data-alt="Fabricated equipment" data-pos="50% 25%"></figure></div>
     </article>
     <article class="panel p3" id="storage">
       <span class="num" aria-hidden="true">03</span>
-      <div class="pt"><span class="no">03</span><h3><span class="ln"><span>Industrial</span></span><span class="ln"><span>Storage &amp;</span></span><span class="ln"><span>Cabinets</span></span></h3><p>Smart storage systems and durable cabinets that keep tools, materials and essentials organised and accessible.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Industrial%20Storage%20%26%20Cabinets." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
-      <div class="pv"><figure class="f a" data-k="cabinet" data-alt="Hospital cabinet" data-pos="20% 45%" data-cursor="Explore"></figure><figure class="f b" data-k="storage" data-alt="Industrial storage" data-pos="60% 85%"></figure></div>
+      <div class="pt"><span class="no">03</span><h3><span class="ln"><span>Industrial</span></span><span class="ln"><span>Storage &amp;</span></span><span class="ln"><span>Cabinets</span></span></h3><p>Smart storage systems and durable cabinets that keep tools, materials and essentials organised and accessible.</p><ul class="pl"><li>Shelving, almirahs and lockers</li><li>Adjustable shelves and secure locks</li><li>Sized to your room</li></ul><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Industrial%20Storage%20%26%20Cabinets." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="cabinet" data-alt="Steel cabinets" data-pos="20% 45%" data-cursor="Explore"></figure><figure class="f b" data-k="storage" data-alt="Industrial storage" data-pos="60% 85%"></figure></div>
     </article>
     <article class="panel p4" id="custom">
       <span class="num" aria-hidden="true">04</span>
-      <div class="pt"><span class="no">04</span><h3><span class="ln"><span>Custom</span></span><span class="ln"><span>Made-to-Order</span></span><span class="ln"><span>Solutions</span></span></h3><p>From a single component to a complete installation, each solution is tailored to your dimensions, specifications and application.</p><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Custom%20Medical%20Furniture." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
-      <div class="pv"><figure class="f a" data-k="custom" data-alt="Custom medical furniture" data-pos="90% 40%" data-cursor="Explore"></figure><figure class="f b" data-k="ward" data-alt="Ward furniture" data-pos="10% 50%"></figure></div>
+      <div class="pt"><span class="no">04</span><h3><span class="ln"><span>Custom</span></span><span class="ln"><span>Made-to-Order</span></span><span class="ln"><span>Solutions</span></span></h3><p>From a single component to a complete installation, each solution is tailored to your dimensions, specifications and application.</p><ul class="pl"><li>Your dimensions and gauges</li><li>Choice of colours and finishes</li><li>Supplied and installed</li></ul><a class="lk" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20to%20enquire%20about%20Custom%20Steel%20Solutions." target="_blank" rel="noopener">Enquire on WhatsApp <span aria-hidden="true">&rarr;</span></a></div>
+      <div class="pv"><figure class="f a" data-k="custom" data-alt="Custom steel solution" data-pos="90% 40%" data-cursor="Explore"></figure><figure class="f b" data-k="ward" data-alt="Installed furniture" data-pos="10% 50%"></figure></div>
     </article>
   </div>
   <div class="cor__dots" aria-hidden="true"><span class="on">1</span><span>2</span><span>3</span><span>4</span></div>
 </section>
 
-<!-- 5. DETAILS -->
+<!-- 5. GALLERY -->
 <section class="det" id="gallery" aria-labelledby="dt">
-  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="wob"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter></defs></svg>
-  <svg class="dsk dsk-l" viewBox="0 0 260 280" aria-hidden="true">
-    <path class="dr" pathLength="1" d="M14 30 L12 250"/><path class="dr" pathLength="1" d="M19 28 L16 254"/>
-    <path class="dr" pathLength="1" d="M22 252 L108 186"/><path class="dr" pathLength="1" d="M58 58 L104 118"/>
-    <path class="dr" pathLength="1" d="M120 104 V186 H176 V104 Z"/><path class="dr" pathLength="1" d="M124 108 V182"/>
-    <path class="dr" pathLength="1" d="M176 104 L214 70"/><path class="dr" pathLength="1" d="M176 186 L242 250"/>
-    <path class="dr" pathLength="1" d="M214 40 V226"/><path class="dr" pathLength="1" d="M221 38 L220 230"/>
-    <path class="dr" pathLength="1" d="M46 208 L112 192 V168 L46 184 Z"/><path class="dr" pathLength="1" d="M46 184 V152 L54 150 V186"/>
-    <path class="dr" pathLength="1" d="M112 168 L120 165 V190"/><path class="dr" pathLength="1" d="M54 192 L108 179 M54 197 L108 184 M54 202 L108 189"/>
-    <path class="dr" pathLength="1" d="M150 62 V138 M140 64 H160 M144 138 H158"/>
-  </svg>
-  <svg class="dsk dsk-r" viewBox="0 0 280 200" aria-hidden="true">
-    <path class="dr" pathLength="1" d="M82 12 H132 V78 H80 Z"/><path class="dr" pathLength="1" d="M85 16 H135 V80"/>
-    <path class="dr" pathLength="1" d="M10 80 H82 M10 80 V106 H150 V80 H134"/><path class="dr" pathLength="1" d="M12 84 V110 H152"/>
-    <path class="dr" pathLength="1" d="M150 60 L206 38 V74 L150 92 Z"/><path class="dr" pathLength="1" d="M152 64 L204 44 M206 74 V104 H250 V76 H206"/>
-    <path class="dr" pathLength="1" d="M84 106 V160 L206 90 M90 166 L214 108"/><path class="dr" pathLength="1" d="M88 120 H200 M88 134 H178"/>
-    <path class="dr" pathLength="1" d="M108 20 V130 M180 52 V100 M22 120 H84"/>
-  </svg>
+  <svg class="dsk dsk-l" viewBox="0 0 260 280" aria-hidden="true"><path class="dr" pathLength="1" d="M14 30 L12 250M22 252 L108 186M120 104 V186 H176 V104 Z M176 104 L214 70M176 186 L242 250M214 40 V226M46 208 L112 192 V168 L46 184 Z"/></svg>
+  <svg class="dsk dsk-r" viewBox="0 0 280 200" aria-hidden="true"><path class="dr" pathLength="1" d="M82 12 H132 V78 H80 Z M10 80 H82 M10 80 V106 H150 V80 H134 M150 60 L206 38 V74 L150 92 Z M206 74 V104 H250 V76 H206 M84 106 V160 L206 90"/></svg>
   <div class="det__t">
     <p class="br"><span>[</span> Craftsmanship <span>]</span></p>
     <h2 id="dt">Precision,<br>in every detail.</h2>
     <p class="det__p">From material selection and clean joins to accurate finishes, every detail contributes to strength, function and a refined final product.</p>
   </div>
-  <div class="det__imgs">
-    <figure class="di"><div class="f" data-k="bed" data-alt="Hospital bed" data-pos="20% 60%"></div><figcaption class="dc"><span>01 / 09</span><strong>Hospital bed</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="chair" data-alt="Patient chair" data-pos="85% 65%"></div><figcaption class="dc"><span>02 / 09</span><strong>Patient chair</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="trolley" data-alt="Medical trolley" data-pos="75% 45%"></div><figcaption class="dc"><span>03 / 09</span><strong>Medical trolley</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="hero" data-alt="Hospital furniture" data-pos="50% 55%"></div><figcaption class="dc"><span>04 / 09</span><strong>Hospital furniture</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="cabinet" data-alt="Hospital cabinet" data-pos="12% 40%"></div><figcaption class="dc"><span>05 / 09</span><strong>Hospital cabinet</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="storage" data-alt="Industrial storage" data-pos="60% 70%"></div><figcaption class="dc"><span>06 / 09</span><strong>Industrial storage</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="equip" data-alt="Medical equipment" data-pos="50% 25%"></div><figcaption class="dc"><span>07 / 09</span><strong>Medical equipment</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="ward" data-alt="Hospital ward furniture detail" data-pos="50% 50%"></div><figcaption class="dc"><span>08 / 09</span><strong>Hospital ward furniture detail</strong></figcaption></figure>
-    <figure class="di"><div class="f" data-k="custom" data-alt="Custom healthcare furniture detail" data-pos="50% 50%"></div><figcaption class="dc"><span>09 / 09</span><strong>Custom healthcare furniture detail</strong></figcaption></figure>
+  <div class="det__grid">
+    <figure class="di rv"><div class="f" data-k="bed" data-alt="Steel furniture installation" data-pos="20% 60%"></div><figcaption class="dc"><span>01 / 08</span><strong>Furniture installations</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="chair" data-alt="Furniture detail" data-pos="85% 65%"></div><figcaption class="dc"><span>02 / 08</span><strong>Clean joins</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="trolley" data-alt="Fabricated trolley" data-pos="75% 45%"></div><figcaption class="dc"><span>03 / 08</span><strong>Trolleys</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="hero" data-alt="Installed steel furniture" data-pos="50% 55%"></div><figcaption class="dc"><span>04 / 08</span><strong>Complete fit-outs</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="cabinet" data-alt="Steel cabinets" data-pos="12% 40%"></div><figcaption class="dc"><span>05 / 08</span><strong>Cabinets</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="storage" data-alt="Industrial storage" data-pos="60% 70%"></div><figcaption class="dc"><span>06 / 08</span><strong>Industrial storage</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="equip" data-alt="Fabricated equipment" data-pos="50% 25%"></div><figcaption class="dc"><span>07 / 08</span><strong>Fabricated equipment</strong></figcaption></figure>
+    <figure class="di rv"><div class="f" data-k="ward" data-alt="Installed furniture detail" data-pos="50% 50%"></div><figcaption class="dc"><span>08 / 08</span><strong>Finished detail</strong></figcaption></figure>
   </div>
 </section>
 
-<!-- 6. QUALITY -->
+<!-- 6. CUSTOMISE -->
+<section class="cu" id="customise" aria-labelledby="cu-t">
+  <div class="cu__h">
+    <div><p class="lab"><span>[</span> Made to order <span>]</span></p><h2 id="cu-t">Tell us the brief. We shape the steel.</h2></div>
+    <p>Share a drawing, a rough sketch or just the size of the room. These are the things we tailor on every order.</p>
+  </div>
+  <div class="cg">
+    <div class="cc rv"><i>01</i><h3>Dimensions</h3><p>Height, width, depth and layout set to your space instead of a catalogue size.</p></div>
+    <div class="cc rv"><i>02</i><h3>Steel &amp; gauge</h3><p>Material and thickness chosen for the load, the environment and the budget.</p></div>
+    <div class="cc rv"><i>03</i><h3>Finish &amp; colour</h3><p>Coatings and colours that match your workspace and stand up to daily wear.</p></div>
+    <div class="cc rv"><i>04</i><h3>Locks &amp; hardware</h3><p>Handles, hinges, locks and castors suited to how each piece is used.</p></div>
+    <div class="cc rv"><i>05</i><h3>Internal layout</h3><p>Shelves, drawers and partitions arranged around what you actually store.</p></div>
+    <div class="cc rv"><i>06</i><h3>Delivery &amp; install</h3><p>Transport and on-site installation, checked against the approved layout.</p></div>
+  </div>
+  <div class="flow">
+    <div class="rv"><b>Enquiry</b><p>Tell us what you need to build or store.</p></div>
+    <div class="rv"><b>Drawings</b><p>We prepare dimensions, materials and finishes for approval.</p></div>
+    <div class="rv"><b>Fabrication</b><p>Cut, folded, welded and finished in our factory.</p></div>
+    <div class="rv"><b>Installation</b><p>Delivered and fitted on site.</p></div>
+  </div>
+</section>
 
+<!-- 7. FAQ -->
+<section class="faq" aria-labelledby="faq-t">
+  <div><p class="lab"><span>[</span> Good to know <span>]</span></p><h2 id="faq-t">Common questions</h2></div>
+  <div>
+    <details open><summary>Can you build to our own drawings?</summary><p>Yes. Send drawings, sketches or just dimensions and photos, and we will prepare approval drawings before fabrication starts.</p></details>
+    <details><summary>Do you make a single piece or only bulk orders?</summary><p>Both. We build one-off pieces as well as full installations with many units.</p></details>
+    <details><summary>Can finishes and colours be matched?</summary><p>Tell us the colour or finish you need and we will confirm what is possible for your application.</p></details>
+    <details><summary>Do you install on site?</summary><p>Yes. We deliver and install, then check every piece against the approved layout.</p></details>
+  </div>
+</section>
 
-<!-- 7. CTA -->
+<!-- 8. CTA -->
+<section class="cta" id="cta" aria-labelledby="cta-t">
+  <h2 id="cta-t">Let's build what you need.</h2>
+  <div class="cta__r">
+    <p>Share your requirement and our team will come back with a clear plan and quote.</p>
+    <div class="cta__b"><a class="bt w2" href="./contact.html">Get a quote</a><a class="bt o2" href="https://wa.me/918387997777?text=Hi%20V%20STEEL%2C%20I%27d%20like%20a%20quote%20for%20a%20custom%20steel%20project." target="_blank" rel="noopener">WhatsApp us</a></div>
+  </div>
+</section>
 
 </main>
 <div id="footer-placeholder"></div>
@@ -383,11 +423,10 @@ body.hc{margin:0;overflow-x:clip;background:var(--iv);color:var(--ch);font-famil
 <script>
 (() => {
 /* ===== IMAGES =====
- EXPLICIT: exact paths of your hospital photos (highest priority), e.g. ['./assets/images/ward-bed.jpg','./assets/images/trolley.png']
- If left empty, the page auto-finds ./assets/images/hospital1 ... hospital30 (png / webp / jpg) and spreads them over every slot.
+ EXPLICIT: exact paths of your photos (highest priority). If empty, the page auto-finds ./assets/images/hospital1 ... hospital30 (png / webp / jpg).
  MAP (optional): force one slot, e.g. {hero:'./assets/images/xyz.jpg'} */
-const EXPLICIT=[]; // Add exact image paths here if your filenames are different.
-const MAP={};      // Optional: {bed:'./assets/images/bed.jpg', trolley:'./assets/images/trolley.jpg'}
+const EXPLICIT=[];
+const MAP={};
 const D='./assets/images/';
 
 const root=document.documentElement;
@@ -395,7 +434,6 @@ const $=(s,c=document)=>c.querySelector(s);
 const $$=(s,c=document)=>[...c.querySelectorAll(s)];
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
-const clamp=n=>Math.max(0,Math.min(1,n));
 
 const probe=u=>new Promise(r=>{const i=new Image();i.onload=()=>r(u);i.onerror=()=>r(null);i.src=u});
 const cands=[...EXPLICIT];
@@ -427,7 +465,6 @@ function split(el,mode,label){
 
 function boot(pool){
   if(!pool.length)console.warn('V STEEL: No matching photos found in ./assets/images/. Add exact paths to EXPLICIT.');
-  /* assign images */
   let refreshT;
   const refresh=()=>{clearTimeout(refreshT);refreshT=setTimeout(()=>window.ScrollTrigger&&window.ScrollTrigger.refresh(),150)};
   const srcOf=(f,idx)=>MAP[f.dataset.k]||(pool.length?pool[idx%pool.length]:null);
@@ -436,19 +473,22 @@ function boot(pool){
     const src=srcOf(f,idx);
     if(!src){f.classList.add('miss');return}
     const i=new Image();
-    i.alt=f.dataset.alt||'V STEEL healthcare furniture';
+    i.alt=f.dataset.alt||'V STEEL steel furniture';
     i.decoding='async';
     if(f.dataset.pos)i.style.objectPosition=f.dataset.pos;
     i.onload=()=>{i.classList.add('ok');refresh()};
     i.onerror=()=>f.classList.add('miss');
     i.src=src;f.prepend(i);
   });
-  const heroSrc=srcOf($('#hcMain [data-k]'),slots.indexOf($('#hcMain [data-k]')));
+  const heroFig=$('#hcMain [data-k]');
+  const heroSrc=srcOf(heroFig,slots.indexOf(heroFig));
 
-  /* scrub-read headline words */
+  /* ticker */
+  const T=['Cabinets','Lockers','Workbenches','Trolleys','Storage systems','Custom fabrication','Steel furniture'];
+  $('#tick').innerHTML=T.concat(T).map(t=>`<span>${t}</span>`).join('');
+
   $$('.split').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="w">${w}</span>`).join(' ')});
 
-  /* progress bar + scroll state */
   const bar=$('#hcProgress');let tick=false;
   const frame=()=>{tick=false;const m=root.scrollHeight-innerHeight;bar.style.transform=`scaleX(${m>0?scrollY/m:0})`};
   addEventListener('scroll',()=>{if(!tick){tick=true;requestAnimationFrame(frame)}},{passive:true});frame();
@@ -473,7 +513,7 @@ function boot(pool){
     (function loop(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;requestAnimationFrame(loop)})();
     document.addEventListener('mouseover',e=>{const t=e.target.closest&&e.target.closest('[data-cursor]');if(t){lab.textContent=t.dataset.cursor;c.classList.add('on')}else c.classList.remove('on')});
     $$('.bt,.lk').forEach(b=>{
-      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.22}px,${(e.clientY-r.top-r.height/2)*.3}px)`});
+      b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.2}px,${(e.clientY-r.top-r.height/2)*.28}px)`});
       b.addEventListener('mouseleave',()=>{b.style.transform=''});
     });
   }
@@ -496,22 +536,17 @@ function boot(pool){
     $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(t&&a.getAttribute('href').length>1){e.preventDefault();lenis.scrollTo(t,{offset:-10,duration:1.4})}}));
   }
 
-  /* hero: letter-by-letter title + arch windows rise */
-  const h1=$('#hcTitle');
-  const chars=[];
+  /* hero entrance */
+  const h1=$('#hcTitle'),chars=[];
   if(hasIntro){h1.setAttribute('aria-label',h1.textContent.replace(/\s+/g,' ').trim());$$('.ln>span',h1).forEach(s=>chars.push(...split(s,'chars',false)))}
-  const heroOther=$$('.brand,.hero__sub,.hero__note,.hint');
+  const heroOther=$$('.brand,.hero__sub,.hero__note,.hero__btns,.hero__stats li');
   const heroIn=(tl,at)=>{
     const later=d=>typeof at==='number'?at+d:`${at}+=${d}`;
-    if(chars.length)tl.fromTo(chars,{yPercent:118},{yPercent:0,duration:1.15,ease:'power4.out',stagger:.045},at);
-    tl.fromTo(heroOther,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.1,clearProps:'transform'},later(.3));
-    tl.fromTo('.arch--a .f,.arch--c .f',{yPercent:100},{yPercent:0,duration:1.3,ease:'expo.out',stagger:.15},later(.2));
+    if(chars.length)tl.fromTo(chars,{yPercent:118},{yPercent:0,duration:1.15,ease:'power4.out',stagger:.04},at);
+    tl.fromTo(heroOther,{autoAlpha:0,y:24},{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.08,clearProps:'transform'},later(.3));
     tl.fromTo('.hc-badge',{scale:0,rotation:-200,autoAlpha:0},{scale:1,rotation:0,autoAlpha:1,duration:1.2,ease:'back.out(1.5)',clearProps:'transform'},later(.8));
   };
-
-  /* hero parallax */
-  gsap.to('.arch--a',{y:-60,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.arch--c',{y:-130,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
+  gsap.to('.hero__bg .f',{yPercent:12,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
   gsap.to('.hero__txt',{y:-50,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
 
   /* about */
@@ -520,12 +555,10 @@ function boot(pool){
   $$('.ring .dr').forEach(c=>gsap.fromTo(c,{strokeDashoffset:1,strokeDasharray:1},{strokeDashoffset:0,ease:'none',scrollTrigger:{trigger:c,start:'top 90%',end:'top 45%',scrub:true}}));
   gsap.fromTo('.about__fig',{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.4,ease:'power4.inOut',clearProps:'clipPath',scrollTrigger:{trigger:'.about',start:'top 70%'}});
 
-  /* line-mask headings */
-  const masks=(sel,start)=>$$(sel).forEach(b=>gsap.from($$('.ln>span',b),{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:b,start:start||'top 82%'}}));
-  masks('.q>h2');masks('.cta h2');
   gsap.from(split($('.story__h'),'words'),{yPercent:118,duration:1.1,stagger:.08,ease:'power4.out',scrollTrigger:{trigger:'.story__h',start:'top 85%'}});
+  gsap.from(split($('.cta h2'),'words'),{yPercent:118,duration:1.1,stagger:.08,ease:'power4.out',scrollTrigger:{trigger:'.cta h2',start:'top 85%'}});
 
-  /* corridor: pinned horizontal on desktop, vertical on mobile */
+  /* corridor */
   const mm=gsap.matchMedia();
   mm.add('(min-width:901px)',()=>{
     const cor=$('.cor'),track=$('.cor__track'),dots=$$('.cor__dots span');
@@ -537,55 +570,29 @@ function boot(pool){
       gsap.fromTo($('.pv .a',p),{x:70},{x:-70,ease:'none',scrollTrigger:{trigger:p,containerAnimation:mv,start:'left right',end:'right left',scrub:true}});
       gsap.fromTo($('.pv .b',p),{x:-110},{x:110,ease:'none',scrollTrigger:{trigger:p,containerAnimation:mv,start:'left right',end:'right left',scrub:true}});
       gsap.from($$('.ln>span',p),{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:p,containerAnimation:mv,start:'left 70%',toggleActions:'play none none none'}});
-      gsap.from($$('.no,.pt p,.lk',p),{autoAlpha:0,y:24,duration:.8,stagger:.1,delay:.3,scrollTrigger:{trigger:p,containerAnimation:mv,start:'left 70%',toggleActions:'play none none none'}});
+      gsap.from($$('.no,.pt p,.pl li,.lk',p),{autoAlpha:0,y:24,duration:.8,stagger:.08,delay:.3,scrollTrigger:{trigger:p,containerAnimation:mv,start:'left 70%',toggleActions:'play none none none'}});
     });
     return()=>cor.classList.remove('is-pin');
   });
   mm.add('(max-width:900px)',()=>{
     $$('.panel').forEach(p=>{
       gsap.from($$('.ln>span',p),{yPercent:110,duration:1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:p,start:'top 78%'}});
-      gsap.from($$('.no,.pt p,.lk,.pv',p),{autoAlpha:0,y:30,duration:.8,stagger:.1,delay:.2,scrollTrigger:{trigger:p,start:'top 78%'}});
+      gsap.from($$('.no,.pt p,.pl li,.lk,.pv',p),{autoAlpha:0,y:30,duration:.8,stagger:.08,delay:.2,scrollTrigger:{trigger:p,start:'top 78%'}});
     });
   });
 
-  /* quality, CTA */
-  /* details: sketches draw in, then every photo grows from the bottom-right corner */
-  const det=$('.det');
-  if(det){
-    gsap.fromTo($$('.dsk .dr',det),{strokeDashoffset:1},{strokeDashoffset:0,duration:2.8,stagger:.06,ease:'power1.inOut',scrollTrigger:{trigger:det,start:'top 75%',once:true}});
-    gsap.from('.det__t>*',{autoAlpha:0,y:30,duration:1.1,stagger:.12,scrollTrigger:{trigger:det,start:'top 70%',once:true}});
-    const buildDet=c=>{
-      det.classList.add('is-pin');
-      const layers=$$('.di',det),n=layers.length,full='inset(0vh 0vw 0vh 0vw round 0px)';
-      gsap.set(layers,{clipPath:`inset(${c} round 6px)`,autoAlpha:0});
-      gsap.set($$('.dc',det),{autoAlpha:0,y:24});
-      gsap.set(layers[0],{autoAlpha:1});
-      const tl=gsap.timeline({defaults:{ease:'none'},scrollTrigger:{trigger:det,start:'top top',end:`+=${n*85}%`,pin:true,scrub:1,anticipatePin:1,invalidateOnRefresh:true}});
-      tl.to('.det__t',{autoAlpha:0,y:-40,scale:.96,duration:1.1},.4)
-        .to('.dsk-l',{x:-50,autoAlpha:0,duration:1.1},.4)
-        .to('.dsk-r',{x:50,autoAlpha:0,duration:1.1},.4);
-      layers.forEach((l,i)=>{
-        const t=i*1.5,im=$('.f img',l);
-        if(i>0)tl.set(l,{autoAlpha:1},t);
-        tl.to(l,{clipPath:full,duration:1.2,ease:'power2.inOut'},t);
-        if(im)tl.fromTo(im,{scale:1.14},{scale:1,duration:1.2},t);
-        tl.to($('.dc',l),{autoAlpha:1,y:0,duration:.5},t+.8);
-      });
-      tl.to({},{duration:.8});
-      return()=>det.classList.remove('is-pin');
-    };
-    mm.add('(min-width:901px)',()=>buildDet('70vh 4vw 6vh 74vw'));
-    mm.add('(max-width:900px)',()=>buildDet('66vh 5vw 6vh 50vw'));
-  }
+  /* gallery sketches draw in + generic reveals */
+  gsap.fromTo($$('.dsk .dr'),{strokeDashoffset:1},{strokeDashoffset:0,duration:2.8,stagger:.1,ease:'power1.inOut',scrollTrigger:{trigger:'.det',start:'top 75%',once:true}});
+  gsap.from('.det__t>*',{autoAlpha:0,y:30,duration:1.1,stagger:.12,scrollTrigger:{trigger:'.det',start:'top 70%',once:true}});
+  gsap.set('.rv',{autoAlpha:0,y:40});
+  ScrollTrigger.batch('.rv',{start:'top 90%',once:true,onEnter:b=>gsap.to(b,{autoAlpha:1,y:0,duration:.9,ease:'power3.out',stagger:.1,overwrite:true})});
+  gsap.from('.faq details',{autoAlpha:0,y:24,duration:.8,stagger:.1,scrollTrigger:{trigger:'.faq',start:'top 80%'}});
 
-  gsap.fromTo('.mon',{autoAlpha:0,y:50},{autoAlpha:1,y:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.mon',start:'top 88%'}});
-  gsap.from('.vit>div',{autoAlpha:0,y:30,stagger:.12,duration:.8,scrollTrigger:{trigger:'.vit',start:'top 88%'}});
-  gsap.from('.ca .bt',{autoAlpha:0,y:30,stagger:.12,duration:.8,scrollTrigger:{trigger:'.ca',start:'top 92%'}});
   addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
   document.fonts&&document.fonts.ready.then(()=>ScrollTrigger.refresh());
   document.addEventListener('vs:components-loaded',()=>ScrollTrigger.refresh(),{once:true});
 
-  /* ===== intro: strip folds in, centre photo fills the screen, then drops into the middle arch ===== */
+  /* ===== intro: strip folds in, centre photo fills the screen, then fades into the hero photo ===== */
   if(!hasIntro){heroIn(gsap.timeline(),.1);return}
   const intro=$('#hc-intro'),islots=$$('.hci-slot',intro),cs=$('.hci-slot.c',intro),th=$('.hci-th',cs);
   const others=islots.filter(s=>s!==cs),title=$('.hci-title',intro),tchars=[];
@@ -597,7 +604,6 @@ function boot(pool){
   $$(':scope > span',title).forEach(s=>tchars.push(...split(s,'chars',false)));
   const nav=$('#navbar-placeholder');gsap.set(nav,{autoAlpha:0});
   const vw=()=>root.clientWidth,vh=()=>root.clientHeight;
-  const archInset=()=>{const r=$('#hcMain').getBoundingClientRect(),rad=Math.min(r.width,r.height)/2;return `inset(${r.top}px ${vw()-r.right}px ${vh()-r.bottom}px ${r.left}px round ${rad}px ${rad}px 0px 0px)`};
   const finish=()=>{cleanupIntro();gsap.set(nav,{clearProps:'opacity,visibility'});lenis&&lenis.start();ScrollTrigger.refresh()};
   const img=$('img',th);
   Promise.race([Promise.all($$('img',intro).map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve())),new Promise(r=>setTimeout(r,3500))]).then(()=>{
@@ -612,14 +618,12 @@ function boot(pool){
     tl.to(tchars,{yPercent:-120,duration:.8,ease:'power3.in',stagger:.02},'expand-=.15');
     tl.add(()=>{const r=th.getBoundingClientRect();gsap.set(th,{position:'fixed',top:r.top,left:r.left,width:r.width,height:r.height,right:'auto',bottom:'auto',zIndex:10,borderRadius:0})},'expand');
     tl.fromTo(th,{top:c.top,left:c.left,width:c.width,height:c.height},{top:0,left:0,width:()=>vw(),height:()=>vh(),duration:1.7,ease:'expo.inOut',immediateRender:false},'expand');
-    tl.fromTo(img,{scale:1},{scale:1.22,duration:1.7,ease:'expo.inOut',immediateRender:false},'expand');
+    tl.fromTo(img,{scale:1},{scale:1.1,duration:1.7,ease:'expo.inOut',immediateRender:false},'expand');
     tl.addLabel('full','expand+=1.7');
     tl.add(()=>{intro.style.background='transparent'},'full');
-    tl.to(nav,{autoAlpha:1,duration:.9,ease:'power2.out'},'full+=.45');
-    tl.fromTo(th,{clipPath:'inset(0px 0px 0px 0px round 0px 0px 0px 0px)'},{clipPath:()=>archInset(),duration:1.4,ease:'expo.inOut',immediateRender:false},'full+=.3');
-    tl.to(img,{scale:1.02,duration:1.4,ease:'expo.inOut'},'full+=.3');
-    heroIn(tl,'full+=.6');
-    tl.to(th,{autoAlpha:0,duration:.6,ease:'power1.inOut'},'full+=1.7');
+    tl.to(nav,{autoAlpha:1,duration:.9,ease:'power2.out'},'full+=.3');
+    heroIn(tl,'full+=.2');
+    tl.to(th,{autoAlpha:0,duration:1,ease:'power1.inOut'},'full+=.3');
   });
 }
 })();

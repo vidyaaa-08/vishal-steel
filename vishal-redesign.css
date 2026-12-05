@@ -99,6 +99,51 @@
   --sr-steel: var(--grey);
 }
 
+.vs-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 100001;
+  width: 100%;
+  height: 30px;
+  color: var(--red, #B51220);
+  pointer-events: none;
+}
+
+.vs-scroll-progress__fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.vs-scroll-progress__icon {
+  position: absolute;
+  top: 5px;
+  left: 0;
+  width: 38px;
+  height: 24px;
+  overflow: visible;
+  fill: none;
+  stroke: currentColor;
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.75;
+  will-change: transform;
+}
+
+.vs-scroll-progress__icon--fixed {
+  position: fixed;
+  z-index: 100001;
+  color: var(--red, #B51220);
+}
+
 html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   overflow-x: clip;
@@ -529,4 +574,122 @@ body.ct-page #navbar-placeholder .vs-brand__image {
     animation-iteration-count: 1 !important;
     transition-duration: .01ms !important;
   }
+}
+
+/* Responsive safeguards shared by all pages using the include loader. */
+html,
+body {
+  max-width: 100%;
+}
+
+html {
+  overflow-x: clip;
+}
+
+body :is(img, video, iframe, embed, object, svg) {
+  max-width: 100%;
+}
+
+body main :is(form, input, select, textarea, button) {
+  max-width: 100%;
+}
+
+body main :is(input, select, textarea) {
+  min-width: 0;
+}
+
+body main :is(table) {
+  max-width: 100%;
+}
+
+body main :is(pre, code) {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 1080px) {
+  .vs-footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 900px) {
+  body main :is([class*="grid"], [class*="row"], [class*="columns"]) {
+    min-width: 0;
+  }
+
+  body main :is([class*="grid"], [class*="row"], [class*="columns"]) > * {
+    min-width: 0;
+  }
+
+  body main :is(p, li, dt, dd) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 820px) {
+  #navbar-placeholder .vs-header__inner {
+    width: calc(100% - 40px);
+  }
+
+  body main :is(.shell, .page-width, .page-container, .container, .sr-shell) {
+    width: calc(100% - 40px);
+  }
+}
+
+@media (max-width: 520px) {
+  #navbar-placeholder .vs-header__inner {
+    width: calc(100% - 32px);
+  }
+
+  body main :is(.shell, .page-width, .page-container, .container, .sr-shell) {
+    width: calc(100% - 32px);
+  }
+
+  .vs-footer-main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body main :is(form, input, select, textarea, button) {
+    max-width: 100%;
+  }
+}
+
+.vs-image-explore {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1300;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #B51220;
+  box-shadow: 0 10px 26px rgba(32, 33, 36, .24);
+  color: #fff;
+  font: 700 12px/1 "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 0;
+  transform: translate(-50%, -50%);
+  scale: .72;
+  will-change: translate, scale, opacity;
+  transition: opacity .22s ease, scale .34s cubic-bezier(.2, .8, .1, 1),
+    visibility 0s linear .34s;
+}
+
+.vs-image-explore.is-visible {
+  opacity: 1;
+  visibility: visible;
+  scale: 1;
+  transition-delay: 0s;
+}
+
+@media (hover: none), (pointer: coarse) {
+  .vs-image-explore { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vs-image-explore { transition: none; }
 }

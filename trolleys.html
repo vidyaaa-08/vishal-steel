@@ -8,26 +8,19 @@
 <title>Steel Trolleys | V STEEL</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <script src="./chatbot.js" defer></script>
 <script src="./includes.js" defer></script>
 <style>
-:root{
-  --primary-red:#B51220;--dark-red:#8F0D18;
-  --cream:#F3EEE8;--taupe:#D8CFC5;--charcoal:#202124;
-  --text-dark:#202124;--text-light:#F3EEE8;--text-muted:#5A554F;
-  --border-color:#D8CFC5;--button-bg:#B51220;--button-hover:#8F0D18;
-  --head:"Archivo",Arial,sans-serif;--body:"Inter",Arial,sans-serif;
-  --ease:cubic-bezier(.22,.7,.2,1);
-}
+:root{--primary-red:#B51220;--dark-red:#8F0D18;--cream:#F3EEE8;--taupe:#D8CFC5;--charcoal:#202124;--text-dark:#202124;--text-muted:#5A554F;--border-color:#D8CFC5;--head:"Archivo",Arial,sans-serif;--body:"Inter",Arial,sans-serif;--ease:cubic-bezier(.22,.7,.2,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 .tp{overflow:clip}
 .tp img{display:block;max-width:100%}
 .tp h1,.tp h2,.tp h3,.tp p{margin:0}
-.tp h1,.tp h2,.tp h3{font-family:var(--head);font-weight:600;letter-spacing:-.025em;line-height:1.1;text-transform:none}
-.tp h2{font-size:clamp(32px,3.8vw,54px)}
+.tp h1,.tp h2,.tp h3{font-family:var(--head);font-weight:700;letter-spacing:-.03em;line-height:1.08;text-transform:none}
+.tp h2{font-size:clamp(32px,4vw,56px)}
 .tp h3{font-size:22px}
 .tp p{font-size:16px;line-height:1.75}
 :where(.tp button,.tp input,.tp textarea){font:inherit;color:inherit}
@@ -37,9 +30,13 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 .tp-sec{padding:112px 0}
 .tp-head{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:end;margin-bottom:56px}
 .tp-head p{color:var(--text-muted);max-width:440px;justify-self:end}
+.tp-ico{display:none}
 
-.tp .tp-btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:1px solid var(--button-bg);border-radius:3px;background:var(--button-bg);color:#fff;font:600 15px var(--body);letter-spacing:normal;text-transform:none;text-decoration:none;box-shadow:none;transition:background .25s,border-color .25s,color .25s}
-.tp .tp-btn:hover{background:var(--button-hover);border-color:var(--button-hover);color:#fff}
+/* buttons: shine sweep */
+.tp .tp-btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:14px 28px;border:1px solid var(--primary-red);border-radius:3px;background:var(--primary-red);color:#fff;font:600 15px var(--body);text-transform:none;text-decoration:none;transition:background .25s,border-color .25s,color .25s,transform .3s var(--ease)}
+.tp .tp-btn::before{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-20deg);transition:left .7s var(--ease)}
+.tp .tp-btn:hover::before{left:130%}
+.tp .tp-btn:hover{background:var(--dark-red);border-color:var(--dark-red);color:#fff;transform:translateY(-2px)}
 .tp .tp-btn--line{background:transparent;border-color:currentColor;color:inherit}
 .tp .tp-btn--line:hover{background:var(--cream);border-color:var(--cream);color:var(--text-dark)}
 
@@ -48,64 +45,97 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 .tp-photo.no-img img{display:none}
 .tp-photo.no-img::after{content:"Photo unavailable";position:absolute;inset:0;display:grid;place-items:center;color:var(--text-muted);font-size:13px}
 
-.tp-progress{position:fixed;z-index:2000;left:0;top:0;width:100%;height:2px;background:var(--primary-red);transform:scaleX(0);transform-origin:left;pointer-events:none}
+/* scroll progress: a trolley rides the bar */
+.tp-progress{position:fixed;z-index:100001;left:0;top:0;width:100%;height:3px;background:var(--primary-red);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.tp-car{position:fixed;z-index:100001;left:0;top:5px;width:38px;height:24px;color:var(--primary-red);pointer-events:none;will-change:transform}
+.tp-car svg,.tp-wheelbig svg{width:100%;height:100%;overflow:visible}
+.wh{transform-box:fill-box;transform-origin:center;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* headline word reveal */
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.05em .06em .12em;margin:-.05em -.06em -.12em}
+.wi{display:inline-block;transform:translateY(115%) rotate(5deg);transform-origin:left bottom;transition:transform 1s var(--ease) calc(var(--i)*70ms)}
+.vs .wi{transform:none}
 
 /* HERO */
-.tp-hero{position:relative;display:flex;align-items:flex-end;min-height:max(620px,calc(100svh - 90px));background:var(--charcoal);color:#fff;overflow:hidden}
+.tp-hero{position:relative;display:flex;align-items:flex-end;min-height:max(640px,calc(100svh - 90px));background:var(--charcoal);color:#fff;overflow:hidden}
 .tp-hero__slide{position:absolute!important;inset:0;opacity:0;transition:opacity 1.4s ease;background:#34322f}
 .tp-hero__slide img{transform:scale(1.08);transition:transform 8s linear}
 .tp-hero__slide.is-on{opacity:1}
 .tp-hero__slide.is-on img{transform:scale(1)}
 .tp-hero__slide.no-img::after{content:""}
-.tp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,33,36,.92),rgba(32,33,36,.6) 45%,rgba(32,33,36,.15)),linear-gradient(0deg,rgba(32,33,36,.75),transparent 50%)}
+.tp-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(32,33,36,.93),rgba(32,33,36,.6) 45%,rgba(32,33,36,.2)),linear-gradient(0deg,rgba(32,33,36,.8),transparent 50%)}
+.tp-grid{position:absolute;inset:0;z-index:1;pointer-events:none;background-image:linear-gradient(rgba(243,238,232,.17) 1px,transparent 1px),linear-gradient(90deg,rgba(243,238,232,.17) 1px,transparent 1px);background-size:64px 64px;-webkit-mask-image:radial-gradient(circle 240px at var(--gx,72%) var(--gy,35%),#000,transparent);mask-image:radial-gradient(circle 240px at var(--gx,72%) var(--gy,35%),#000,transparent)}
+.tp-grid::after{content:"";position:absolute;inset:0;background:radial-gradient(circle 200px at var(--gx,72%) var(--gy,35%),rgba(181,18,32,.3),transparent)}
+.tp-wheelbig{position:absolute;z-index:1;right:-60px;top:80px;width:min(420px,40vw);aspect-ratio:1;color:rgba(243,238,232,.1);pointer-events:none;transform:rotate(var(--rot,0deg))}
 .tp-hero__in{position:relative;z-index:2;padding:80px 0 0}
-.tp-hero h1{max-width:12ch;color:#fff;font-size:clamp(42px,min(5.8vw,11vh),92px);line-height:1.02}
-.tp-hero__lead{max-width:520px;margin-top:22px!important;color:var(--taupe);font-size:18px!important}
-.tp-hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;color:#fff}
-.tp-bar{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid rgba(243,238,232,.25)}
+.tp-hero h1{max-width:12ch;color:#fff;font-size:clamp(42px,min(6vw,11vh),96px);line-height:1}
+.tp-hero__lead{max-width:520px;margin-top:22px!important;color:var(--taupe);font-size:18px!important;animation:up 1s .5s var(--ease) both}
+.tp-hero__actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px;color:#fff;animation:up 1s .7s var(--ease) both}
+.tp-bar{display:grid;grid-template-columns:repeat(3,1fr);margin-top:64px;border-top:1px solid rgba(243,238,232,.25);animation:up 1s .9s var(--ease) both}
 .tp .tp-bar button{position:relative;padding:22px 20px 26px 0;border:0;background:transparent;color:var(--taupe);text-align:left;font-size:14px}
 .tp-bar strong{display:block;margin-bottom:4px;color:#fff;font:600 18px var(--head)}
-.tp-bar i{position:absolute;left:0;right:24px;top:-1px;height:2px;background:var(--primary-red);transform:scaleX(0);transform-origin:left}
-.tp-bar [aria-pressed=true] i{animation:tpFill 6s linear forwards}
+.tp-bar i{position:absolute;left:0;right:24px;top:-1px;height:3px;background:var(--primary-red);transform:scaleX(0);transform-origin:left}
+.tp-bar [aria-pressed=true] i{animation:fill 6s linear forwards}
+@keyframes fill{to{transform:scaleX(1)}}
+@keyframes up{from{opacity:0;transform:translateY(30px)}}
+
+/* MARQUEE */
+.tp-mq{overflow:hidden;background:var(--cream);padding:26px 0;border-bottom:1px solid var(--border-color)}
+.tp-mq__row{display:flex;width:max-content;animation:mq 40s linear infinite}
+.tp-mq__row.rev{animation-direction:reverse;animation-duration:50s}
+.tp-mq:hover .tp-mq__row{animation-play-state:paused}
+.tp-mq__row span{flex:none;padding-right:.45em;font:800 clamp(2.2rem,5.4vw,4.6rem)/1.1 var(--head);text-transform:uppercase;letter-spacing:-.03em}
+.tp-mq__row.out span{color:transparent;-webkit-text-stroke:1.5px var(--charcoal)}
+.tp-mq__row i{flex:none;padding-right:.45em;font:normal 800 clamp(1.6rem,4vw,3.4rem)/1.4 var(--head);color:var(--primary-red)}
+@keyframes mq{to{transform:translateX(-50%)}}
 
 /* FACTS */
-.tp-facts{background:var(--cream);border-bottom:1px solid var(--border-color)}
+.tp-facts{background:#fff;border-bottom:1px solid var(--border-color)}
 .tp-facts__grid{display:grid;grid-template-columns:repeat(3,1fr)}
-.tp-fact{padding:42px 32px;border-left:1px solid var(--border-color)}
+.tp-fact{position:relative;padding:44px 32px;border-left:1px solid var(--border-color);transition:background .35s}
+.tp-fact::after{content:"";position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--primary-red);transition:width 1.4s var(--ease)}
+.tp-fact.is-in::after{width:100%}
 .tp-fact:first-child{border:0;padding-left:0}
-.tp-fact strong{display:block;font:600 clamp(28px,3.2vw,44px) var(--head);letter-spacing:-.025em;color:var(--primary-red)}
+.tp-fact strong{display:block;font:700 clamp(30px,3.4vw,48px) var(--head);letter-spacing:-.03em;color:var(--primary-red);font-variant-numeric:tabular-nums}
 .tp-fact span{font-size:14px;color:var(--text-muted)}
 
 /* APPLICATIONS */
 .tp-apps__grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:72px;align-items:start}
-.tp-app{min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.28;transition:opacity .5s}
-.tp-app.is-on{opacity:1}
+.tp-app{position:relative;min-height:62vh;display:flex;flex-direction:column;justify-content:center;gap:16px;opacity:.25;transition:opacity .5s,transform .6s var(--ease);transform:translateX(-14px)}
+.tp-app.is-on{opacity:1;transform:none}
+.tp-app em{font:normal 800 clamp(70px,9vw,130px)/.8 var(--head);color:transparent;-webkit-text-stroke:1.5px var(--taupe);letter-spacing:-.04em;transition:-webkit-text-stroke-color .5s}
+.tp-app.is-on em{-webkit-text-stroke-color:var(--primary-red)}
 .tp-app p{max-width:430px;color:var(--text-muted)}
-.tp .tp-app a,.tp .tp-product a{text-transform:none;letter-spacing:normal}
 .tp-app a{color:var(--primary-red);font-weight:600;font-size:15px;text-underline-offset:6px}
 .tp-app .tp-photo{display:none}
 .tp-stage{position:sticky;top:100px;height:calc(100vh - 140px);max-height:640px;border-radius:4px}
-.tp-stage .tp-photo{position:absolute;inset:0;clip-path:inset(100% 0 0);transition:clip-path .9s var(--ease)}
-.tp-stage .tp-photo.is-on{clip-path:inset(0)}
+.tp-stage .tp-photo{position:absolute;inset:0;clip-path:circle(0% at 0% 100%);transition:clip-path 1.1s var(--ease)}
+.tp-stage .tp-photo.is-on{clip-path:circle(150% at 0% 100%)}
+.tp-stage .tp-photo img{transform:scale(1.2);transition:transform 1.8s var(--ease)}
+.tp-stage .tp-photo.is-on img{transform:none}
 
 /* RANGE */
 .tp-range{background:var(--charcoal);color:#fff}
 .tp-range .tp-head p{color:var(--taupe)}
-.tp-rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.tp-rail{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 0 14px}
 .tp-rail::-webkit-scrollbar{display:none}
-.tp-product{flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;color:var(--text-dark);border-radius:4px;overflow:hidden}
+.tp-product{position:relative;flex:0 0 calc((100% - 48px)/3);scroll-snap-align:start;display:flex;flex-direction:column;background:#fff;color:var(--text-dark);border-radius:4px;overflow:hidden;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .25s ease-out}
+.tp-product::before{content:"0" attr(data-n);position:absolute;z-index:3;top:14px;left:14px;padding:5px 11px;background:var(--primary-red);color:#fff;font:700 14px var(--head)}
 .tp-product .tp-photo{height:300px}
+.tp-product .tp-photo::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.4),transparent 55%);opacity:0;transition:opacity .3s;pointer-events:none}
+.tp-product:hover .tp-photo::after{opacity:1}
 .tp-product img{transition:transform .9s var(--ease)}
-.tp-product:hover img{transform:scale(1.05)}
-.tp-product div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border-bottom:3px solid transparent;transition:border-color .3s}
+.tp-product:hover img{transform:scale(1.07)}
+.tp-product div:last-child{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:12px;padding:28px;border-bottom:4px solid transparent;transition:border-color .3s}
 .tp-product:hover div:last-child{border-color:var(--primary-red)}
 .tp-product p{font-size:14px!important;color:var(--text-muted)}
-.tp-product a{margin-top:auto;padding-top:8px;color:var(--primary-red);font-size:14px;font-weight:600;text-decoration:none}
+.tp-product a{margin-top:auto;padding-top:8px;color:var(--primary-red);font-size:14px;font-weight:600;text-decoration:none;text-transform:none;letter-spacing:normal}
 .tp-product a:hover{text-decoration:underline}
-.tp-nav{display:flex;align-items:center;gap:24px;margin-top:36px}
+.tp-nav{display:flex;align-items:center;gap:24px;margin-top:30px}
 .tp-track{flex:1;height:2px;background:rgba(243,238,232,.2)}
 .tp-track i{display:block;height:100%;width:33%;background:var(--primary-red)}
-.tp .tp-nav button{width:52px;height:52px;border:1px solid rgba(243,238,232,.35);border-radius:3px;background:transparent;color:#fff;font-size:20px;transition:.25s}
+.tp .tp-nav button{width:52px;height:52px;border:1px solid rgba(243,238,232,.35);border-radius:50%;background:transparent;color:#fff;font-size:20px;transition:.25s}
 .tp .tp-nav button:hover{background:var(--cream);color:var(--text-dark)}
 
 /* CAPACITY */
@@ -114,9 +144,16 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 .tp-cap__left,.tp-cap__right{padding:clamp(28px,4vw,56px)}
 .tp-cap__right{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:20px;border-left:1px solid var(--border-color)}
 .tp-cap__right p{color:var(--text-muted)}
-.tp-kg{display:block;font:600 clamp(64px,8vw,116px)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.tp-kg{display:block;font:700 clamp(64px,8vw,116px)/1 var(--head);letter-spacing:-.04em;font-variant-numeric:tabular-nums}
 .tp-kg small{margin-left:10px;font-size:24px;color:var(--text-muted);letter-spacing:0}
-.tp-meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;height:48px;margin:36px 0 18px}
+.tp-load{display:flex;flex-direction:column;align-items:center;margin:26px 0 8px}
+.tp-crates{display:flex;flex-direction:column-reverse;gap:4px;width:130px}
+.tp-crates i{height:24px;border:2px solid var(--charcoal);border-radius:2px;background:var(--taupe);opacity:0;transform:translateY(-36px);transition:opacity .3s,transform .5s cubic-bezier(.3,1.5,.5,1)}
+.tp-crates i.is-on{opacity:1;transform:none}
+.tp-crates i:nth-child(odd){background:var(--primary-red);border-color:var(--dark-red)}
+.tp-cart{width:170px;height:70px;color:var(--charcoal);margin-top:2px}
+.tp-cart svg{width:100%;height:100%;overflow:visible}
+.tp-meter{display:grid;grid-template-columns:repeat(40,1fr);gap:3px;height:34px;margin:18px 0}
 .tp-meter i{background:var(--border-color);transition:background .25s}
 .tp-meter i.is-on{background:var(--primary-red)}
 .tp input[type=range]{width:100%;accent-color:var(--primary-red);cursor:pointer}
@@ -127,37 +164,76 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 .tp-build__photo{min-height:520px;border-radius:4px}
 .tp-acc{margin-top:36px;border-top:1px solid var(--border-color)}
 .tp-acc details{border-bottom:1px solid var(--border-color)}
-.tp-acc summary{display:flex;justify-content:space-between;gap:20px;padding:24px 0;list-style:none;cursor:pointer;font:600 20px var(--head)}
+.tp-acc summary{display:flex;justify-content:space-between;gap:20px;padding:24px 0;list-style:none;cursor:pointer;font:600 20px var(--head);transition:color .25s,padding .3s var(--ease)}
+.tp-acc summary:hover{color:var(--primary-red);padding-left:8px}
 .tp-acc summary::-webkit-details-marker{display:none}
-.tp-acc summary::after{content:"+";color:var(--primary-red);font-weight:500}
+.tp-acc summary::after{content:"+";color:var(--primary-red);font-weight:500;transition:transform .3s}
 .tp-acc details[open] summary::after{content:"−"}
-.tp-acc p{padding-bottom:24px;color:var(--text-muted);animation:tpIn .5s var(--ease)}
+.tp-acc p{padding-bottom:24px;color:var(--text-muted);animation:in .5s var(--ease)}
 
-/* ASK + CONTACT */
+/* ASK */
 .tp-ask{background:var(--cream)}
-.tp-desk{display:grid;grid-template-columns:.8fr 1.2fr;background:#fff;border:1px solid var(--border-color);border-radius:4px;box-shadow:0 30px 60px -45px rgba(32,33,36,.45)}
-.tp-qs{display:flex;flex-direction:column;border-right:1px solid var(--border-color)}
-.tp .tp-q{flex:1;min-height:76px;padding:20px 28px;border:0;border-bottom:1px solid var(--border-color);border-left:3px solid transparent;background:transparent;text-align:left;font-weight:500;font-size:15px;transition:.25s}
-.tp .tp-q:last-child{border-bottom:0}
-.tp .tp-q:hover{background:var(--cream)}
-.tp .tp-q[aria-pressed=true]{border-left-color:var(--primary-red);background:var(--cream);font-weight:600}
-.tp-log{height:620px;overflow-y:auto;padding:32px;display:flex;flex-direction:column;gap:16px}
-.tp-msg{max-width:82%;padding:14px 18px;border-radius:4px;font-size:15px;line-height:1.65;animation:tpIn .4s var(--ease)}
-.tp-msg--you{align-self:flex-end;background:var(--charcoal);color:#fff}
-.tp-msg--us{align-self:flex-start;background:var(--cream)}
-.tp-contact{flex:none;margin-top:8px;padding:24px;border:1px solid var(--border-color);border-top:3px solid var(--primary-red);border-radius:4px;animation:tpIn .5s var(--ease)}
-.tp-contact h3{font-size:20px}
-.tp-contact>p{margin:6px 0 18px!important;font-size:14px!important;color:var(--text-muted)}
-.tp-fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.tp-fields label{display:grid;gap:6px;font-size:13px;font-weight:600}
-.tp-fields label.wide{grid-column:1/-1}
-.tp .tp-fields input,.tp .tp-fields textarea{width:100%;padding:12px 14px;border:1px solid var(--border-color);border-radius:3px;background:#fff;font-weight:400;font-size:15px;resize:vertical}
-.tp .tp-fields input:focus,.tp .tp-fields textarea:focus{border-color:var(--charcoal)}
-.tp-contact__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
-.tp-contact small{display:block;margin-top:10px;font-size:12px;color:var(--text-muted)}
+.tp-desk{display:grid;grid-template-columns:.75fr 1.25fr;background:#fff;border:1px solid var(--border-color);border-radius:6px;overflow:hidden;box-shadow:0 40px 70px -50px rgba(32,33,36,.55)}
+.tp-qs{display:flex;flex-direction:column;border-right:1px solid var(--border-color);background:var(--cream)}
+.tp-qs h3{padding:26px 28px 18px;font-size:15px;letter-spacing:.02em;color:var(--text-muted);font-family:var(--body);font-weight:600}
+.tp .tp-q{position:relative;display:flex;align-items:center;gap:14px;flex:1;min-height:76px;padding:18px 28px;border:0;border-top:1px solid var(--border-color);background:transparent;text-align:left;font-weight:500;font-size:15px;transition:background .3s,padding .35s var(--ease)}
+.tp .tp-q em{font:normal 700 13px var(--head);color:var(--primary-red)}
+.tp .tp-q span{flex:1}
+.tp .tp-q b{opacity:0;transform:translateX(-8px);color:var(--primary-red);transition:.3s}
+.tp .tp-q:hover{background:#fff;padding-left:34px}
+.tp .tp-q:hover b,.tp .tp-q[aria-pressed=true] b{opacity:1;transform:none}
+.tp .tp-q[aria-pressed=true]{background:#fff;font-weight:600;box-shadow:inset 4px 0 0 var(--primary-red)}
+.tp-chat{display:flex;flex-direction:column;min-width:0}
+.tp-chat__bar{display:flex;align-items:center;gap:14px;padding:16px 24px;background:var(--charcoal);color:#fff}
+.tp-av{position:relative;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--primary-red);font:800 18px var(--head)}
+.tp-av::after{content:"";position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:var(--cream);border:2px solid var(--charcoal);animation:pulse 2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(243,238,232,.18)}}
+.tp-chat__bar strong{display:block;font:600 16px var(--head)}
+.tp-chat__bar small{color:var(--taupe);font-size:13px}
+.tp-log{position:relative;height:540px;overflow-y:auto;padding:28px;display:flex;flex-direction:column;gap:14px;scroll-behavior:smooth;background:linear-gradient(#fff,#fff) padding-box,repeating-linear-gradient(135deg,rgba(216,207,197,.25) 0 2px,transparent 2px 16px)}
+.tp-msg{max-width:80%;padding:12px 16px 8px;border-radius:14px;font-size:15px;line-height:1.6;animation:pop .45s var(--ease)}
+.tp-msg time{display:block;margin-top:4px;font-size:11px;opacity:.55;text-align:right}
+.tp-msg--you{align-self:flex-end;border-bottom-right-radius:3px;background:var(--charcoal);color:#fff}
+.tp-msg--us{align-self:flex-start;border-bottom-left-radius:3px;background:var(--cream)}
+.tp-typing{display:flex;gap:5px;padding:16px 18px}
+.tp-typing i{width:8px;height:8px;border-radius:50%;background:var(--primary-red);animation:dot 1s infinite}
+.tp-typing i:nth-child(2){animation-delay:.15s}.tp-typing i:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{transform:none;opacity:.4}30%{transform:translateY(-6px);opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.96)}}
+.tp-chips{display:flex;gap:8px;padding:14px 20px;border-top:1px solid var(--border-color);overflow-x:auto;scrollbar-width:none}
+.tp-chips::-webkit-scrollbar{display:none}
+.tp .tp-chip{flex:none;padding:9px 16px;border:1px solid var(--charcoal);border-radius:999px;background:#fff;font-size:13.5px;font-weight:500;transition:.25s}
+.tp .tp-chip:hover{background:var(--charcoal);color:#fff;transform:translateY(-2px)}
+.tp .tp-chip.hot{border-color:var(--primary-red);background:var(--primary-red);color:#fff}
+.tp-contact{flex:none;margin-top:6px;padding:26px;border:1px solid var(--border-color);border-top:4px solid var(--primary-red);border-radius:6px;background:#fff;animation:pop .5s var(--ease)}
+.tp-contact h3{font-size:22px}
+.tp-contact>p{margin:6px 0 24px!important;font-size:14px!important;color:var(--text-muted)}
+.tp-fields{display:grid;grid-template-columns:1fr 1fr;gap:20px 14px}
+.tp .fl{position:relative;display:block}
+.tp .fl.wide{grid-column:1/-1}
+.tp .fl input,.tp .fl textarea{width:100%;padding:16px 14px 12px;border:1px solid var(--border-color);border-radius:4px;background:#fff;font-size:15px;resize:vertical;transition:border-color .25s,box-shadow .25s}
+.tp .fl input:focus,.tp .fl textarea:focus{outline:0;border-color:var(--primary-red);box-shadow:0 0 0 3px rgba(181,18,32,.12)}
+.tp .fl span{position:absolute;left:12px;top:15px;padding:0 4px;background:#fff;color:var(--text-muted);font-size:15px;pointer-events:none;transition:.2s var(--ease)}
+.tp .fl :is(input,textarea):is(:focus,:not(:placeholder-shown))+span{top:-9px;font-size:12px;font-weight:600;color:var(--primary-red)}
+.tp-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tp .tp-tag{padding:8px 14px;border:1px solid var(--border-color);border-radius:999px;background:#fff;font-size:13px;font-weight:500;transition:.25s}
+.tp .tp-tag:hover{border-color:var(--charcoal)}
+.tp .tp-tag[aria-pressed=true]{background:var(--charcoal);border-color:var(--charcoal);color:#fff}
+.tp-contact__actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.tp-contact__actions svg{width:18px;height:18px;margin-right:8px;fill:currentColor}
+.tp-contact small{display:block;margin-top:12px;font-size:12px;color:var(--text-muted)}
+.tp-done{align-self:stretch;display:flex;gap:18px;align-items:center;padding:24px;border-radius:6px;background:var(--charcoal);color:#fff;animation:pop .5s var(--ease)}
+.tp-done svg{flex:none;width:56px;height:56px}
+.tp-done circle,.tp-done path{fill:none;stroke:var(--cream);stroke-width:3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:160;stroke-dashoffset:160;animation:draw .9s .1s var(--ease) forwards}
+.tp-done path{stroke:var(--primary-red);stroke-width:4;animation-delay:.6s}
+@keyframes draw{to{stroke-dashoffset:0}}
+.tp-done p{font-size:15px!important;color:var(--taupe)}
+.tp-done strong{display:block;margin-bottom:4px;font:600 18px var(--head);color:#fff}
+.tp-done a{color:#fff;text-underline-offset:4px}
+@media(max-width:900px){.tp-qs{display:none}.tp-log{height:480px}.tp-fields{grid-template-columns:1fr}.tp-msg{max-width:92%}}
 
-/* CLOSING */
-.tp-end{background:var(--primary-red);color:#fff;padding:96px 0}
+/* CLOSING: a trolley rolls across */
+.tp-end{position:relative;overflow:hidden;background:var(--primary-red);color:#fff;padding:96px 0 120px}
 .tp-end__grid{display:flex;justify-content:space-between;align-items:center;gap:40px;flex-wrap:wrap}
 .tp-end h2{max-width:16ch;color:#fff}
 .tp-end p{max-width:480px;margin-top:16px;color:var(--cream)}
@@ -165,14 +241,18 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 .tp-end .tp-btn:hover{background:#000;border-color:#000}
 .tp-end .tp-btn--line{background:transparent;border-color:#fff}
 .tp-actions{display:flex;flex-wrap:wrap;gap:14px;color:#fff}
+.tp-road{position:absolute;left:0;right:0;bottom:34px;height:2px;background:rgba(243,238,232,.4)}
+.tp-roll{position:absolute;bottom:2px;left:0;width:64px;height:40px;color:#fff;animation:roll 9s linear infinite}
+.tp-roll svg{width:100%;height:100%;overflow:visible}
+@keyframes roll{from{transform:translateX(-80px)}to{transform:translateX(100vw)}}
 
-.tp-top{position:fixed;left:20px;bottom:20px;z-index:900;width:46px;height:46px;border:0;border-radius:3px;background:var(--charcoal);color:#fff;font-size:18px;cursor:pointer;opacity:0;visibility:hidden;transition:.3s}
+.tp-top{position:fixed;left:20px;bottom:20px;z-index:900;width:46px;height:46px;border:0;border-radius:50%;background:var(--charcoal);color:#fff;font-size:18px;cursor:pointer;opacity:0;visibility:hidden;transition:.3s}
+.tp-top:hover{background:var(--primary-red)}
 .tp-top.is-on{opacity:1;visibility:visible}
 
-.js .tp-rise{opacity:0;transform:translateY(24px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
+.js .tp-rise{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .js .tp-rise.is-in{opacity:1;transform:none}
-@keyframes tpIn{from{opacity:0;transform:translateY(10px)}}
-@keyframes tpFill{to{transform:scaleX(1)}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 
 @media(max-width:900px){
   .tp-wrap{width:calc(100% - 36px)}
@@ -182,15 +262,13 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   .tp-head p{justify-self:start}
   .tp-stage{display:none}
   .tp-apps__grid{gap:48px}
-  .tp-app{min-height:0;opacity:1;margin-bottom:48px}
+  .tp-app{min-height:0;opacity:1;transform:none;margin-bottom:48px}
   .tp-app .tp-photo{display:block;height:240px;border-radius:4px}
   .tp-product{flex-basis:calc((100% - 24px)/2)}
   .tp-cap__right{border-left:0;border-top:1px solid var(--border-color)}
   .tp-build__grid{gap:40px}
   .tp-build__photo{min-height:320px}
-  .tp-qs{border-right:0;border-bottom:1px solid var(--border-color)}
-  .tp .tp-q{min-height:56px;padding:14px 18px}
-  .tp-log{height:560px;padding:18px}
+  .tp-wheelbig{opacity:.6}
 }
 @media(max-width:600px){
   .tp-product{flex-basis:86%}
@@ -198,29 +276,33 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   .tp-fact{padding:22px 0;border-left:0;border-top:1px solid var(--border-color)}
   .tp-bar strong{font-size:14px}
   .tp .tp-bar span{display:none}
-  .tp-fields{grid-template-columns:1fr}
-  .tp-msg{max-width:94%}
   .tp-contact{padding:18px}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .tp *,.tp *::before,.tp *::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+  .tp *,.tp *::before,.tp *::after{animation:none!important;transition-duration:.01ms!important}
+  .wi{transform:none}
+  .tp-grid,.tp-wheelbig{display:none}
 }
 </style>
 </head>
 <body class="vs-page vs-page--trolleys">
 <script>document.documentElement.classList.add("js")</script>
+<svg class="tp-ico" aria-hidden="true"><symbol id="tr" viewBox="0 0 64 40"><path d="M3 4h10l6 20h33l6-15H15" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 24l-2 5h34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><g class="wh"><circle cx="24" cy="34" r="4" fill="currentColor"/></g><g class="wh"><circle cx="46" cy="34" r="4" fill="currentColor"/></g></symbol><symbol id="wl" viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="50" cy="50" r="10" fill="currentColor"/><path d="M50 8v84M8 50h84M20 20l60 60M80 20L20 80" stroke="currentColor" stroke-width="3"/></symbol></svg>
 <div class="tp-progress" id="tpProgress"></div>
+<div class="tp-car" id="tpCar" aria-hidden="true"><svg><use href="#tr"/></svg></div>
 <div id="navbar-placeholder"></div>
 
 <main class="tp">
 
-<section class="tp-hero">
+<section class="tp-hero" id="tpHero">
   <div class="tp-photo tp-hero__slide is-on"><img src="assets/images/trolly3.png" alt="Industrial steel trolley" fetchpriority="high"></div>
   <div class="tp-photo tp-hero__slide"><img src="assets/images/medicaltrolly.png" alt="Medical trolley"></div>
   <div class="tp-photo tp-hero__slide"><img src="assets/images/trollybanner.png" alt="Laboratory trolley"></div>
+  <div class="tp-grid" id="tpGrid" aria-hidden="true"></div>
+  <div class="tp-wheelbig" id="tpWheel" aria-hidden="true"><svg viewBox="0 0 100 100"><use href="#wl"/></svg></div>
   <div class="tp-wrap tp-hero__in">
-    <h1>Steel trolleys built for the way work moves</h1>
+    <h1 data-split>Steel trolleys built for the way work moves</h1>
     <p class="tp-hero__lead">Purpose-led trolley solutions for industrial floors, healthcare spaces, laboratories and logistics operations.</p>
     <div class="tp-hero__actions">
       <a class="tp-btn" href="#tpAsk">Discuss your requirement</a>
@@ -234,10 +316,15 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   </div>
 </section>
 
+<div class="tp-mq" aria-hidden="true">
+  <div class="tp-mq__row"><span>Industrial</span><i>✱</i><span>Medical</span><i>✱</i><span>Laboratory</span><i>✱</i><span>Warehouse</span><i>✱</i><span>Transport</span><i>✱</i><span>Industrial</span><i>✱</i><span>Medical</span><i>✱</i><span>Laboratory</span><i>✱</i><span>Warehouse</span><i>✱</i><span>Transport</span><i>✱</i></div>
+  <div class="tp-mq__row rev out"><span>Built to roll</span><i>✱</i><span>Built to carry</span><i>✱</i><span>Built to last</span><i>✱</i><span>Built to roll</span><i>✱</i><span>Built to carry</span><i>✱</i><span>Built to last</span><i>✱</i><span>Built to roll</span><i>✱</i><span>Built to carry</span><i>✱</i><span>Built to last</span><i>✱</i></div>
+</div>
+
 <section class="tp-facts">
   <div class="tp-wrap tp-facts__grid">
-    <div class="tp-fact tp-rise"><strong>100–500 kg</strong><span>Load capacity, depending on model</span></div>
-    <div class="tp-fact tp-rise"><strong>6 families</strong><span>From industrial storage to transport</span></div>
+    <div class="tp-fact tp-rise"><strong><span data-c="100">100</span>–<span data-c="500">500</span> kg</strong><span>Load capacity, depending on model</span></div>
+    <div class="tp-fact tp-rise"><strong><span data-c="6">6</span> families</strong><span>From industrial storage to transport</span></div>
     <div class="tp-fact tp-rise"><strong>Customizable</strong><span>Sizes and configurations on discussion</span></div>
   </div>
 </section>
@@ -251,7 +338,7 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 
 <section class="tp-sec tp-range" id="tpRange">
   <div class="tp-wrap">
-    <div class="tp-head tp-rise"><h2>Our trolley range</h2><p>Six trolley families, each shaped around a different handling job.</p></div>
+    <div class="tp-head tp-rise"><h2 data-split>Our trolley range</h2><p>Six trolley families, each shaped around a different handling job.</p></div>
     <div class="tp-rail" id="tpRail"></div>
     <div class="tp-nav"><div class="tp-track"><i id="tpTrack"></i></div><button type="button" id="tpPrev" aria-label="Previous trolleys">←</button><button type="button" id="tpNext" aria-label="Next trolleys">→</button></div>
   </div>
@@ -259,10 +346,11 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 
 <section class="tp-sec tp-cap">
   <div class="tp-wrap">
-    <div class="tp-head tp-rise"><h2>Specify your load capacity</h2><p>Capacity runs from 100 kg to 500 kg by model. Set your working load to include it in your enquiry.</p></div>
+    <div class="tp-head tp-rise"><h2 data-split>Specify your load capacity</h2><p>Capacity runs from 100 kg to 500 kg by model. Set your working load to include it in your enquiry.</p></div>
     <div class="tp-cap__panel tp-rise">
       <div class="tp-cap__left">
         <output class="tp-kg" for="tpLoad"><span id="tpKg">300</span><small>kg</small></output>
+        <div class="tp-load" aria-hidden="true"><div class="tp-crates" id="tpCrates"></div><div class="tp-cart"><svg viewBox="0 0 64 40"><use href="#tr"/></svg></div></div>
         <div class="tp-meter" id="tpMeter" aria-hidden="true"></div>
         <input type="range" id="tpLoad" min="100" max="500" step="10" value="300" aria-label="Working load in kilograms">
         <div class="tp-scale"><span>100 kg</span><span>500 kg</span></div>
@@ -279,7 +367,7 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 <section class="tp-sec">
   <div class="tp-wrap tp-build__grid">
     <div class="tp-rise">
-      <h2>Configured around your application</h2>
+      <h2 data-split>Configured around your application</h2>
       <div class="tp-acc">
         <details name="build" open><summary>Steel construction</summary><p>Steel trolleys for industrial, medical, laboratory and warehouse environments.</p></details>
         <details name="build"><summary>Wheels and handles</summary><p>Wheel and handle arrangements vary by model. Tell us about your floor and route.</p></details>
@@ -293,19 +381,24 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
 
 <section class="tp-sec tp-ask" id="tpAsk">
   <div class="tp-wrap">
-    <div class="tp-head tp-rise"><h2>Ask before you choose</h2><p>Select a question, read the answer, then send us your requirement from the same window.</p></div>
+    <div class="tp-head tp-rise"><h2 data-split>Ask before you choose</h2><p>Select a question, read the answer, then send us your requirement from the same window.</p></div>
     <div class="tp-desk tp-rise">
-      <div class="tp-qs" id="tpQs"></div>
-      <div class="tp-log" id="tpLog" role="log" aria-live="polite"><div class="tp-msg tp-msg--us">Welcome to V STEEL. Please select a question to begin.</div></div>
+      <div class="tp-qs"><h3>Popular questions</h3><div style="display:flex;flex-direction:column;flex:1" id="tpQs"></div></div>
+      <div class="tp-chat">
+        <div class="tp-chat__bar"><div class="tp-av" aria-hidden="true">V</div><div><strong>V STEEL Team</strong><small>Ask here, finish on WhatsApp</small></div></div>
+        <div class="tp-log" id="tpLog" role="log" aria-live="polite"></div>
+        <div class="tp-chips" id="tpChips" aria-label="Suggested questions"></div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="tp-end">
   <div class="tp-wrap tp-end__grid">
-    <div><h2>Tell us what needs to move</h2><p>Share your application and load, and discuss the appropriate trolley with the V STEEL team.</p></div>
+    <div><h2 data-split>Tell us what needs to move</h2><p>Share your application and load, and discuss the appropriate trolley with the V STEEL team.</p></div>
     <div class="tp-actions"><a class="tp-btn" data-wa href="#">Talk on WhatsApp</a><a class="tp-btn tp-btn--line" href="./contact.html">Contact page</a></div>
   </div>
+  <div class="tp-road" aria-hidden="true"><div class="tp-roll"><svg viewBox="0 0 64 40"><use href="#tr"/></svg></div></div>
 </section>
 </main>
 
@@ -318,11 +411,22 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   const $ = (s, c = document) => c.querySelector(s);
   const $$ = (s, c = document) => [...c.querySelectorAll(s)];
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover:hover)").matches;
   const wa = text => `https://wa.me/918828991702?text=${encodeURIComponent(text)}`;
   const link = (a, text) => { a.href = wa(text); a.target = "_blank"; a.rel = "noopener noreferrer"; };
   $$("[data-wa]").forEach(a => link(a, "Hello V STEEL, I would like to enquire about steel trolleys."));
 
-  /* Hero */
+  /* Headline word reveal */
+  const splits = $$("[data-split]");
+  splits.forEach(e => {
+    const t = e.textContent.trim();
+    e.setAttribute("aria-label", t);
+    e.innerHTML = t.split(/\s+/).map((w, i) => `<span class="wm" aria-hidden="true"><span class="wi" style="--i:${i}">${w}</span></span>`).join(" ");
+  });
+  const sio = "IntersectionObserver" in window && !reduced ? new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add("vs"); sio.unobserve(x.target); } }), {threshold:.3}) : null;
+  splits.forEach(e => sio ? sio.observe(e) : e.classList.add("vs"));
+
+  /* Hero slides */
   const slides = $$(".tp-hero__slide"), bar = $$(".tp-bar button");
   let current = 0, timer;
   function show(i){
@@ -337,6 +441,14 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   bar.forEach((b, i) => b.addEventListener("click", () => show(i)));
   show(0);
 
+  /* Hero: blueprint grid follows cursor */
+  const hero = $("#tpHero"), grid = $("#tpGrid");
+  if (fine && !reduced) hero.addEventListener("pointermove", e => {
+    const r = hero.getBoundingClientRect();
+    grid.style.setProperty("--gx", e.clientX - r.left + "px");
+    grid.style.setProperty("--gy", e.clientY - r.top + "px");
+  });
+
   /* Applications with sticky photo */
   const apps = [
     ["Manufacturing","Move materials, tools and components between production areas.","trollyimg.png"],
@@ -344,7 +456,7 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
     ["Laboratories","Keep equipment and materials organized within technical environments.","trolly1.png"],
     ["Warehouses","Support day-to-day handling and movement across storage operations.","trollybanner.png"]
   ];
-  $("#tpApps").innerHTML = apps.map(([n, t, f]) => `<article class="tp-app"><div class="tp-photo"><img src="assets/images/${f}" alt="${n} trolley application" loading="lazy"></div><h2>${n}</h2><p>${t}</p><a href="${wa(`Hello V STEEL, I need trolleys for ${n.toLowerCase()}.`)}" target="_blank" rel="noopener noreferrer">Discuss this application</a></article>`).join("");
+  $("#tpApps").innerHTML = apps.map(([n, t, f], i) => `<article class="tp-app"><div class="tp-photo"><img src="assets/images/${f}" alt="${n} trolley application" loading="lazy"></div><em>0${i + 1}</em><h2>${n}</h2><p>${t}</p><a href="${wa(`Hello V STEEL, I need trolleys for ${n.toLowerCase()}.`)}" target="_blank" rel="noopener noreferrer">Discuss this application</a></article>`).join("");
   $("#tpStage").innerHTML = apps.map(([n, , f]) => `<div class="tp-photo"><img src="assets/images/${f}" alt="" loading="lazy"></div>`).join("");
   const blocks = $$(".tp-app"), stage = $$("#tpStage .tp-photo");
 
@@ -358,7 +470,7 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
     ["Transport","trolly2.png","Specialized formats for moving materials and equipment efficiently."]
   ];
   const rail = $("#tpRail"), track = $("#tpTrack");
-  rail.innerHTML = range.map(([n, f, t]) => `<article class="tp-product"><div class="tp-photo"><img src="assets/images/${f}" alt="${n} trolley" loading="lazy"></div><div><h3>${n}</h3><p>${t}</p><a href="${wa(`Hello V STEEL, I would like to enquire about ${n.toLowerCase()} trolleys.`)}" target="_blank" rel="noopener noreferrer">Enquire now</a></div></article>`).join("");
+  rail.innerHTML = range.map(([n, f, t], i) => `<article class="tp-product" data-n="${i + 1}"><div class="tp-photo"><img src="assets/images/${f}" alt="${n} trolley" loading="lazy"></div><div><h3>${n}</h3><p>${t}</p><a href="${wa(`Hello V STEEL, I would like to enquire about ${n.toLowerCase()} trolleys.`)}" target="_blank" rel="noopener noreferrer">Enquire now</a></div></article>`).join("");
   function railBar(){
     const seen = rail.clientWidth / rail.scrollWidth, room = rail.scrollWidth - rail.clientWidth;
     track.style.width = seen * 100 + "%";
@@ -369,20 +481,34 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   $("#tpNext").addEventListener("click", () => move(1));
   rail.addEventListener("scroll", railBar, {passive:true});
 
+  /* 3D tilt + glare on cards */
+  if (fine && !reduced) $$(".tp-product").forEach(c => {
+    c.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+      c.style.setProperty("--ry", (x - .5) * 12 + "deg"); c.style.setProperty("--rx", (.5 - y) * 9 + "deg");
+      c.style.setProperty("--gx", x * 100 + "%"); c.style.setProperty("--gy", y * 100 + "%");
+    });
+    c.addEventListener("pointerleave", () => { c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); });
+  });
+
   /* Missing photos */
   $$(".tp-photo img").forEach(img => {
     const fail = () => img.parentElement.classList.add("no-img");
     if (img.complete && !img.naturalWidth && img.loading !== "lazy") fail(); else img.addEventListener("error", fail);
   });
 
-  /* Capacity */
-  const load = $("#tpLoad"), meter = $("#tpMeter");
+  /* Capacity: crates drop onto the trolley */
+  const load = $("#tpLoad"), meter = $("#tpMeter"), crates = $("#tpCrates");
   meter.innerHTML = "<i></i>".repeat(40);
-  const ticks = $$("i", meter);
+  crates.innerHTML = "<i></i>".repeat(5);
+  const ticks = $$("i", meter), cr = $$("i", crates);
   function weigh(){
     const kg = +load.value;
     $("#tpKg").textContent = kg;
     ticks.forEach((t, i) => t.classList.toggle("is-on", i <= (kg - 100) / 400 * 39));
+    const n = Math.ceil(kg / 100);
+    cr.forEach((c, i) => c.classList.toggle("is-on", i < n));
     link($("#tpLoadWa"), `Hello V STEEL, I am looking for a steel trolley for a load of about ${kg} kg.`);
   }
   load.addEventListener("input", weigh);
@@ -396,68 +522,101 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
     ["Where can these trolleys be used?","Industrial facilities, hospitals, laboratories, warehouses, logistics operations and construction sites."],
     ["I want to talk to your team","Certainly. Please fill in your details below."]
   ];
-  const qs = $("#tpQs"), log = $("#tpLog");
-  qs.innerHTML = faq.map(([q]) => `<button type="button" class="tp-q" aria-pressed="false">${q}</button>`).join("");
-  const asked = [];
+  const qs = $("#tpQs"), log = $("#tpLog"), chips = $("#tpChips");
+  qs.innerHTML = faq.map(([q], i) => `<button type="button" class="tp-q" aria-pressed="false"><em>0${i + 1}</em><span>${q}</span><b>→</b></button>`).join("");
+  const asked = [], clock = () => new Date().toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
   let form = null, busy = false;
   function add(cls, text){
     const m = document.createElement("div");
-    m.className = "tp-msg " + cls; m.textContent = text; log.append(m);
+    m.className = "tp-msg " + cls;
+    m.innerHTML = "<span></span><time>" + clock() + "</time>";
+    m.firstChild.textContent = text; log.append(m);
     return m;
   }
-  const scrollTo_ = el => log.scrollTo({top: el.offsetTop - log.offsetTop - 16, behavior: reduced ? "auto" : "smooth"});
+  const jump = el => log.scrollTo({top: el.offsetTop - 16, behavior: reduced ? "auto" : "smooth"});
+  function chipsFor(skip){
+    chips.innerHTML = faq.map(([q], i) => i === skip ? "" : `<button type="button" class="tp-chip${i === 4 ? " hot" : ""}" data-i="${i}">${i === 4 ? "Talk to our team →" : q}</button>`).join("");
+  }
+  const WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H9l-5 4V4a1 1 0 0 1 1-1z"/></svg>';
+  const types = ["Industrial","Medical","Laboratory","Warehouse","Transport"];
   function contact(){
     if (!form){
       form = document.createElement("form");
       form.className = "tp-contact";
       form.innerHTML = `<h3>Contact our team</h3><p>Send your requirement and continue the conversation on WhatsApp.</p>
         <div class="tp-fields">
-          <label>Your name<input name="name" autocomplete="name" required></label>
-          <label>Phone number<input name="phone" type="tel" autocomplete="tel" pattern="[0-9+ \\-]{8,16}" title="Enter a valid phone number" required></label>
-          <label class="wide">Your requirement<textarea name="need" rows="3" placeholder="Trolley type, load, quantity"></textarea></label>
+          <label class="fl"><input name="name" placeholder=" " autocomplete="name" required><span>Your name</span></label>
+          <label class="fl"><input name="phone" type="tel" placeholder=" " autocomplete="tel" pattern="[0-9+ \\-]{8,16}" title="Enter a valid phone number" required><span>Phone number</span></label>
+          <label class="fl wide"><textarea name="need" rows="3" placeholder=" "></textarea><span>Your requirement (load, quantity)</span></label>
         </div>
-        <div class="tp-contact__actions"><button type="submit" class="tp-btn">Send on WhatsApp</button><a class="tp-btn tp-btn--line" href="./contact.html">Open contact page</a></div>
+        <div class="tp-tags" role="group" aria-label="Trolley type">${types.map(t => `<button type="button" class="tp-tag" aria-pressed="false">${t}</button>`).join("")}</div>
+        <div class="tp-contact__actions"><button type="submit" class="tp-btn">${WA}Send on WhatsApp</button><a class="tp-btn tp-btn--line" href="./contact.html">Open contact page</a></div>
         <small>WhatsApp opens with your message ready. Press send there to deliver it.</small>`;
+      $$(".tp-tag", form).forEach(t => t.addEventListener("click", () => t.setAttribute("aria-pressed", t.getAttribute("aria-pressed") !== "true")));
       form.addEventListener("submit", e => {
         e.preventDefault();
-        const f = new FormData(form);
-        const text = `Hello V STEEL,\nName: ${f.get("name")}\nPhone: ${f.get("phone")}\nRequirement: ${f.get("need") || "Steel trolleys"}${asked.length ? "\nI was asking about: " + asked.join("; ") : ""}`;
-        window.open(wa(text), "_blank", "noopener");
+        const f = new FormData(form), picked = $$(".tp-tag[aria-pressed=true]", form).map(t => t.textContent);
+        const text = `Hello V STEEL,\nName: ${f.get("name")}\nPhone: ${f.get("phone")}${picked.length ? "\nTrolley type: " + picked.join(", ") : ""}\nRequirement: ${f.get("need") || "Steel trolleys"}${asked.length ? "\nI was asking about: " + asked.join("; ") : ""}`;
+        const url = wa(text);
+        window.open(url, "_blank", "noopener");
+        const d = document.createElement("div");
+        d.className = "tp-done";
+        d.innerHTML = `<svg viewBox="0 0 56 56" aria-hidden="true"><circle cx="28" cy="28" r="25"/><path d="M17 29l8 8 14-17"/></svg><div><strong></strong><p>WhatsApp should open with your message ready. If it did not, <a href="${url}" target="_blank" rel="noopener noreferrer">tap here</a>.</p></div>`;
+        $("strong", d).textContent = "Thank you, " + String(f.get("name")).split(" ")[0] + "!";
+        form.replaceWith(d); form = null; chips.innerHTML = ""; jump(d);
       });
     }
     log.append(form);
   }
-  $$(".tp-q").forEach((b, i) => b.addEventListener("click", () => {
+  function ask(i){
     if (busy) return;
     busy = true;
-    $$(".tp-q").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $$(".tp-q").forEach((x, k) => x.setAttribute("aria-pressed", k === i));
     if (i < 4 && !asked.includes(faq[i][0])) asked.push(faq[i][0]);
     form?.remove();
     const mine = add("tp-msg--you", faq[i][0]);
-    if (innerWidth <= 900) log.scrollIntoView({block:"center", behavior: reduced ? "auto" : "smooth"});
-    scrollTo_(mine);
+    jump(mine);
+    const t = document.createElement("div");
+    t.className = "tp-msg tp-msg--us tp-typing"; t.innerHTML = "<i></i><i></i><i></i>";
+    log.append(t);
     setTimeout(() => {
-      add("tp-msg--us", faq[i][1]);
-      contact();
-      scrollTo_(mine);
+      t.remove();
+      const a = add("tp-msg--us", faq[i][1]);
+      if (i === 4){ contact(); chips.innerHTML = ""; } else chipsFor(i);
+      jump(a);
       busy = false;
-    }, reduced ? 0 : 500);
-  }));
+    }, reduced ? 0 : 900);
+  }
+  $$(".tp-q").forEach((b, i) => b.addEventListener("click", () => ask(i)));
+  chips.addEventListener("click", e => { const c = e.target.closest(".tp-chip"); if (c) { ask(+c.dataset.i); if (innerWidth <= 900) $("#tpAsk").scrollIntoView({behavior: reduced ? "auto" : "smooth", block: "start"}); } });
+  add("tp-msg--us", "Welcome to V STEEL. Tap a question to begin.");
+  chipsFor(-1);
 
-  /* Reveal */
+  /* Reveal + count-up */
+  const count = el => {
+    const to = +el.dataset.c, from = to > 50 ? 0 : 0, t0 = performance.now();
+    (function f(t){ const k = Math.min(1, (t - t0) / 1600), e = 1 - Math.pow(1 - k, 3); el.textContent = Math.round(from + (to - from) * e); if (k < 1) requestAnimationFrame(f); })(t0);
+  };
   const rise = $$(".tp-rise");
   if ("IntersectionObserver" in window){
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add("is-in"); io.unobserve(e.target); } }), {threshold:.08});
+    const io = new IntersectionObserver(es => es.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add("is-in");
+      if (!reduced) $$("[data-c]", e.target).forEach(count);
+      io.unobserve(e.target);
+    }), {threshold:.1});
     rise.forEach(x => io.observe(x));
   } else rise.forEach(x => x.classList.add("is-in"));
 
-  /* Scroll */
-  const progress = $("#tpProgress"), top = $("#tpTop");
+  /* Scroll: progress trolley, wheel spin, app focus */
+  const progress = $("#tpProgress"), car = $("#tpCar"), top = $("#tpTop"), wheel = $("#tpWheel");
   let ticking = false;
   function frame(){
     ticking = false;
-    const max = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    const max = document.documentElement.scrollHeight - innerHeight, k = max > 0 ? scrollY / max : 0;
+    progress.style.transform = `scaleX(${k})`;
+    car.style.transform = `translateX(${k * (innerWidth - 42)}px)`;
+    wheel.style.setProperty("--rot", scrollY * .25 + "deg");
     top.classList.toggle("is-on", scrollY > 700);
     let on = 0;
     blocks.forEach((x, i) => { if (x.getBoundingClientRect().top < innerHeight * .55) on = i; });

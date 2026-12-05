@@ -11,7 +11,7 @@
 #navbar-placeholder {
   position: sticky;
   top: 0;
-  z-index: 1100;
+  z-index: 100000;
   width: 100%;
 }
 
@@ -512,6 +512,11 @@
 @import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@500;600;700;800&display=swap");
 
 @media (max-width: 1024px) {
+  #navbar-placeholder {
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
+
   html.vs-navigation-open,
   body.vs-navigation-open {
     overflow: hidden !important;
