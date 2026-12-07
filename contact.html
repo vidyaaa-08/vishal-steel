@@ -7,6 +7,9 @@
   <meta name="theme-color" content="#202124">
   <title>Contact V STEEL | Start a Project</title>
   <script src="./includes.js" defer></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Instrument+Sans:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
   <style>
     :root{
       --deep:#202124;--navy:#202124;--slate:#6b6d72;--steel:#F5F5F5;
@@ -21,6 +24,27 @@
     .contact-shell{width:min(1380px,calc(100% - 80px));margin-inline:auto}
     .contact-eyebrow{display:flex;align-items:center;gap:11px;margin:0;color:var(--slate);font-size:10px;font-weight:800;letter-spacing:.19em;text-transform:uppercase}
     .contact-eyebrow:before{content:"";width:29px;height:1px;background:currentColor}
+
+
+    /* CONTACT PAGE OPENING BANNER */
+    .contact-hero{position:relative;min-height:clamp(390px,52vw,620px);display:flex;align-items:center;overflow:hidden;background:#202124;color:#fff;isolation:isolate}
+    .contact-hero__image{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover;object-position:center 48%}
+    .contact-hero::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(20,21,23,.78) 0%,rgba(20,21,23,.48) 52%,rgba(20,21,23,.12) 100%),linear-gradient(0deg,rgba(20,21,23,.28),transparent 55%)}
+    .contact-hero__content{width:min(1380px,calc(100% - 80px));margin:0 auto;padding:100px 0 90px}
+    .contact-hero__eyebrow{margin:0 0 22px;color:#f5f5f5;font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase}
+    .contact-hero h1{max-width:850px;margin:0;color:#fff;font-size:clamp(54px,9vw,120px);font-weight:800;line-height:.88;letter-spacing:-.075em}
+    .contact-hero h1 span{display:block;color:#d8cfc5}
+    .contact-hero__text{max-width:500px;margin:26px 0 0;color:rgba(255,255,255,.88);font-size:16px;line-height:1.8}
+    .contact-hero__link{display:inline-flex;align-items:center;gap:18px;margin-top:30px;padding:15px 22px;background:#B51220;color:#fff;text-decoration:none;font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;transition:background .25s,transform .25s}
+    .contact-hero__link:hover{background:#8F0D18;transform:translateY(-3px)}
+    @media(max-width:760px){
+      .contact-hero{min-height:480px}
+      .contact-hero__image{object-position:58% center}
+      .contact-hero__content{width:calc(100% - 40px);padding:80px 0}
+      .contact-hero h1{font-size:clamp(52px,13vw,82px)}
+      .contact-hero__text{max-width:390px;font-size:14px}
+    }
+    @media(max-width:480px){.contact-hero{min-height:430px}.contact-hero__content{width:calc(100% - 32px)}}
 
     /* NEW EDITORIAL HERO */
     .contact-intro{position:relative;min-height:640px;padding:70px 0 76px;background:var(--ivory);isolation:isolate}
@@ -51,6 +75,51 @@
     .contact-quick__icon{display:grid;flex:0 0 42px;width:42px;height:42px;place-items:center;border:1px solid rgba(255,255,255,.38);border-radius:50%;font-size:16px;color:#F5F5F5}
     .contact-quick__label{display:block;margin-bottom:7px;color:#6b6d72;font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
     .contact-quick__value{display:block;color:#fff;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+
+    /* Interactive half-globe */
+    .pres{--red:#B51220;--dr:#8F0D18;--cream:#F3EEE8;--taupe:#D8CFC5;--ch:#202124;--mut:#5A554F;--hi:#E8505F;--d:'Bricolage Grotesque','Arial Narrow',Arial,sans-serif;--s:'Instrument Serif',Georgia,'Times New Roman',serif;--b:'Instrument Sans',Arial,Helvetica,sans-serif;--ease:cubic-bezier(.7,0,.15,1);position:relative;overflow:hidden;padding:clamp(70px,9vw,130px) 0 0;background:#f4f0e9;color:var(--ch);font-family:var(--b);isolation:isolate}
+    .pres .wrap{width:min(1320px,calc(100% - clamp(32px,7vw,112px)));margin-inline:auto}
+    .pres .t{max-width:20ch;margin:18px 0 0;font-size:clamp(2.4rem,5.4vw,5.6rem);line-height:.98}
+    .pres .t em{font-family:var(--s);font-weight:400;font-style:italic;letter-spacing:-.02em;color:var(--red)}
+    .pres .eyebrow{display:flex;align-items:center;gap:12px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red)}
+    .pres .eyebrow::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:currentColor}
+    .pres .copy{margin-top:22px;max-width:56ch;color:#625d56;font-size:15px;line-height:1.85}
+    .pres__stage{position:relative;height:clamp(620px,70vw,850px);margin-top:clamp(32px,5vw,64px);overflow:hidden;isolation:isolate}
+    .pres__stage::before{position:absolute;inset:0;z-index:0;background:radial-gradient(ellipse at 50% 96%,rgba(207,198,186,.25),transparent 58%);content:"";pointer-events:none}
+    .pres__globe{position:absolute;z-index:1;top:calc(100% - clamp(105px,12vw,145px));left:50%;width:min(1140px,190vw);aspect-ratio:1;transform:translate(-50%,calc(-50% + var(--pres-shift,0px)));transform-origin:50% 50%;will-change:transform}
+    .pres__stage.is-visible .pres__globe{animation:pres-earth-reveal .9s var(--ease) both}
+    @keyframes pres-earth-reveal{from{opacity:0;transform:translate(-50%,calc(-50% + 25px)) scale(.97)}to{opacity:1;transform:translate(-50%,calc(-50% + var(--pres-shift,0px))) scale(1)}}
+    .pres__globe img,.pres__pins{position:absolute;inset:0;display:block;width:100%;height:100%}
+    .pres__globe img{object-fit:contain}
+    .pres__pins{overflow:visible}
+    .pres__pin{cursor:pointer;outline:none;touch-action:manipulation}
+    .pres__leader{stroke:#a78f7d;stroke-width:1.5;stroke-dasharray:3 3;opacity:.8;pointer-events:none}
+    .pres__city-point{fill:#a8432d;stroke:#fffaf4;stroke-width:2;pointer-events:none}
+    .pres__pin-hit{fill:transparent}
+    .pres__pin-pulse{fill:none;stroke:#d45437;stroke-width:2;transform-box:fill-box;transform-origin:center;animation:pres-pulse 2.8s ease-out infinite}
+    .pres__pin-shape{fill:#c64f32;stroke:#fffaf4;stroke-width:2.5;stroke-linejoin:round;filter:drop-shadow(0 3px 4px #5a392944);transition:fill .2s,transform .25s}
+    .pres__pin-core{fill:#fffaf4}
+    .pres__pin:hover .pres__pin-shape,.pres__pin.is-active .pres__pin-shape,.pres__pin:focus-visible .pres__pin-shape{fill:#a83d27;transform:scale(1.17);transform-box:fill-box;transform-origin:center}
+    .pres__pin:focus-visible .pres__pin-hit{stroke:#202124;stroke-width:3}
+    .pres__pin.is-active .pres__pin-pulse{animation-duration:1.5s}
+    @keyframes pres-pulse{0%{transform:scale(.75);opacity:.7}100%{transform:scale(2.6);opacity:0}}
+    .pres__info{position:absolute;z-index:2;top:clamp(16px,3vw,34px);left:clamp(16px,4vw,48px);width:min(340px,calc(100% - 32px));padding:20px 24px 22px;border-left:3px solid #c64f32;background:rgba(250,248,243,.94);box-shadow:0 12px 35px #39332b12;backdrop-filter:blur(12px);transition:opacity .2s,transform .2s}
+    .pres__info.is-changing{opacity:.35;transform:translateY(5px)}
+    .pres__info h3{margin:0;font-size:clamp(1.4rem,2.4vw,2rem)}
+    .pres__info-label{display:block;margin-top:10px;color:#a8432d;font-size:10px;font-weight:700;letter-spacing:.15em;line-height:1.5;text-transform:uppercase}
+    .pres__info-services{margin:6px 0 0;color:#5a554f;font-size:13px;line-height:1.6}
+    .pres__instructions{margin:14px 0 0;color:#837c73;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase}
+    .pres__nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 24px;margin:0 auto;padding:10px 0 26px}
+    .pres__nav button{padding:8px 0;border:0;border-bottom:1px solid transparent;background:transparent;color:#716b63;font:500 12px var(--b);cursor:pointer;transition:color .2s,border-color .2s}
+    .pres__nav button:hover,.pres__nav button.is-active{border-color:#c64f32;color:#a8432d}
+    .pres__source{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .pres__source .loc{margin:0}
+    .contact-page main .pres h2{margin:18px 0 0;font-family:var(--d)!important;font-size:clamp(2.4rem,5.4vw,5.6rem)!important;font-weight:800;letter-spacing:-.04em!important;line-height:.98!important;text-transform:none!important}
+    .contact-page main .pres h3{font-family:var(--d)!important;font-size:clamp(1.4rem,2.4vw,2rem)!important;font-weight:800;letter-spacing:-.04em!important;line-height:1!important;text-transform:none!important}
+    .contact-page main .pres p{font-family:var(--b)!important}
+    .contact-page main .pres .copy{font-size:15px!important;line-height:1.85!important}
+    .contact-page main .pres .pres__info-services{font-size:13px!important;line-height:1.6!important}
+    .contact-page main .pres .pres__instructions{font-size:10px!important;line-height:1.5!important}
 
     /* FORM AREA - DARK STAGE / LIGHT FORM */
     .contact-enquiry{position:relative;padding:115px 0 125px;background:var(--steel);overflow:hidden}
@@ -126,6 +195,7 @@
       .contact-form-card{padding:38px 32px}
       .contact-work__grid{grid-template-columns:1fr 1fr;grid-template-rows:280px 220px}
       .work-card:first-child{grid-column:1/-1}
+      .pres__stage{height:clamp(560px,72vw,720px)}
     }
     @media(max-width:760px){
       .contact-shell{width:calc(100% - 40px)}
@@ -172,6 +242,16 @@
       .contact-work__head h2{font-size:43px}
       .contact-work__grid{grid-template-columns:1fr;grid-template-rows:260px 190px 190px}
       .work-card:first-child{grid-column:auto}
+    }
+    @media(max-width:560px){
+      .pres__stage{height:530px;margin-top:28px}
+      .pres__globe{width:190vw;top:calc(100% - 72px)}
+      .pres__info{top:12px;left:12px;right:12px;width:auto;padding:16px 18px}
+      .pres__nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px;margin-top:4px;padding-bottom:24px}
+      .pres__nav button{text-align:left}
+      .pres__instructions{margin-top:10px}
+    }
+    @media(max-width:480px){
       #contact-top{right:14px;bottom:14px;width:44px;height:44px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
@@ -180,39 +260,55 @@
 <body class="contact-page">
   <div id="navbar-placeholder"></div>
   <main id="top">
-    <section class="contact-intro" aria-labelledby="contact-title">
-      <div class="contact-shell contact-intro__grid">
-        <div class="contact-intro__copy contact-reveal">
-          <p class="contact-eyebrow">Vishal Steel Products / Contact</p>
-          <h1 id="contact-title">Let's make<br><span>it work.</span></h1>
-          <p class="contact-intro__lead">From a single steel product to a complete workspace requirement, tell us what you are planning. Our team will help you take the next step.</p>
-          <div class="contact-intro__actions">
-            <a class="contact-primary-link" href="#form-section">Start an enquiry <span aria-hidden="true">↘</span></a>
-            <span class="contact-intro__note">Product enquiries · Custom requirements · Project discussions</span>
-          </div>
-        </div>
-        <div class="contact-intro__visual contact-reveal">
-          <img src="./assets/images/contact2.png" alt="Contemporary office furniture application by V STEEL" fetchpriority="high">
-          <span class="contact-intro__visual-index">V / S — 01</span>
-          <span class="contact-intro__visual-tag">Designed for everyday performance</span>
-        </div>
+ 
+
+  
+    <section class="contact-hero" aria-labelledby="contact-hero-title">
+      <img class="contact-hero__image" src="./assets/images/contact.png" alt="V STEEL Products contact and project enquiry" fetchpriority="high">
+      <div class="contact-hero__content">
+        <p class="contact-hero__eyebrow">V STEEL PRODUCTS / CONTACT</p>
+        <h1 id="contact-hero-title">Let’s start a <span>conversation.</span></h1>
+        <p class="contact-hero__text">Have a requirement for steel furniture, storage or a customised solution? Tell us what you need and let’s discuss your project.</p>
+        <a class="contact-hero__link" href="#form-section">Start an enquiry <span aria-hidden="true">↗</span></a>
       </div>
-      <span class="contact-intro__vertical" aria-hidden="true">V STEEL / Open for enquiries</span>
     </section>
 
-    <section class="contact-quick" aria-label="Quick contact details">
-      <div class="contact-shell contact-quick__grid">
-        <a class="contact-quick__item" href="tel:+9183879 97777">
-          <span class="contact-quick__icon" aria-hidden="true">↗</span>
-          <span><span class="contact-quick__label">Call our team</span><span class="contact-quick__value">+91 83879 97777</span></span>
-        </a>
-        <a class="contact-quick__item" href="mailto:sales@vishalsteelproducts.com">
-          <span class="contact-quick__icon" aria-hidden="true">@</span>
-          <span><span class="contact-quick__label">Email enquiries</span><span class="contact-quick__value">sales@vishalsteelproducts.com</span></span>
-        </a>
-        <div class="contact-quick__item">
-          <span class="contact-quick__icon" aria-hidden="true">⌖</span>
-          <span><span class="contact-quick__label">Visit us</span><span class="contact-quick__value">Vasai East, Maharashtra</span></span>
+    <section class="pres" id="chameza-presence">
+      <div class="wrap">
+        <p class="eyebrow">Chameza Group Nationwide Presence</p>
+        <h2 class="t">Multi-Material Manufacturing Across <em>15+</em> Major Industrial Hubs</h2>
+        <p class="copy">40+ Years of Excellence: Delivering Healthcare, Laboratory, Industrial &amp; HVAC Solutions Pan-India.</p>
+        <div class="pres__stage" id="presenceStage">
+          <div class="pres__globe" id="presenceGlobe">
+            <img src="./assets/images/chameza-world-hemisphere.svg" alt="" width="1200" height="1200" decoding="async">
+            <svg class="pres__pins" id="presencePins" viewBox="0 0 1200 1200" role="group" aria-label="Interactive map locations"></svg>
+          </div>
+          <aside class="pres__info" id="presenceInfo" aria-live="polite" aria-atomic="true">
+            <h3 id="presenceCity">Mumbai – Vasai</h3>
+            <span class="pres__info-label" id="presenceRole">Manufacturing Headquarters</span>
+            <p class="pres__info-services" id="presenceServices">Healthcare &amp; HVAC Solutions</p>
+            <p class="pres__instructions">Select a pin to explore our regional network</p>
+          </aside>
+        </div>
+        <nav class="pres__nav" id="presenceNav" aria-label="Choose a regional location">
+          <button type="button" data-location-index="0">Mumbai – Vasai</button>
+          <button type="button" data-location-index="1">Delhi NCR</button>
+          <button type="button" data-location-index="2">Bangalore</button>
+          <button type="button" data-location-index="3">Chennai</button>
+          <button type="button" data-location-index="4">Pune</button>
+          <button type="button" data-location-index="5">Hyderabad</button>
+          <button type="button" data-location-index="6">Kolkata</button>
+          <button type="button" data-location-index="7">Ahmedabad</button>
+        </nav>
+        <div class="pres__source" aria-hidden="true">
+          <article class="loc"><h3>Mumbai – Vasai</h3><p><b>Manufacturing Headquarters</b>Healthcare &amp; HVAC Solutions</p></article>
+          <article class="loc"><h3>Delhi NCR</h3><p><b>North India Operations</b>Industrial &amp; Laboratory Solutions</p></article>
+          <article class="loc"><h3>Bangalore</h3><p><b>Tech &amp; Research Hub</b>Laboratory Fume Hoods &amp; IT Furniture</p></article>
+          <article class="loc"><h3>Chennai</h3><p><b>South Regional Center</b>Healthcare &amp; Industrial Solutions</p></article>
+          <article class="loc"><h3>Pune</h3><p><b>Manufacturing &amp; HVAC Hub</b>Complete Turnkey Solutions</p></article>
+          <article class="loc"><h3>Hyderabad</h3><p><b>Pharma &amp; IT Solutions</b>Laboratory &amp; Office Furniture</p></article>
+          <article class="loc"><h3>Kolkata</h3><p><b>Eastern Region Center</b>Industrial &amp; Educational Solutions</p></article>
+          <article class="loc"><h3>Ahmedabad</h3><p><b>West Zone Operations</b>Chemical &amp; Industrial Solutions</p></article>
         </div>
       </div>
     </section>
@@ -349,6 +445,128 @@
     window.addEventListener("scroll",updateTopButton,{passive:true});
     topButton.addEventListener("click",()=>window.scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
     updateTopButton();
+
+    /* ---------- Interactive orthographic Earth ---------- */
+    const $ = (s, c = document) => c.querySelector(s);
+    const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+    const locations = $$(".pres__source .loc");
+    const pinsSvg = $("#presencePins"), info = $("#presenceInfo");
+    const city = $("#presenceCity"), role = $("#presenceRole"), services = $("#presenceServices");
+    const navButtons = $$("#presenceNav button");
+    const NS = "http://www.w3.org/2000/svg";
+    const pinCoords = [
+      { lat: 19.076, lon: 72.878, dx: -45, dy: -20 },
+      { lat: 28.614, lon: 77.209, dx: -15, dy: -45 },
+      { lat: 12.972, lon: 77.594, dx: -40, dy: -40 },
+      { lat: 13.083, lon: 80.271, dx: 70, dy: -20 },
+      { lat: 18.520, lon: 73.856, dx: 55, dy: 25 },
+      { lat: 17.385, lon: 78.487, dx: 50, dy: -25 },
+      { lat: 22.573, lon: 88.364, dx: 30, dy: -20 },
+      { lat: 23.023, lon: 72.571, dx: -65, dy: -40 }
+    ];
+    const makeSvg = (tag, attrs, parent) => {
+      const element = document.createElementNS(NS, tag);
+      Object.entries(attrs).forEach(([key, value]) => element.setAttribute(key, value));
+      parent.appendChild(element);
+      return element;
+    };
+    const mapPins = locations.map((loc, index) => {
+      const { lat, lon } = pinCoords[index];
+      const phi = lat * Math.PI / 180, phi0 = 25 * Math.PI / 180, delta = (lon - 77) * Math.PI / 180;
+      const actualX = 600 + 550 * Math.cos(phi) * Math.sin(delta);
+      const actualY = 600 - 550 * (Math.cos(phi0) * Math.sin(phi) - Math.sin(phi0) * Math.cos(phi) * Math.cos(delta));
+      const x = actualX + pinCoords[index].dx, y = actualY + pinCoords[index].dy;
+      const name = $("h3", loc).textContent.trim();
+      const group = makeSvg("g", {
+        class: "pres__pin",
+        transform: `translate(${x.toFixed(1)} ${y.toFixed(1)})`,
+        tabindex: "0",
+        role: "button",
+        "aria-pressed": "false",
+        "aria-label": `${name}: ${$("b", loc).textContent.trim()}; ${Array.from($("p", loc).childNodes).filter(node => node.nodeType === Node.TEXT_NODE).map(node => node.textContent.trim()).join(" ").trim()}`
+      }, pinsSvg);
+      makeSvg("title", {}, group).textContent = name;
+      makeSvg("line", { class: "pres__leader", x1: (actualX - x).toFixed(1), y1: (actualY - y).toFixed(1), x2: 0, y2: 0 }, group);
+      makeSvg("circle", { class: "pres__city-point", cx: (actualX - x).toFixed(1), cy: (actualY - y).toFixed(1), r: 5 }, group);
+      makeSvg("circle", { class: "pres__pin-pulse", cx: 0, cy: -10, r: 11, style: `animation-delay:${index * .22}s` }, group);
+      makeSvg("circle", { class: "pres__pin-hit", cx: 0, cy: -10, r: 25 }, group);
+      makeSvg("path", { class: "pres__pin-shape", d: "M0 0C-4-5-12-13-12-20a12 12 0 1 1 24 0C12-13 4-5 0 0Z" }, group);
+      makeSvg("circle", { class: "pres__pin-core", cx: 0, cy: -20, r: 3.2 }, group);
+      group.addEventListener("click", () => selectLocation(index));
+      group.addEventListener("keydown", event => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          selectLocation(index);
+        } else if (["ArrowRight", "ArrowDown", "ArrowLeft", "ArrowUp", "Home", "End"].includes(event.key)) {
+          event.preventDefault();
+          const next = event.key === "Home" ? 0 : event.key === "End" ? mapPins.length - 1 :
+            (index + (event.key === "ArrowRight" || event.key === "ArrowDown" ? 1 : -1) + mapPins.length) % mapPins.length;
+          mapPins[next].focus();
+        }
+      });
+      return group;
+    });
+    let activeLocation = -1, updateToken = 0;
+    function selectLocation(index) {
+      if (!locations[index] || index === activeLocation) return;
+      activeLocation = index;
+      const loc = locations[index], paragraph = $("p", loc);
+      const token = ++updateToken;
+      info.classList.add("is-changing");
+      mapPins.forEach((pin, i) => {
+        const active = i === index;
+        pin.classList.toggle("is-active", active);
+        pin.setAttribute("aria-pressed", String(active));
+      });
+      navButtons.forEach((button, i) => {
+        const active = i === index;
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+      });
+      window.setTimeout(() => {
+        if (token !== updateToken) return;
+        city.textContent = $("h3", loc).textContent.trim();
+        role.textContent = $("b", loc).textContent.trim();
+        services.textContent = Array.from(paragraph.childNodes)
+          .filter(node => node.nodeType === Node.TEXT_NODE)
+          .map(node => node.textContent.trim()).join(" ").trim();
+        info.classList.remove("is-changing");
+      }, reduced ? 0 : 100);
+    }
+    navButtons.forEach((button, index) => button.addEventListener("click", () => selectLocation(index)));
+    selectLocation(0);
+
+    const presenceStage = document.getElementById("presenceStage");
+    const globe = document.getElementById("presenceGlobe");
+    if ("IntersectionObserver" in window) {
+      const revealEarth = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          presenceStage.classList.add("is-visible");
+          revealEarth.disconnect();
+        }
+      }, { threshold: .12 });
+      revealEarth.observe(presenceStage);
+    } else {
+      presenceStage.classList.add("is-visible");
+    }
+    if (!reduced) {
+      let parallaxTick = false;
+      const updateEarth = () => {
+        parallaxTick = false;
+        const bounds = presenceStage.getBoundingClientRect();
+        const progress = (innerHeight - bounds.top) / (innerHeight + bounds.height);
+        const shift = (Math.max(0, Math.min(1, progress)) - .5) * 22;
+        globe.style.setProperty("--pres-shift", `${shift.toFixed(1)}px`);
+      };
+      const requestEarthUpdate = () => {
+        if (parallaxTick) return;
+        parallaxTick = true;
+        requestAnimationFrame(updateEarth);
+      };
+      window.addEventListener("scroll", requestEarthUpdate, { passive: true });
+      window.addEventListener("resize", requestEarthUpdate, { passive: true });
+      updateEarth();
+    }
   })();
   </script>
 </body>
