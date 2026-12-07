@@ -103,7 +103,12 @@
         ? Math.min(1, Math.max(0, window.scrollY / maxScroll))
         : 0;
       if (fill) fill.style.transform = `scaleX(${progress})`;
+      updateIconVisibility();
       updateIconPosition(progress);
+    }
+
+    function updateIconVisibility() {
+      movingIcon.classList.toggle("vs-scroll-progress__icon--visible", window.scrollY > 100);
     }
 
     function updateIconPosition(progress) {
@@ -121,6 +126,7 @@
       const progress = Number.isFinite(parsedProgress)
         ? Math.min(1, Math.max(0, parsedProgress))
         : currentProgress;
+      updateIconVisibility();
       updateIconPosition(progress);
     }
 
@@ -142,6 +148,7 @@
 
     window.addEventListener("resize", positionIndicator, { passive: true });
     window.addEventListener("load", positionIndicator, { once: true });
+    updateIconVisibility();
     positionIndicator();
   }
 
