@@ -255,6 +255,123 @@
       #contact-top{right:14px;bottom:14px;width:44px;height:44px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  
+
+
+
+/* CONTACT LOCATION SECTION */
+
+.contact-location {
+    padding: 90px 0;
+    background: #f3eee8;
+    color: #202124;
+}
+
+.contact-location__header {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    gap: 70px;
+    align-items: center;
+    margin-bottom: 45px;
+}
+
+.contact-location__header h2 {
+    font-size: clamp(45px, 6vw, 76px);
+    line-height: 1;
+    letter-spacing: -3px;
+    margin: 20px 0;
+    color: #202124;
+}
+
+.contact-location__header h2 span {
+    color: #B51220;
+}
+
+.contact-location__intro {
+    max-width: 480px;
+    color: #666;
+    line-height: 1.8;
+    font-size: 15px;
+}
+
+.contact-location__address {
+    padding-left: 35px;
+    border-left: 3px solid #B51220;
+}
+
+.contact-location__label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    color: #B51220;
+}
+
+.contact-location__address h3 {
+    font-size: 25px;
+    margin: 18px 0 10px;
+}
+
+.contact-location__address p {
+    font-size: 15px;
+    line-height: 1.9;
+    color: #555;
+}
+
+.contact-location__button {
+    display: inline-flex;
+    align-items: center;
+    gap: 25px;
+    margin-top: 18px;
+    padding: 15px 22px;
+    background: #B51220;
+    color: #fff;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    transition: .3s ease;
+}
+
+.contact-location__button:hover {
+    background: #202124;
+    transform: translateY(-3px);
+}
+
+.contact-location__map {
+    width: 100%;
+    height: 430px;
+    overflow: hidden;
+    border: 1px solid rgba(32,33,36,.2);
+    background: #e8e3dc;
+}
+
+.contact-location__map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+    filter: none !important;
+}
+
+@media(max-width: 768px) {
+    .contact-location {
+        padding: 60px 0;
+    }
+
+    .contact-location__header {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .contact-location__address {
+        padding-left: 20px;
+    }
+
+    .contact-location__map {
+        height: 320px;
+    }
+}
+
   </style>
 </head>
 <body class="contact-page">
@@ -263,15 +380,34 @@
  
 
   
-    <section class="contact-hero" aria-labelledby="contact-hero-title">
-      <img class="contact-hero__image" src="./assets/images/contact.png" alt="V STEEL Products contact and project enquiry" fetchpriority="high">
-      <div class="contact-hero__content">
-        <p class="contact-hero__eyebrow">V STEEL PRODUCTS / CONTACT</p>
-        <h1 id="contact-hero-title">Let’s start a <span>conversation.</span></h1>
-        <p class="contact-hero__text">Have a requirement for steel furniture, storage or a customised solution? Tell us what you need and let’s discuss your project.</p>
-        <a class="contact-hero__link" href="#form-section">Start an enquiry <span aria-hidden="true">↗</span></a>
-      </div>
-    </section>
+
+<section class="contact-hero" aria-labelledby="contact-hero-title">
+  <img class="contact-hero__image" src="./assets/images/contact.png" alt="V STEEL Products contact and project enquiry" fetchpriority="high">
+
+  <div class="contact-hero__content">
+    <p class="contact-hero__eyebrow">V STEEL PRODUCTS / LET'S BUILD TOGETHER</p>
+
+    <h1 id="contact-hero-title">
+      Tell us what you <span>need. We'll make it.</span>
+    </h1>
+
+    <p class="contact-hero__text">
+      Looking for laboratory furniture, steel cabinets, storage solutions
+      or custom fabrication? Share your requirements through our quick
+      enquiry form. Our team will review your details and get in touch
+      to discuss the right solution for your space.
+    </p>
+
+    <a class="contact-hero__link" href="#form-section">
+      Fill Out The Enquiry Form <span aria-hidden="true">↗</span>
+    </a>
+
+    <p class="contact-hero__note">
+      Share your requirement. Let's get your project started.
+    </p>
+  </div>
+</section>
+
 
     <section class="pres" id="chameza-presence">
       <div class="wrap">
@@ -335,7 +471,6 @@
             <div class="field" data-field="name"><label for="name">Full Name <span class="req">*</span></label><input type="text" id="name" name="name" placeholder="Enter your full name" autocomplete="name"><span class="error-msg">Please enter a valid name.</span></div>
             <div class="field" data-field="email"><label for="email">Email Address <span class="req">*</span></label><input type="email" id="email" name="email" placeholder="name@company.com" autocomplete="email"><span class="error-msg">Please enter a valid email address.</span></div>
             <div class="field" data-field="phone"><label for="phone">Phone Number <span class="req">*</span></label><input type="tel" id="phone" name="phone" placeholder="10-digit mobile number" autocomplete="tel"><span class="error-msg">Please enter a valid 10-digit phone number.</span></div>
-            <div class="field" data-field="address"><label for="address">Address <span class="req">*</span></label><input type="text" id="address" name="address" placeholder="City / site address" autocomplete="street-address"><span class="error-msg">Please enter your address.</span></div>
             <div class="field field--full" data-field="services">
               <label>Select Services <span class="req">*</span></label>
               <div class="services-grid">
@@ -353,7 +488,7 @@
               <div class="security-row"><span class="q-text" id="securityQuestion">What is 1 + 1?</span><input type="text" inputmode="numeric" class="q-input" id="securityAnswer" placeholder="Answer" aria-label="Security answer"><button type="button" class="new-q-btn" id="newQuestionBtn">New Question</button></div>
               <span class="error-msg">Please solve the math problem.</span>
             </div>
-            <div class="field field--full" data-field="message"><label for="message">Message <span class="req">*</span></label><textarea id="message" name="message" placeholder="Tell us about your product, quantity, dimensions or project requirement (minimum 10 characters)"></textarea><span class="error-msg">Please enter a message (minimum 10 characters).</span></div>
+            <div class="field field--full" data-field="message"><label for="message">Requirement of details <span class="req">*</span></label><textarea id="message" name="message" placeholder="Tell us about your product, quantity, dimensions or project requirement (minimum 10 characters)"></textarea><span class="error-msg">Please enter a message (minimum 10 characters).</span></div>
             <button type="submit" class="submit-btn" id="submitBtn"><span>Submit enquiry</span><span aria-hidden="true">↗</span></button>
           </form>
           <div class="form-success" id="formSuccess"><div class="success-icon" aria-hidden="true">✓</div><h3>Thank you.</h3><p>Your form passed the on-page validation. Please connect this form to your enquiry backend/email service to deliver submissions to the V STEEL team.</p></div>
@@ -361,19 +496,52 @@
       </div>
     </section>
 
-    <section class="contact-work" aria-labelledby="work-title">
-      <div class="contact-shell">
-        <header class="contact-work__head contact-reveal">
-          <div><p class="contact-eyebrow">A look at our work</p><h2 id="work-title">Solutions across spaces.</h2></div>
-          <a href="./Project.html">Explore project portfolio ↗</a>
-        </header>
-        <div class="contact-work__grid contact-reveal">
-          <article class="work-card"><img src="./assets/images/contact2.png" alt="Contemporary office furniture project" loading="lazy"><h3>Contemporary office environments</h3></article>
-          <article class="work-card"><img src="./assets/images/contact3.png" alt="Industrial storage systems" loading="lazy"><h3>Industrial storage</h3></article>
-          <article class="work-card"><img src="./assets/images/contact1.png" alt="Custom steel fabrication" loading="lazy"><h3>Custom fabrication</h3></article>
-        </div>
+<section class="contact-location" id="our-location" aria-labelledby="location-title">
+  <div class="contact-shell">
+
+    <div class="contact-location__header">
+      <div>
+        <p class="contact-eyebrow">V STEEL PRODUCTS / FIND US</p>
+        <h2 id="location-title">Our <span>Location.</span></h2>
+        <p class="contact-location__intro">
+          Visit Vishal Steel Products and connect with our team
+          for laboratory furniture, steel storage and custom
+          manufacturing solutions.
+        </p>
       </div>
-    </section>
+
+      <div class="contact-location__address">
+        <span class="contact-location__label">OUR MANUFACTURING FACILITY</span>
+        <h3>Vishal Steel Products</h3>
+        <p>
+          Wakanpada, Nalasopara East,<br>
+          Vasai-Virar, Maharashtra 401208,<br>
+          India.
+        </p>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=Vishal+Steel+Products%2C+Wakanpada%2C+Nalasopara+East%2C+Vasai-Virar%2C+Maharashtra+401208"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="contact-location__button">
+          GET DIRECTIONS <span>↗</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-location__map">
+      <iframe
+        src="https://www.google.com/maps?q=Vishal%20Steel%20Products%2C%20Wakanpada%2C%20Nalasopara%20East%2C%20Vasai-Virar%2C%20Maharashtra%20401208&output=embed"
+        title="Vishal Steel Products Location Map"
+        loading="lazy"
+        allowfullscreen
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+
+  </div>
+</section>
+
   </main>
   <div id="footer-placeholder"></div>
   <button id="contact-top" type="button" aria-label="Back to top"><span aria-hidden="true">↑</span></button>

@@ -106,7 +106,7 @@ body{margin:0;background:var(--cream);color:var(--text-dark);font:400 18px/1.65 
 .hbar i{display:block;height:100%;background:var(--primary-red);transform-origin:left;transform:scaleX(0)}
 
 /* 5. Where they work: scroll-driven swap */
-.ev{background:color-mix(in srgb,var(--taupe) 45%,var(--cream))}
+.ev{position:relative;background:color-mix(in srgb,var(--taupe) 45%,var(--cream))}
 .ev .stick{display:grid;grid-template-columns:1fr 1fr;gap:5vw;align-items:center;padding:var(--nav) max(24px,calc((100% - 1280px)/2)) 0}
 .ev h2{font-size:clamp(40px,5vw,76px);margin-bottom:34px}
 .ev li{list-style:none;border-top:2px solid var(--charcoal);cursor:pointer}
@@ -117,9 +117,16 @@ body{margin:0;background:var(--cream);color:var(--text-dark);font:400 18px/1.65 
 .ev li.on div{grid-template-rows:1fr}
 .ev li div p{overflow:hidden;max-width:26em;color:var(--text-muted)}
 .ev li.on div p{padding-bottom:16px}
-.evi{position:relative;height:calc(100vh - var(--nav) - 60px);max-height:720px;border-radius:4px;overflow:hidden;background:var(--taupe)}
-.evi>div{position:absolute;inset:0;background:var(--taupe)}
-.evi img{width:100%;height:100%;object-fit:contain}
+.evi{position:relative;height:calc(100vh - var(--nav) - 60px);max-height:720px;min-height:420px;border-radius:4px;overflow:hidden;background:var(--taupe)}
+.evi>div{position:absolute;inset:0;background:var(--taupe);will-change:clip-path,opacity;transition:opacity .35s ease}
+.evi>div.is-hover-active{opacity:1!important;clip-path:none!important}
+.evi.is-hovering>div:not(.is-hover-active){opacity:0!important}
+.evi>div:first-child{z-index:1}
+.evi>div:nth-child(2){z-index:2}
+.evi>div:nth-child(3){z-index:3}
+.evi>div:nth-child(4){z-index:4}
+.evi>div:nth-child(5){z-index:5}
+.evi img{width:100%;height:100%;object-fit:cover;object-position:center}
 
 /* 6. FAQ */
 .faq{padding:clamp(80px,10vw,150px) 0;background:var(--cream)}
@@ -160,8 +167,8 @@ body{margin:0;background:var(--cream);color:var(--text-dark);font:400 18px/1.65 
   .hero{padding-bottom:40px}
   .hintro{width:78vw}
   .hcard img{height:40vh}
-  .ev .stick{grid-template-columns:minmax(0,1fr);grid-template-rows:36vh auto;gap:16px;align-content:start}
-  .evi{order:-1;height:36vh}
+  .ev .stick{position:relative;top:auto;height:auto;min-height:0;overflow:visible;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;gap:18px;align-content:start;padding:42px 24px 56px}
+  .evi{order:-1;height:36vh;min-height:240px;max-height:360px}
   .ev h2{margin-bottom:14px;font-size:36px}
   .ev li b{font-size:26px;padding:10px 0}
   .faq .wrap{grid-template-columns:minmax(0,1fr);gap:36px}
@@ -308,12 +315,61 @@ body{margin:0;background:var(--cream);color:var(--text-dark);font:400 18px/1.65 
   /* horizontal range */
   const hs = $("#range"), track = $("#track"), hbar = $("#hbar");
   function sizeHs(){ if (!reduced) hs.style.height = (track.scrollWidth - innerWidth + innerHeight) + "px"; }
-  /* where they work */
+  /* where they work: pinned scroll sequence on desktop, direct image switching on mobile */
   const ev = $("#ev"), lis = $$("#evList li"), evi = $$("#evi>div");
-  lis.forEach((li, i) => li.addEventListener("click", () => {
+  const mobileEv = matchMedia("(max-width:800px)");
+  function setEvHeight(){
+    if (!reduced && !mobileEv.matches) {
+      ev.style.height = `${innerHeight * lis.length}px`;
+      ev.querySelector(".stick").style.position = "sticky";
+    } else {
+      ev.style.height = "auto";
+      const stick = ev.querySelector(".stick");
+      stick.style.position = "relative";
+      stick.style.top = "auto";
+      stick.style.height = "auto";
+      stick.style.overflow = "visible";
+    }
+  }
+  let hoveredEvIndex = null;
+  function activateEv(index){
+    lis.forEach((li,i)=>li.classList.toggle("on",i===index));
+    evi.forEach((panel,i)=>{
+      panel.classList.toggle("is-hover-active", i===index);
+      if (mobileEv.matches || reduced) {
+        panel.style.display = i===index ? "block" : "none";
+        panel.style.clipPath = "none";
+      } else {
+        panel.style.display = "block";
+        panel.style.clipPath = i===0 ? "none" : `inset(100% 0 0 0)`;
+      }
+    });
+  }
+  lis.forEach((li, i) => {
+    li.addEventListener("pointerenter", event => {
+      if (event.pointerType === "touch" || mobileEv.matches || reduced) return;
+      hoveredEvIndex = i;
+      evi.forEach((panel, panelIndex) => panel.classList.toggle("is-hover-active", panelIndex === i));
+      evi[0]?.parentElement.classList.add("is-hovering");
+      lis.forEach((item, itemIndex) => item.classList.toggle("on", itemIndex === i));
+    });
+    li.addEventListener("click", () => {
+    if (mobileEv.matches || reduced) {
+      activateEv(i);
+      return;
+    }
     const r = ev.getBoundingClientRect(), span = ev.offsetHeight - innerHeight;
-    scrollTo({top: scrollY + r.top + span * (i + .5) / lis.length, behavior: reduced ? "auto" : "smooth"});
-  }));
+    scrollTo({top: scrollY + r.top + span * (i + .5) / lis.length, behavior: "smooth"});
+    });
+  });
+  ev.addEventListener("pointerleave", event => {
+    if (event.pointerType === "touch" || mobileEv.matches || reduced) return;
+    hoveredEvIndex = null;
+    evi.classList.remove("is-hovering");
+    frame();
+  });
+  setEvHeight();
+  if (mobileEv.matches || reduced) activateEv(0);
   /* hero background slider */
   const bsS = $$(".bs-s"), ticks = $$("#bsTicks button"); let cur = 0, timer;
   function go(n){
@@ -346,18 +402,24 @@ body{margin:0;background:var(--cream);color:var(--text-dark);font:400 18px/1.65 
       track.style.transform = `translateX(${-hp * dist}px)`;
       hbar.style.transform = `scaleX(${hp})`;
 
-      const ep = prog(ev), n = lis.length, idx = Math.min(n - 1, Math.floor(ep * n));
-      lis.forEach((l, i) => l.classList.toggle("on", i === idx));
-      evi.forEach((d, i) => { if (i) d.style.clipPath = `inset(${(1 - ease(clamp((ep * n - i) / .5))) * 100}% 0 0 0)`; });
-    } else evi.forEach((d, i) => { d.style.display = i ? "none" : "block"; });
+      if (!mobileEv.matches && hoveredEvIndex === null) {
+        const ep = prog(ev), n = lis.length, idx = Math.min(n - 1, Math.floor(ep * n));
+        lis.forEach((l, i) => l.classList.toggle("on", i === idx));
+        evi.forEach((d, i) => {
+          if (!i) { d.style.clipPath = "none"; return; }
+          const reveal = ease(clamp((ep * n - i) / .72));
+          d.style.clipPath = `inset(${(1 - reveal) * 100}% 0 0 0)`;
+        });
+      }
+    } else if (!mobileEv.matches) activateEv(0);
 
     const e = $("#end").getBoundingClientRect();
     if (e.top < innerHeight * .75) $("#end").classList.add("in");
   }
   let ticking = false;
   addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(() => { ticking = false; frame(); }); } }, {passive:true});
-  addEventListener("resize", () => { sizeHs(); frame(); });
-  addEventListener("load", () => { sizeHs(); frame(); });
+  addEventListener("resize", () => { setEvHeight(); sizeHs(); frame(); });
+  addEventListener("load", () => { setEvHeight(); sizeHs(); frame(); });
   sizeHs(); frame();
 
   /* continuous loop: floating images + marquee */

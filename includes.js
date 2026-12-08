@@ -152,26 +152,14 @@
     positionIndicator();
   }
 
-  function initializeImageExplore() {
-    if (document.documentElement.dataset.vsImageExploreInitialized === "true") return;
-    document.documentElement.dataset.vsImageExploreInitialized = "true";
+  function initializeImageZoom() {
+    if (document.documentElement.dataset.vsImageZoomInitialized === "true") return;
+    document.documentElement.dataset.vsImageZoomInitialized = "true";
 
     const hoverQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
     const reducedMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     const zoomAnimations = new WeakMap();
-    const explore = document.createElement("span");
-    explore.className = "vs-image-explore";
-    explore.textContent = "EXPLORE";
-    explore.setAttribute("aria-hidden", "true");
-    document.body.appendChild(explore);
-
     let activeImage = null;
-    let frame = 0;
-    let pointerX = -1;
-    let pointerY = -1;
-    let currentX = 0;
-    let currentY = 0;
-    let hasCurrentPosition = false;
 
     function imageAtPoint(event) {
       for (const element of document.elementsFromPoint(event.clientX, event.clientY)) {
@@ -239,46 +227,6 @@
       return false;
     }
 
-    function visibleBounds(image) {
-      const rect = image.getBoundingClientRect();
-      const bounds = {
-        left: Math.max(0, rect.left),
-        top: Math.max(0, rect.top),
-        right: Math.min(window.innerWidth, rect.right),
-        bottom: Math.min(window.innerHeight, rect.bottom)
-      };
-
-      for (let parent = image.parentElement; parent && parent !== document.documentElement; parent = parent.parentElement) {
-        const style = window.getComputedStyle(parent);
-        const parentRect = parent.getBoundingClientRect();
-
-        if (style.overflowX !== "visible") {
-          bounds.left = Math.max(bounds.left, parentRect.left);
-          bounds.right = Math.min(bounds.right, parentRect.right);
-        }
-        if (style.overflowY !== "visible") {
-          bounds.top = Math.max(bounds.top, parentRect.top);
-          bounds.bottom = Math.min(bounds.bottom, parentRect.bottom);
-        }
-      }
-
-      return bounds;
-    }
-
-    function pointerPosition(image, bounds, diameter) {
-      const rect = image.getBoundingClientRect();
-      const radius = diameter / 2;
-      const minX = bounds.left - rect.left + radius;
-      const maxX = bounds.right - rect.left - radius;
-      const minY = bounds.top - rect.top + radius;
-      const maxY = bounds.bottom - rect.top - radius;
-
-      return {
-        x: rect.left + Math.max(minX, Math.min(pointerX - rect.left, maxX)),
-        y: rect.top + Math.max(minY, Math.min(pointerY - rect.top, maxY))
-      };
-    }
-
     function zoomIn(image) {
       if (reducedMotionQuery.matches || typeof image.animate !== "function") return;
       const existing = zoomAnimations.get(image);
@@ -312,59 +260,10 @@
       animation.reverse();
     }
 
-    function hideExplore() {
+    function deactivateImage() {
       const previousImage = activeImage;
       activeImage = null;
-      hasCurrentPosition = false;
-      explore.classList.remove("is-visible");
-      if (frame) {
-        window.cancelAnimationFrame(frame);
-        frame = 0;
-      }
       if (previousImage) zoomOut(previousImage);
-    }
-
-    function updateExplore() {
-      frame = 0;
-      if (!activeImage) return;
-      if (!hoverQuery.matches) {
-        hideExplore();
-        return;
-      }
-
-      const bounds = visibleBounds(activeImage);
-      if (
-        pointerX < bounds.left ||
-        pointerX > bounds.right ||
-        pointerY < bounds.top ||
-        pointerY > bounds.bottom
-      ) {
-        hideExplore();
-        return;
-      }
-      const width = bounds.right - bounds.left;
-      const height = bounds.bottom - bounds.top;
-      const diameter = Math.min(112, width * .82, height * .82);
-      if (width < 88 || height < 72 || diameter < 58) {
-        hideExplore();
-        return;
-      }
-
-      const target = pointerPosition(activeImage, bounds, diameter);
-      if (!hasCurrentPosition || reducedMotionQuery.matches) {
-        currentX = target.x;
-        currentY = target.y;
-        hasCurrentPosition = true;
-      } else {
-        currentX += (target.x - currentX) * .15;
-        currentY += (target.y - currentY) * .15;
-      }
-
-      explore.style.width = `${diameter}px`;
-      explore.style.height = `${diameter}px`;
-      explore.style.translate = `${currentX}px ${currentY}px`;
-      explore.classList.add("is-visible");
-      frame = window.requestAnimationFrame(updateExplore);
     }
 
     function activateImage(image) {
@@ -372,30 +271,24 @@
       const rect = image.getBoundingClientRect();
       if (rect.width < 88 || rect.height < 72 || (image.complete && !image.naturalWidth)) return;
 
-      hideExplore();
+      deactivateImage();
       activeImage = image;
       zoomIn(image);
-      updateExplore();
     }
 
     function trackPointer(event) {
       if (event.pointerType === "touch" || !(event.target instanceof Element)) return;
-      pointerX = event.clientX;
-      pointerY = event.clientY;
       const image = imageAtPoint(event);
       if (image) activateImage(image);
-      else hideExplore();
+      else deactivateImage();
     }
 
     document.addEventListener("pointerover", trackPointer, true);
     document.addEventListener("pointermove", trackPointer, true);
 
-    hoverQuery.addEventListener("change", (event) => {
-      if (!event.matches) hideExplore();
-    });
-    window.addEventListener("blur", hideExplore);
+    window.addEventListener("blur", deactivateImage);
     document.addEventListener("visibilitychange", () => {
-      if (document.hidden) hideExplore();
+      if (document.hidden) deactivateImage();
     });
   }
 
@@ -784,7 +677,7 @@
 
   initializeBackToTop();
   initializeScrollProgress();
-  initializeImageExplore();
+  initializeImageZoom();
   loadChatbot();
 
   initializeSharedComponents().catch((error) => {

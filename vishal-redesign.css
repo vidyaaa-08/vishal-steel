@@ -1,6 +1,7 @@
-@import url("https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@700;800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 
 :root {
+  --vs-font-family: "Inter", Arial, sans-serif;
   --red: #B51220;
   --red-d: #8F0D18;
   --char: #202124;
@@ -157,27 +158,61 @@ html { scroll-behavior: smooth; scroll-padding-top: 80px; }
 body {
   overflow-x: clip;
   background-color: var(--ivory) !important;
+  background-image:
+    linear-gradient(rgba(243, 238, 232, .24), rgba(243, 238, 232, .24)),
+    url("./assets/images/bg-texture.png") !important;
+  background-repeat: repeat, repeat !important;
+  background-size: auto, 348px 467px !important;
   color: var(--char);
-  font-family: "Barlow", Arial, sans-serif !important;
-  font-size: 18px !important;
+  font-family: var(--vs-font-family) !important;
+  font-size: clamp(15px, calc(.28vw + 14px), 17px) !important;
   line-height: 1.6 !important;
+}
+
+html body main {
+  background-color: transparent !important;
+}
+
+html body main > section:not(
+  [class*="hero"],
+  [class*="banner"],
+  [class*="dark"],
+  [class*="dk"],
+  [class*="card"],
+  [class*="stage"],
+  [class*="cta"],
+  [class*="end"],
+  [class*="closing"],
+  [class*="quote"],
+  [class*="pres"],
+  [class*="featured"],
+  [class*="mq"],
+  [class*="as-sv"],
+  [class*="as-cm"],
+  [class*="as-ct"],
+  [class*="happy"],
+  [class*="proc"],
+  [class*="lab-strip"],
+  [class*="lab-reel"],
+  [class*="lab-solutions"],
+  [class*="lab-comprehensive"],
+  [class*="capability-section"],
+  [class*="vs-statement"],
+  [class*="cs-say"]
+) {
+  background-color: transparent !important;
 }
 
 body main h1,
 body main h2,
 body main h3 {
-  font-family: "Barlow Condensed", "Arial Narrow", Arial, sans-serif !important;
-  font-weight: 700;
+  font-family: var(--vs-font-family) !important;
   letter-spacing: .01em !important;
-  line-height: .95 !important;
   text-transform: uppercase !important;
 }
 
-body main h2 { font-size: clamp(42px, 7vw, 96px) !important; }
-body main h3 { font-size: clamp(26px, 3vw, 38px) !important; }
 body main p {
-  font-family: "Barlow", Arial, sans-serif;
-  font-size: 18px !important;
+  font-family: var(--vs-font-family) !important;
   line-height: 1.6 !important;
 }
 
@@ -475,7 +510,7 @@ body main :is(a[class*="button"], a[class*="btn"], a[class*="primary"],
   border-radius: 0 !important;
   background: var(--red) !important;
   color: var(--white) !important;
-  font-family: "Barlow", Arial, sans-serif !important;
+  font-family: var(--vs-font-family) !important;
   font-size: 15px !important;
   font-weight: 600 !important;
   letter-spacing: .08em !important;
@@ -663,42 +698,151 @@ body main :is(pre, code) {
   }
 }
 
-.vs-image-explore {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 1300;
-  display: grid;
-  place-items: center;
-  border-radius: 50%;
-  background: #B51220;
-  box-shadow: 0 10px 26px rgba(32, 33, 36, .24);
-  color: #fff;
-  font: 700 12px/1 "Barlow Condensed", "Arial Narrow", Arial, sans-serif;
-  letter-spacing: .12em;
-  text-transform: uppercase;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  translate: 0 0;
-  transform: translate(-50%, -50%);
-  scale: .72;
-  will-change: translate, scale, opacity;
-  transition: opacity .22s ease, scale .34s cubic-bezier(.2, .8, .1, 1),
-    visibility 0s linear .34s;
+/* Single typography system shared by every page and injected component. */
+html body *:not(#vs-font-family-scope) {
+  font-family: var(--vs-font-family) !important;
 }
 
-.vs-image-explore.is-visible {
-  opacity: 1;
-  visibility: visible;
-  scale: 1;
-  transition-delay: 0s;
+html body h1:not(#vs-font-family-scope) {
+  font-size: clamp(34px, calc(3.2vw + 16px), 48px) !important;
+  font-weight: 600 !important;
+  line-height: 1.12 !important;
+  letter-spacing: -.025em !important;
 }
 
-@media (hover: none), (pointer: coarse) {
-  .vs-image-explore { display: none; }
+html body h2:not(#vs-font-family-scope) {
+  font-size: clamp(28px, calc(2.5vw + 6.5px), 56px) !important;
+  font-weight: 600 !important;
+  line-height: 1.18 !important;
+  letter-spacing: -.02em !important;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .vs-image-explore { transition: none; }
+html body h3:not(#vs-font-family-scope) {
+  font-size: clamp(20px, calc(1.5vw + 7px), 26px) !important;
+  font-weight: 500 !important;
+  line-height: 1.25 !important;
+  letter-spacing: -.01em !important;
+}
+
+html body h4:not(#vs-font-family-scope) {
+  font-size: clamp(18px, calc(1.05vw + 14px), 21px) !important;
+  font-weight: 500 !important;
+  line-height: 1.3 !important;
+}
+
+html body h5:not(#vs-font-family-scope),
+html body h6:not(#vs-font-family-scope) {
+  font-size: clamp(15px, calc(.28vw + 14px), 17px) !important;
+  font-weight: 500 !important;
+  line-height: 1.4 !important;
+}
+
+html body :is(h1, h2, h3, h4, h5, h6):not(#vs-font-family-scope) :is(span, em, b, strong, i) {
+  font-size: inherit !important;
+  font-weight: inherit !important;
+}
+
+html body main :is(article, [class*="card"], [class*="tile"]) :is(h2, h3, h4):not(#vs-font-family-scope) {
+  font-size: clamp(18px, calc(1.05vw + 14px), 21px) !important;
+  line-height: 1.3 !important;
+}
+
+html body :is(p, li, dt, dd):not(#vs-font-family-scope) {
+  font-size: clamp(15px, calc(.28vw + 14px), 17px) !important;
+  font-weight: 400 !important;
+  line-height: 1.65 !important;
+}
+
+html body #navbar-placeholder .vs-navigation a,
+html body main :is(nav, [role="navigation"]) a:not(#vs-font-family-scope) {
+  font-size: clamp(14px, calc(.2vw + 13px), 15px) !important;
+  font-weight: 500 !important;
+}
+
+html body :is(
+  button,
+  input[type="button"],
+  input[type="submit"],
+  input[type="reset"],
+  [role="button"],
+  a[class*="btn"],
+  a[class*="button"],
+  a[class*="bt"],
+  a[class~="act"],
+  a[class~="cta"],
+  a[class$="-cta"]
+):not(#vs-font-family-scope) {
+  font-size: clamp(14px, calc(.2vw + 13px), 15px) !important;
+  font-weight: 600 !important;
+}
+
+html body :is(
+  small,
+  label,
+  [class*="eyebrow"],
+  [class*="label"],
+  [class*="caption"],
+  [class*="tag"],
+  [class*="meta"]
+):not(#vs-font-family-scope) {
+  font-size: clamp(12px, calc(.15vw + 11.5px), 13px) !important;
+  font-weight: 500 !important;
+}
+
+html body :is(strong, b, th):not(#vs-font-family-scope) {
+  font-weight: 600 !important;
+}
+
+html body #navbar-placeholder *:not(#vs-font-family-scope):not(#vs-font-family-scope) {
+  font-weight: 500 !important;
+}
+
+
+/* FIX: Horizontal Range Section - Black Background */
+
+html body main > section.hs,
+html body main > section#range.hs {
+    background: #202124 !important;
+    background-color: #202124 !important;
+    color: #F3EEE8 !important;
+}
+
+/* Keep the complete sticky area black */
+html body main > section.hs > .stick {
+    background: #202124 !important;
+}
+
+/* Main heading */
+html body .hs .hintro h2 {
+    color: #B51220 !important;
+}
+
+/* Description */
+html body .hs .hintro p {
+    color: #D8CFC5 !important;
+}
+
+/* Product titles */
+html body .hs .hcard h3 {
+    color: #FFFFFF !important;
+}
+
+/* Product descriptions */
+html body .hs .hcard p {
+    color: #D8CFC5 !important;
+}
+
+/* Product links */
+html body .hs .hcard .link {
+    color: #FFFFFF !important;
+    border-bottom: 1px solid #B51220;
+}
+
+/* Progress indicator */
+html body .hs .hbar {
+    background: rgba(255,255,255,.25) !important;
+}
+
+html body .hs .hbar i {
+    background: #B51220 !important;
 }

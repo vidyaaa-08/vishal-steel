@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&family=Barlow+Condensed:wght@500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --cream:#F3EEE8;--red:#B51220;--dred:#8F0D18;--char:#202124;--taupe:#D8CFC5;--muted:#5a554f;
+  --cream:#F3EEE8;--red:#8A8178;--dred:#625B54;--char:#202124;--taupe:#D8CFC5;--muted:#5a554f;
   --line:rgba(32,33,36,.14);
   --ease:cubic-bezier(.2,.8,.1,1);
   --disp:'Barlow Condensed',Impact,sans-serif;--body:'Barlow',sans-serif;
@@ -50,22 +50,26 @@ p,h1,h2,h3{margin:0}
 @keyframes rise{to{transform:none}}
 .hero .lead{max-width:430px;margin:26px 0 0;color:var(--muted);font-size:clamp(1rem,1.4vw,1.15rem);opacity:0;animation:fade .9s ease .9s forwards}
 @keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.block{margin-top:36px;display:inline-grid;grid-template-columns:auto auto;border:1.5px solid var(--char);font:600 13px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:fade .9s ease 1.1s forwards}
-.block div{padding:11px 16px;border-top:1px solid var(--char)}
+.block{margin-top:36px;display:inline-grid;grid-template-columns:auto auto;border:1px solid rgba(32,33,36,.28);background:rgba(255,255,255,.34);font:600 13px/1 var(--disp);letter-spacing:.14em;text-transform:uppercase;opacity:0;animation:fade .9s ease 1.1s forwards;box-shadow:10px 10px 0 rgba(32,33,36,.045)}
+.block div{padding:13px 17px;border-top:1px solid var(--line)}
 .block div:first-child{border-top:0}
-.block div:nth-child(odd){border-right:1px solid var(--char);color:var(--muted)}
+.block div:nth-child(odd){border-right:1px solid var(--line);color:var(--muted)}
 .block div:nth-child(even){font-weight:700;min-width:150px}
 .block b{font:800 1.8rem/1 var(--disp);color:var(--red);letter-spacing:0}
-.drawing{position:relative;width:100%;max-width:520px;justify-self:end}
-.drawing svg{width:100%;height:auto;overflow:visible}
-.drawing .d{fill:none;stroke:var(--char);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 2.2s var(--ease) forwards;animation-delay:var(--d,0s)}
-.drawing .t{stroke-width:1.2;stroke:var(--red)}
-.drawing .fill{fill:var(--taupe);opacity:0;animation:fadein 1s ease 2.2s forwards}
-.drawing text{font:600 14px var(--body);fill:var(--red);letter-spacing:.1em;opacity:0;animation:fadein .8s ease 2.6s forwards}
-.drawing .door{transition:transform .9s var(--ease);transform-box:fill-box;transform-origin:left center}
-.drawing:hover .door{transform:rotateY(-40deg) translateX(-6px)}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fadein{to{opacity:1}}
+.gallery-showcase{position:relative;justify-self:end;width:min(100%,570px);height:clamp(390px,42vw,560px);isolation:isolate}
+.gallery-showcase::before{content:"";position:absolute;inset:8% 4% 5% 13%;background:#e4ddd4;z-index:-1}
+.showcase-main{position:absolute;inset:0 12% 8% 0;overflow:hidden;background:#d8d0c7}
+.showcase-main img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ease);animation:showcaseReveal 1s var(--ease) both}
+.gallery-showcase:hover .showcase-main img{transform:scale(1.045)}
+.showcase-main::after{content:"";position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(20,20,20,.34));pointer-events:none}
+.showcase-index{position:absolute;left:22px;bottom:20px;color:#fff;font:600 12px var(--disp);letter-spacing:.2em}
+.showcase-inset{position:absolute;right:0;bottom:0;width:36%;height:38%;padding:9px;background:var(--cream);box-shadow:0 18px 45px rgba(32,33,36,.16);transform:rotate(3deg);animation:showcaseReveal .9s .2s var(--ease) both}
+.showcase-inset img{width:100%;height:calc(100% - 27px);object-fit:cover}
+.showcase-inset span{display:block;padding-top:7px;font:700 10px/1.1 var(--disp);letter-spacing:.1em;text-align:center}
+.showcase-stamp{position:absolute;top:7%;right:3%;display:flex;align-items:center;gap:9px;padding:12px 15px;background:var(--char);color:var(--cream);box-shadow:0 12px 28px rgba(32,33,36,.14)}
+.showcase-stamp strong{font:800 35px/.8 var(--disp)}
+.showcase-stamp span{font:600 9px/1.25 var(--disp);letter-spacing:.17em}
+@keyframes showcaseReveal{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
 
 /* ===== FILTER ===== */
 .filters{position:sticky;top:0;z-index:50;background:rgba(243,238,232,.94);backdrop-filter:blur(14px);border-block:1.5px solid var(--char)}
@@ -125,7 +129,7 @@ p,h1,h2,h3{margin:0}
 
 /* ===== CTA ===== */
 .cta{position:relative;overflow:hidden;background:var(--char);color:var(--cream);padding:clamp(90px,12vw,160px) 0 0}
-.cta .kicker{color:#ff6b75}
+.cta .kicker{color:#8A8178}
 .cta h2{margin:26px 0 clamp(50px,7vw,90px);font:800 clamp(3rem,8vw,8.4rem)/.86 var(--disp);text-transform:uppercase}
 .cta h2 .ln{display:block;overflow:hidden}
 .cta h2 .ln>span{display:block;transform:translateY(110%);transition:transform 1.1s var(--ease)}
@@ -144,7 +148,7 @@ p,h1,h2,h3{margin:0}
 /* ===== RESPONSIVE ===== */
 @media(max-width:1000px){
   .hero-grid{grid-template-columns:1fr}
-  .drawing{justify-self:center;max-width:420px}
+  .gallery-showcase{justify-self:center;width:min(100%,520px);height:clamp(350px,68vw,500px)}
   .masonry{columns:3 220px}
 }
 @media(max-width:640px){
@@ -155,7 +159,7 @@ p,h1,h2,h3{margin:0}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition-duration:.001ms!important}
-  .drawing .d{stroke-dashoffset:0}
+  .gallery-showcase img{animation:none}
   .tile{opacity:1;transform:none}
   .hero h1 .ln>span,.hero .lead,.block{opacity:1;transform:none}
   .cta h2 .ln>span{transform:none}
@@ -186,27 +190,16 @@ p,h1,h2,h3{margin:0}
       </div>
     </div>
 
-    <div class="drawing" aria-hidden="true">
-      <svg viewBox="0 0 440 500">
-        <rect class="fill" x="90" y="70" width="260" height="370"/>
-        <rect class="d" pathLength="1" x="90" y="70" width="260" height="370" style="--d:0s"/>
-        <rect class="d" pathLength="1" x="104" y="84" width="232" height="342" style="--d:.4s"/>
-        <g class="door"><line class="d" pathLength="1" x1="220" y1="84" x2="220" y2="426" style="--d:.8s"/></g>
-        <rect class="d" pathLength="1" x="200" y="200" width="8" height="60" style="--d:1.1s"/>
-        <rect class="d" pathLength="1" x="232" y="200" width="8" height="60" style="--d:1.2s"/>
-        <line class="d" pathLength="1" x1="90" y1="440" x2="80" y2="460" style="--d:1.3s"/>
-        <line class="d" pathLength="1" x1="350" y1="440" x2="360" y2="460" style="--d:1.3s"/>
-        <line class="d" pathLength="1" x1="104" y1="140" x2="336" y2="140" style="--d:1.5s"/>
-        <line class="d" pathLength="1" x1="104" y1="350" x2="336" y2="350" style="--d:1.6s"/>
-        <line class="d t" pathLength="1" x1="90" y1="478" x2="350" y2="478" style="--d:1.8s"/>
-        <line class="d t" pathLength="1" x1="90" y1="470" x2="90" y2="486" style="--d:1.8s"/>
-        <line class="d t" pathLength="1" x1="350" y1="470" x2="350" y2="486" style="--d:1.8s"/>
-        <line class="d t" pathLength="1" x1="384" y1="70" x2="384" y2="440" style="--d:2s"/>
-        <line class="d t" pathLength="1" x1="376" y1="70" x2="392" y2="70" style="--d:2s"/>
-        <line class="d t" pathLength="1" x1="376" y1="440" x2="392" y2="440" style="--d:2s"/>
-        <text x="220" y="500" text-anchor="middle">900 MM</text>
-        <text x="410" y="260" transform="rotate(90 410 260)" text-anchor="middle">1850 MM</text>
-      </svg>
+    <div class="gallery-showcase" aria-label="V STEEL product gallery preview">
+      <div class="showcase-main">
+        <img src="./assets/images/steelalmari.png" alt="Steel storage cabinet by V STEEL" fetchpriority="high">
+        <span class="showcase-index">01 / PRODUCT RANGE</span>
+      </div>
+      <div class="showcase-inset">
+        <img src="./assets/images/locker3.png" alt="Steel locker installation" loading="eager">
+        <span>BUILT FOR EVERY WORKSPACE</span>
+      </div>
+      <div class="showcase-stamp"><strong>V</strong><span>STEEL<br>PRODUCTS</span></div>
     </div>
   </div>
 </section>
@@ -296,7 +289,7 @@ p,h1,h2,h3{margin:0}
     ["Selected applications","Product and project imagery featured across the V STEEL homepage.","./index.html",[["homepage/indeximg3.png","Storage compactor system"],["homepage/indeximg4.png","Laboratory fume hood"],["homepage/indeximg11.png","Industrial warehouse rack"],["homepage/project-office-furniture.png","Office furniture project"],["homepage/project-laboratory.png","Laboratory project"],["homepage/project-commercial-office.png","Commercial office project"]]]
   ];
 
-  const CATS = [["almirahs","Almirahs"],["lockers","Lockers"],["cabinets","Cabinets"],["manufacturing","Manufacturing"],["projects","Projects"]];
+  const CATS = [["almirahs","Almirahs"],["lockers","Lockers"],["cabinets","Cabinets"],["manufacturing","Manufacturing"]];
   const CAT_DESC = {
     all: "Product, manufacturing and project photographs from across the V STEEL range. Click any photo to view it full size.",
     almirahs: "Steel almirahs and storage units from the V STEEL range.",

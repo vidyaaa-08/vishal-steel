@@ -910,7 +910,63 @@
         class="vs-brand__image"
       >
     </a>
+<style>
 
+/* Contact Details - Larger Typography */
+
+.vs-contact-details__inner {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 24px;
+}
+
+.vs-contact-details__inner a {
+    font-size: 14px !important;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #202124;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.vs-contact-details__label {
+    display: block;
+    margin-bottom: 5px;
+    font-size: 12px !important;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #B51220;
+}
+
+.vs-contact-details__separator {
+    font-size: 24px;
+    color: #B51220;
+}
+
+.vs-contact-details__inner a:hover {
+    color: #B51220;
+}
+
+@media (max-width: 600px) {
+    .vs-contact-details__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 18px;
+    }
+
+    .vs-contact-details__inner a {
+        font-size: 17px !important;
+    }
+
+    .vs-contact-details__separator {
+        display: none;
+    }
+}
+
+</style>
     <div class="vs-contact-details">
       <div class="vs-contact-details__inner">
         <a href="tel:+918387997777" aria-label="Call Vishal Steel at +91 83879 97777">
@@ -954,11 +1010,11 @@
             </button>
           </div>
           <div class="vs-dropdown-panel" id="vs-products-menu">
-            <a class="vs-dropdown-panel__eyebrow" href="./products.html">Product Categories</a>
+           
             <a href="./Industry-Steel-Furniture.html">Industrial Steel Furniture</a>
             <a href="./lockers.html">Lockers</a>
             <a href="./cabinets.html">Cabinets</a>
-            <a href="./trolleys.html">Trolleys</a>
+            <a href="./trolleys.html">Tool Trolleys</a>
             <a href="./workbench.html">Workbenches</a>
             <a href="./laboratory-essentials.html">Laboratory Essentials</a>
             <a href="./hospital-essentials.html">Hospital Essentials</a>
@@ -966,7 +1022,6 @@
           </div>
         </li>
 
-        <li class="vs-navigation__item"><a class="vs-navigation__link" href="./Industry-Steel-Furniture.html">Industries</a></li>
 
         <li class="vs-navigation__item vs-navigation__item--dropdown" data-vs-dropdown>
           <div class="vs-navigation__dropdown-heading">
@@ -976,7 +1031,7 @@
             </button>
           </div>
           <div class="vs-dropdown-panel" id="vs-services-menu">
-            <a class="vs-dropdown-panel__eyebrow" href="./service.html">Service</a>
+            
             <a href="./custom-fabrication.html">Custom Fabrication</a>
             <a href="./design-consultant.html">Design Consultation</a>
             <a href="./after-sales-support.html">After-Sales Support</a>
@@ -992,7 +1047,7 @@
             </button>
           </div>
           <div class="vs-dropdown-panel" id="vs-projects-menu">
-            <a class="vs-dropdown-panel__eyebrow" href="./Project.html">Projects</a>
+        
             <a href="./products.html">Product Categories</a>
             <a href="./client-testimonials.html">Client Testimonials</a>
           </div>

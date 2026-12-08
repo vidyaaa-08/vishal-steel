@@ -6,114 +6,269 @@
 <meta name="description" content="Explore V STEEL industrial steel furniture, storage cabinets, work tables, shelving, workbenches, lockers and mobile carts.">
 <meta name="theme-color" content="#202124">
 <title>Industrial Steel Furniture | V STEEL</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="./includes.js" defer></script>
 <style>
-:root{--charcoal:#202124;--white:#fff;--cream:#F3EEE8;--red:#B51220;--deep:#8F0D18;--taupe:#D8CFC5;
---ease:cubic-bezier(.2,.75,.2,1);--w:min(1320px,calc(100% - 2*clamp(20px,5vw,72px)));
---disp:"Barlow Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;--body:"Barlow",Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}
-body{margin:0;background:var(--charcoal);color:var(--white);font-family:var(--body);overflow-x:clip}
-img{display:block;max-width:100%}h1,h2,h3,p{margin-top:0}button{font:inherit;color:inherit}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.progress{position:fixed;z-index:1200;top:0;left:0;width:100%;height:3px;pointer-events:none}
-.progress span{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
+:root{--red:#B51220;--dr:#8F0D18;--ink:#202124;--fog:#F2F3F5;--line:#E2E4E8;--mut:#5F6368;--g:clamp(18px,4vw,56px);--vd:'Bricolage Grotesque','Arial Narrow',sans-serif;--vb:'Figtree',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+html{scroll-behavior:smooth;scrollbar-gutter:stable}
+html.vs-html body.ind{margin:0;color:var(--ink);font:400 17px/1.6 var(--vb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+.ind *,.ind *::before,.ind *::after{box-sizing:border-box}
+.ind img{display:block;max-width:100%}
+.ind h1,.ind h2,.ind h3,.ind p{margin:0;padding:0}
+.ind main a{color:inherit;text-decoration:none}
+.ind main :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ind main h1,.ind main h2,.ind main h3{font-family:var(--vd)!important;font-stretch:82%;font-weight:800;letter-spacing:-.02em!important;line-height:1;text-transform:none!important}
+.ind main p,.ind main a,.ind main button,.ind main span{font-family:var(--vb);text-transform:none!important;letter-spacing:normal!important}
+.w{width:calc(100% - 2*var(--g));max-width:1280px;margin-inline:auto}
+.ph{display:block;overflow:hidden;background:#34353a}.ph>img{width:100%;height:100%;object-fit:cover}
+.noimg{background:repeating-linear-gradient(135deg,rgba(255,255,255,.07) 0 2px,transparent 2px 14px),#3a3b40!important}.noimg>img{visibility:hidden}
+.btn{position:relative;display:inline-flex;align-items:center;gap:10px;padding:15px 28px;border:0;border-radius:99px;background:var(--red);color:#fff!important;font:700 15px var(--vb)!important;cursor:pointer;transition:background .25s,gap .25s,translate .25s ease-out}
+.btn:hover{background:var(--dr);gap:16px}
+.btn.white{background:#fff;color:var(--ink)!important}.btn.white:hover{background:var(--ink);color:#fff!important}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7)}.btn.ghost:hover{background:#fff;color:var(--ink)!important}
+.bar{position:fixed;z-index:2000;top:0;left:0;width:100%;height:4px;background:linear-gradient(90deg,var(--red),#B51220);transform:scaleX(0);transform-origin:left;pointer-events:none}
+.wm{display:inline-block;overflow:hidden;vertical-align:top;padding:.04em .06em .1em;margin:-.04em -.06em -.1em}
+.wi{display:inline-block;transform:translateY(115%) rotate(4deg);transform-origin:left bottom;transition:transform 1s var(--ease) calc(var(--i)*70ms)}
+.vxs .wi{transform:none}
+.js .rv{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .9s var(--ease);transition-delay:var(--d,0ms)}
+.js .rv.in{opacity:1;transform:none}
+@keyframes up{from{opacity:0;transform:translateY(34px)}}
+@keyframes mq{to{transform:translateX(-50%)}}
+@keyframes fl{to{transform:translateY(-16px) rotate(var(--r2,2deg))}}
+@keyframes kb{from{scale:1.02}to{scale:1.16}}
+@keyframes spin{to{rotate:360deg}}
 
-/* photo */
-.photo{position:relative;isolation:isolate;overflow:hidden;margin:0;background:var(--charcoal)}
-.photo:after{content:attr(data-label);position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--taupe);font:700 clamp(22px,3vw,40px)/1.05 var(--disp);background:repeating-linear-gradient(135deg,rgba(243,238,232,.06) 0 2px,transparent 2px 14px)}
-.photo img{position:absolute;z-index:1;inset:0;width:100%;height:100%;object-fit:cover}
+/* ===== HERO ===== */
+.hero{position:relative;overflow:hidden;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;padding:140px 0 clamp(50px,7vw,90px);background:var(--ink);color:#fff;isolation:isolate}
+.hbg{position:absolute;inset:0;z-index:-2}.hbg img{animation:kb 18s ease-in-out infinite alternate;will-change:transform}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(32,33,36,.94),rgba(32,33,36,.5) 60%,rgba(32,33,36,.6)),linear-gradient(transparent 40%,rgba(32,33,36,.95))}
+.hm{display:inline-block;margin-bottom:18px;padding:7px 16px;border-radius:99px;background:rgba(255,255,255,.12);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.25);font-weight:700;font-size:13px;animation:up .8s var(--ease) both}
+.ind main .hero h1{max-width:9.5em;font-size:clamp(3.4rem,9vw,8.6rem);line-height:.94!important}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px #fff}
+.hbar{display:block;width:0;height:6px;margin:26px 0 0;background:var(--red);animation:hb 1.2s .8s var(--ease) forwards}@keyframes hb{to{width:min(220px,40vw)}}
+.hrow{display:grid;grid-template-columns:6fr 5fr;gap:clamp(24px,5vw,70px);align-items:end;margin-top:28px;animation:up .9s .5s var(--ease) both}
+.hrow p{max-width:30em;color:#c9ccd1;font-size:1.12rem}
+.hbtns{display:flex;flex-wrap:wrap;gap:12px}
+.fts{position:absolute;z-index:1;right:var(--g);top:18%;width:min(34vw,420px);height:56%;pointer-events:none}
+.fl{position:absolute;overflow:hidden;border-radius:22px;border:3px solid rgba(255,255,255,.85);box-shadow:0 30px 60px -24px rgba(0,0,0,.7);animation:fl 6s ease-in-out infinite alternate;animation-delay:var(--s)}
+.fl:nth-child(1){right:0;top:0;width:58%;aspect-ratio:3/4;--r2:2deg}
+.fl:nth-child(2){left:0;top:30%;width:52%;aspect-ratio:1;--s:1.2s;--r2:-2deg}
+.fl:nth-child(3){right:8%;bottom:0;width:44%;aspect-ratio:4/3;--s:2.4s;--r2:1.5deg}
+.cue{position:absolute;z-index:2;right:var(--g);bottom:clamp(30px,5vw,60px);width:110px;height:110px;display:grid;place-items:center}
+.cue svg{position:absolute;inset:0;animation:spin 14s linear infinite;rotate:0deg}.cue text{fill:#fff;font:700 13px var(--vb);letter-spacing:2px}
+.cue i{font-style:normal;display:grid;place-items:center;width:46px;height:46px;border-radius:50%;background:var(--red);animation:bob 1.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(8px)}}
 
-/* ===== full-page scroll showcase ===== */
-.xp{position:relative;height:calc(100vh + 8 * 62vh)}
-.xs{--cw:200px;--cg:14px;--i:0;position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
-.xbg{position:absolute;inset:0;overflow:hidden}
-/* One consistent animation on every slide: zoom OUT from 1.35 to normal */
-.xbg .photo{position:absolute;inset:0;opacity:0;transform:scale(1.35);transition:opacity .85s var(--ease),transform 1.15s var(--ease);will-change:transform,opacity}
-.xbg .photo.on{opacity:1;transform:scale(1)}
-.xbg .photo img{transform:none}
-.xs:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(32,33,36,.92),rgba(32,33,36,.35) 55%,rgba(32,33,36,.1)),linear-gradient(0deg,rgba(32,33,36,.85),transparent 45%)}
-.xs:after{content:"";position:absolute;z-index:3;left:0;top:0;bottom:0;width:8px;background:linear-gradient(var(--red),var(--deep))}
-.xin{position:absolute;z-index:2;inset:0;width:var(--w);margin:0 auto;padding:110px 0 104px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end}
-.w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin-bottom:-.1em}
-.c{display:inline-block;transform:translateY(118%) skewY(9deg);transform-origin:left bottom;will-change:transform}
-.xtxt h2 .c{animation:cr .8s var(--ease) forwards;animation-delay:calc(var(--j) * 30ms + 60ms)}
-@keyframes cr{to{transform:none}}
-.xtxt .tag,.xtxt p:not(.tag),.xtxt .act{animation:fu .7s var(--ease) both}
-.xtxt .tag{animation-delay:.05s}.xtxt p:not(.tag){animation-delay:.5s}.xtxt .act{animation-delay:.65s}
-@keyframes fu{from{opacity:0;transform:translateY(20px)}}
-.xs .xtxt h2,.xs .xtxt h2 .w,.xs .xtxt h2 .c,.cta h2,.cta h2 .c{color:var(--white)}
-.tag{display:inline-block;margin:0 0 14px;padding:5px 12px;background:var(--red);color:var(--white);font-size:13px;font-weight:600}
-.xtxt h2{margin:0 0 16px;font:800 clamp(46px,7.4vw,124px)/.86 var(--disp);text-transform:uppercase}
-.xtxt p:not(.tag){max-width:460px;margin:0;color:rgba(255,255,255,.88);font-size:16px;line-height:1.65}
-.act{display:inline-flex;align-items:center;gap:10px;margin-top:20px;min-height:46px;padding:0 24px;border:0;background:var(--red);color:var(--white);font-weight:700;text-decoration:none;cursor:pointer;transition:background .25s,gap .25s,color .25s}
-.act:hover{background:var(--white);color:var(--charcoal);gap:16px}
-.xtr{overflow:hidden;padding:12px 0 6px}
-.xtrack{display:flex;gap:var(--cg);transform:translateX(calc(var(--i) * -1 * (var(--cw) + var(--cg))));transition:transform .85s var(--ease)}
-.xc{position:relative;flex:none;width:var(--cw);height:calc(var(--cw) * 1.3);overflow:hidden;padding:0;border:0;background:var(--charcoal);cursor:pointer;text-align:left;opacity:.6;transform:scale(.94);transform-origin:bottom left;transition:opacity .5s,transform .6s var(--ease),box-shadow .5s}
-.xci{position:absolute;inset:0;transition:transform .55s var(--ease)}
-.xci img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.xci:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(32,33,36,.9),transparent 60%)}
-.xl{position:absolute;z-index:1;left:14px;right:12px;bottom:14px;color:var(--white)}
-.xl small{display:block;font-size:12px;color:var(--taupe)}
-.xl b{display:block;margin-top:4px;font:800 24px/1 var(--disp);text-transform:uppercase}
-.xcd{position:absolute;left:0;right:0;bottom:0;height:var(--dh,96px);padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cream);color:var(--charcoal);transform:translateY(101%);transition:transform .55s var(--ease)}
-.xcd em{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-style:normal;font-size:12px;line-height:1.4}
-.xcd u{font-size:12px;font-weight:800;text-decoration-color:var(--red);text-decoration-thickness:2px;text-underline-offset:3px}
-.xc:hover,.xc:focus-visible{opacity:1;transform:none}
-.xc:hover .xci,.xc:focus-visible .xci{transform:translateY(calc(var(--dh,96px) * -1))}
-.xc:hover .xcd,.xc:focus-visible .xcd{transform:none}
-@media(hover:none){.xc.on .xci{transform:translateY(calc(var(--dh,96px) * -1))}.xc.on .xcd{transform:none}}
-.xc.on{opacity:1;transform:none;box-shadow:0 -5px 0 var(--red)}
-.xbar{position:absolute;z-index:3;left:0;right:0;bottom:30px;width:var(--w);margin:0 auto;display:flex;align-items:center;gap:20px}
-.xcount{font:800 28px/1 var(--disp);min-width:86px}.xcount span{color:var(--taupe);font-weight:600}
-.xline{flex:1;height:3px;background:rgba(255,255,255,.25)}.xline b{display:block;height:100%;background:var(--red);transform:scaleX(0);transform-origin:left}
-.xnav{display:flex;gap:8px}.xnav button{width:44px;height:44px;border:2px solid rgba(255,255,255,.5);background:rgba(32,33,36,.4);font-size:18px;cursor:pointer;transition:background .25s,border-color .25s}
-.xnav button:hover{background:var(--red);border-color:var(--red)}
+/* ===== HORIZONTAL SHOWCASE ===== */
+.hs{position:relative;background:var(--ink);color:#fff}
+.hp{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,2.4vh,26px);padding-top:84px}
+.hh{display:flex;justify-content:space-between;align-items:end;gap:20px}
+.ind main .hh h2{font-size:clamp(2rem,4.4vw,3.8rem)}.hh h2 em{font-style:normal;color:#B51220}
+.nv{display:flex;align-items:center;gap:14px}
+.cnt{font:800 1.9rem/1 var(--vd);font-stretch:82%;min-width:4.6em;text-align:right}.cnt span{color:#7f838a;font-weight:600}
+.nv button{width:48px;height:48px;border-radius:50%;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:18px;cursor:pointer;transition:background .25s,border-color .25s}
+.nv button:hover{background:var(--red);border-color:var(--red)}
+.trk{display:flex;gap:clamp(14px,2vw,28px);width:max-content;padding-inline:var(--g);will-change:transform}
+.hc{--s:1;--d:0;position:relative;flex:none;width:min(86vw,640px);height:clamp(380px,calc(100vh - 290px),620px);overflow:hidden;border-radius:26px;background:#34353a;transform:scale(var(--s));opacity:calc(.45 + var(--s) - .88 + .43);transition:box-shadow .4s}
+.hc .ph{position:absolute;inset:-6% -10%;width:auto;height:auto}.hc .ph img{transform:translateX(calc(var(--d)*-70px)) scale(1.08);will-change:transform}
+.hc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 28%,rgba(20,21,23,.96))}
+.hc.on{box-shadow:0 0 0 3px var(--red),0 40px 70px -30px rgba(181,18,32,.55)}
+.no{position:absolute;z-index:2;top:16px;right:22px;font:800 clamp(4rem,9vw,7rem)/.8 var(--vd);font-stretch:82%;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.55)}
+.hc .in{position:absolute;z-index:2;left:clamp(18px,3vw,34px);right:clamp(18px,3vw,34px);bottom:clamp(18px,3vw,32px);display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.tg{padding:6px 14px;border-radius:99px;background:var(--red);font-size:13px;font-weight:700}
+.ind main .hc h3{font-size:clamp(2rem,3.8vw,3.3rem)}
+.hc p{max-width:30em;color:#dfe1e5;font-size:15.5px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hc .btn{margin-top:4px;padding:12px 22px;background:#fff;color:var(--ink)!important}.hc .btn:hover{background:var(--red);color:#fff!important}
+.hc .btn::after{content:"";position:absolute;inset:-9999px}
+.hc:not(.on) .btn::after{display:none}
+.pl{height:4px;border-radius:4px;background:rgba(255,255,255,.2);overflow:hidden}.pl b{display:block;height:100%;background:linear-gradient(90deg,var(--red),#B51220);transform:scaleX(0);transform-origin:left}
+.flat .hp{position:static;height:auto;padding:84px 0 40px}.flat .trkw{overflow-x:auto}.flat .trk{transform:none!important}
+
+
+/* ===== VISIBILITY FIX: horizontal product range ===== */
+.ind main .hs{
+  background:#0B0B0B !important;
+  color:#FFFFFF !important;
+  isolation:isolate;
+}
+.ind main .hs .hp{
+  background:#0B0B0B !important;
+}
+.ind main .hs .hh{
+  position:relative;
+  z-index:5;
+  padding:18px 22px;
+  border:1px solid rgba(255,255,255,.22);
+  border-left:5px solid #C8102E;
+  border-radius:12px;
+  background:#171717 !important;
+  box-shadow:0 12px 32px rgba(0,0,0,.28);
+}
+.ind main .hs .hh h2{
+  color:#FFFFFF !important;
+  text-shadow:0 2px 12px rgba(0,0,0,.35);
+}
+.ind main .hs .hh h2 em{
+  color:#C8102E !important;
+}
+.ind main .hs .nv{
+  padding:7px 10px;
+  border:1px solid rgba(255,255,255,.2);
+  border-radius:12px;
+  background:#222222 !important;
+}
+.ind main .hs .cnt{
+  color:#FFFFFF !important;
+}
+.ind main .hs .cnt span{
+  color:#DADADA !important;
+}
+.ind main .hs .nv button{
+  display:grid;
+  place-items:center;
+  border:1px solid #C8102E !important;
+  background:#0B0B0B !important;
+  color:#FFFFFF !important;
+  font-weight:700;
+}
+.ind main .hs .nv button:hover,
+.ind main .hs .nv button:focus-visible{
+  background:#C8102E !important;
+  border-color:#C8102E !important;
+  color:#FFFFFF !important;
+}
+.ind main .hs .hc{
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:0 18px 45px rgba(0,0,0,.25);
+}
+.ind main .hs .hc.on{
+  border:2px solid #C8102E !important;
+  box-shadow:0 0 0 2px #C8102E,0 24px 55px rgba(0,0,0,.4) !important;
+}
+.ind main .hs .hc .tg{
+  background:#C8102E !important;
+  color:#FFFFFF !important;
+  border:1px solid rgba(255,255,255,.25);
+}
+.ind main .hs .hc .btn{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:46px;
+  padding:12px 24px;
+  border:2px solid #FFFFFF !important;
+  border-radius:99px;
+  background:#FFFFFF !important;
+  color:#0B0B0B !important;
+  font-weight:800 !important;
+  box-shadow:0 5px 18px rgba(0,0,0,.28);
+}
+.ind main .hs .hc .btn:hover,
+.ind main .hs .hc .btn:focus-visible{
+  border-color:#C8102E !important;
+  background:#C8102E !important;
+  color:#FFFFFF !important;
+}
+.ind main .hs .pl{
+  height:5px;
+  border:1px solid rgba(255,255,255,.25);
+  background:#333333 !important;
+}
+.ind main .hs .pl b{
+  background:#C8102E !important;
+}
+@media(max-width:700px){
+  .ind main .hs .hh{
+    align-items:flex-start;
+    padding:15px;
+  }
+  .ind main .hs .nv{
+    gap:7px;
+  }
+  .ind main .hs .nv button{
+    width:40px;
+    height:40px;
+  }
+}
+
+/* ===== FEATURES ===== */
+.sec{padding:clamp(70px,9vw,130px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:clamp(30px,4vw,52px)}
+.h2{font-size:clamp(2.3rem,5vw,4.4rem);max-width:13em;line-height:1.04!important}
+.lead{max-width:30em;color:var(--mut);font-size:1.1rem}
+.fg{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.ft{position:relative;overflow:hidden;min-height:300px;padding:28px;border-radius:24px;background:var(--fog);display:flex;flex-direction:column;justify-content:space-between;transition:transform .5s var(--ease),background .4s,color .4s}
+.ft:hover{transform:translateY(-10px);background:var(--red);color:#fff}
+.ft b{font:800 5rem/.8 var(--vd);font-stretch:82%;color:transparent;-webkit-text-stroke:1.5px var(--red);transition:-webkit-text-stroke-color .4s}.ft:hover b{-webkit-text-stroke-color:#fff}
+.ind main .ft h3{font-size:1.8rem;margin-bottom:8px}.ft p{color:var(--mut);transition:color .4s}.ft:hover p{color:#ffe0e3}
+.ft::after{content:"";position:absolute;right:-40px;bottom:-40px;width:120px;height:120px;border-radius:50%;background:rgba(181,18,32,.12);transition:transform .7s var(--ease)}.ft:hover::after{transform:scale(6);background:rgba(255,255,255,.08)}
 
 /* ===== CTA ===== */
-.cta{position:relative;isolation:isolate;overflow:hidden;padding:clamp(70px,9vw,130px) clamp(20px,5vw,72px);text-align:center;background:var(--red)}
-.cta:before{content:"";position:absolute;z-index:-1;inset:0;background-image:radial-gradient(circle,var(--deep) 4px,transparent 4.5px);background-size:30px 30px;opacity:.6}
-.cta h2{max-width:1000px;margin:0 auto 16px;font:800 clamp(60px,11vw,170px)/.82 var(--disp);text-transform:uppercase}
-.cta>p{max-width:520px;margin:0 auto;font-size:17px;line-height:1.6;color:var(--cream)}
-.cta__b{display:flex;flex-wrap:wrap;justify-content:center;gap:14px;margin-top:32px}
-.cta .act{margin:0;min-height:56px;padding:0 30px;background:var(--charcoal);border:2px solid var(--charcoal)}
-.cta .act+.act{background:transparent;border-color:var(--white)}
-.cta .act:hover{background:var(--white);border-color:var(--white);color:var(--charcoal)}
-.cta h2 .c{transition:transform .8s var(--ease);transition-delay:calc(var(--j) * 28ms)}.cta h2.in .c{transform:none}
-.top{position:fixed;right:22px;bottom:22px;z-index:900;width:48px;height:48px;border:0;background:var(--red);color:var(--white);font-size:20px;cursor:pointer;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .3s,transform .3s}
-.top.show{opacity:1;transform:none;pointer-events:auto}.top{z-index:1300}
+.cta{padding:clamp(40px,6vw,90px) 0;overflow:hidden}
+.band{overflow:hidden;white-space:nowrap;margin-bottom:clamp(24px,4vw,50px)}.band div{display:inline-block;animation:mq 32s linear infinite}
+.band span{font:800 clamp(3.5rem,9vw,8rem)/1.1 var(--vd);font-stretch:82%;color:transparent;-webkit-text-stroke:1.5px #b9bdc3}
+.cbox{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;padding:clamp(34px,6vw,84px);border-radius:28px;color:#fff;background:linear-gradient(120deg,var(--red),var(--dr),var(--red));background-size:200% 100%;animation:grad 8s ease-in-out infinite alternate}
+@keyframes grad{to{background-position:100% 0}}
+.ind main .cbox h2{font-size:clamp(2.8rem,7vw,6.4rem);line-height:.96!important;max-width:9em}
+.cbox p{max-width:26em;margin-top:16px;color:#ffd9dc}
+.cb{display:flex;flex-wrap:wrap;gap:12px}
 
-@media(max-width:900px){
- .xs{--cw:132px;--dh:84px}.xcd em{font-size:11px;-webkit-line-clamp:2}.xin{grid-template-columns:1fr;gap:12px;padding:96px 0 96px;align-content:end}
- .xtxt h2{font-size:clamp(42px,13vw,80px);margin-bottom:10px}.xtxt p:not(.tag){font-size:14px}.xl b{font-size:19px}
-}
-@media(max-width:600px){.top{right:14px;bottom:80px}}
-@media(prefers-reduced-motion:reduce){.c{transform:none!important}*,*:before,*:after{animation:none!important;transition-duration:.01ms!important}}
+.top{position:fixed;right:22px;bottom:22px;z-index:1300;width:48px;height:48px;border:0;border-radius:50%;background:var(--red);color:#fff;font-size:20px;cursor:pointer;opacity:0;transform:translateY(18px);pointer-events:none;transition:opacity .3s,transform .3s}
+.top.show{opacity:1;transform:none;pointer-events:auto}
+
+@media(max-width:1100px){.fg{grid-template-columns:1fr 1fr}.fts{display:none}}
+@media(max-width:900px){.hrow{grid-template-columns:1fr}.cue{display:none}.cnt{display:none}}
+@media(max-width:560px){.fg{grid-template-columns:1fr}.top{bottom:80px;right:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}.js .rv{opacity:1;transform:none}.wi{transform:none}}
 </style>
 </head>
-<body class="vs-page vs-page--industry-steel-furniture">
+<body class="vs-page vs-page--industry-steel-furniture ind">
 <div id="navbar-placeholder"></div>
-<div class="progress" aria-hidden="true"><span id="bar"></span></div>
+<div class="bar" id="bar" aria-hidden="true"></div>
 <main>
-<section class="xp" id="xp" aria-label="Industrial steel furniture">
-  <div class="xs" id="xs">
-    <div class="xbg" id="xbg"></div>
-    <div class="xin">
-      <div class="xtxt" id="xtxt" aria-live="polite"></div>
-      <div class="xtr"><div class="xtrack" id="xtrack"></div></div>
+
+<section class="hero" aria-labelledby="h1">
+  <div class="hbg" aria-hidden="true"><span class="ph" style="position:absolute;inset:0" id="hbg"></span></div>
+  <div class="fts" aria-hidden="true" id="fts"></div>
+  <div class="w">
+    <span class="hm">V STEEL · Industrial Steel Furniture</span>
+    <h1 id="h1">Engineered for performance. Built to last.</h1>
+    <span class="hbar" aria-hidden="true"></span>
+    <div class="hrow">
+      <p>Comprehensive steel, metal and wood furniture solutions for laboratories, hospitals, offices and industrial facilities.</p>
+      <div class="hbtns"><a class="btn" href="#range">Explore the range</a><a class="btn ghost" href="./contact.html">Get a quote</a></div>
     </div>
-    <div class="xbar">
-      <div class="xcount" id="xcount"></div>
-      <div class="xline"><b id="xfill"></b></div>
-      <div class="xnav"><button type="button" id="xprev" aria-label="Previous">←</button><button type="button" id="xnext" aria-label="Next">→</button></div>
+  </div>
+  <a class="cue" href="#range" aria-label="Scroll to the range"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="cp" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#cp" textLength="280">SCROLL · SCROLL · SCROLL · </textPath></text></svg><i>↓</i></a>
+</section>
+
+<section class="hs" id="range" aria-label="Industrial steel furniture range">
+  <div class="hp">
+    <div class="w hh"><h2>The <em>range</em>, one scroll at a time.</h2>
+      <div class="nv"><div class="cnt" id="cnt"></div><button type="button" id="prev" aria-label="Previous product">←</button><button type="button" id="next" aria-label="Next product">→</button></div></div>
+    <div class="trkw"><div class="trk" id="trk"></div></div>
+    <div class="w"><div class="pl"><b id="fill"></b></div></div>
+  </div>
+</section>
+
+<section class="sec" aria-labelledby="why">
+  <div class="w">
+    <div class="head rv"><h2 class="h2" id="why">Why teams choose industrial steel.</h2><p class="lead">Four things every piece in this range is built around.</p></div>
+    <div class="fg">
+      <div class="ft rv"><b>01</b><div><h3>Reinforced steel</h3><p>Heavy-duty construction made for demanding, everyday use.</p></div></div>
+      <div class="ft rv" style="--d:90ms"><b>02</b><div><h3>Secure locking</h3><p>Locking systems and master-key options for safe storage.</p></div></div>
+      <div class="ft rv" style="--d:180ms"><b>03</b><div><h3>Modular and adjustable</h3><p>Adjustable heights and expandable layouts that reconfigure easily.</p></div></div>
+      <div class="ft rv" style="--d:270ms"><b>04</b><div><h3>Easy mobility</h3><p>Smooth-rolling casters with brakes where you need to move it.</p></div></div>
     </div>
   </div>
 </section>
 
 <section class="cta" aria-labelledby="cta-t">
-  <h2 id="cta-t">Let's build your workspace.</h2>
-  <p>Talk to Vishal Steel Products about the right industrial furniture solution for your facility.</p>
-  <div class="cta__b"><a class="act" href="./contact.html">Contact us</a><a class="act" href="tel:+918387997777">Call +91 83879 97777</a></div>
+  <div class="band" aria-hidden="true"><div><span>Cabinets · Lockers · Workbenches · Shelving · Carts · </span><span>Cabinets · Lockers · Workbenches · Shelving · Carts · </span></div></div>
+  <div class="w cbox rv"><div><h2 id="cta-t">Let's build your workspace.</h2><p>Talk to Vishal Steel Products about the right industrial furniture solution for your facility.</p></div>
+    <div class="cb"><a class="btn white" href="./contact.html">Contact us</a><a class="btn ghost" href="tel:+918387997777">Call +91 83879 97777</a></div></div>
 </section>
 </main>
 <div id="footer-placeholder"></div>
@@ -122,8 +277,8 @@ img{display:block;max-width:100%}h1,h2,h3,p{margin-top:0}button{font:inherit;col
 <script>
 (() => {
   "use strict";
-  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, fine = matchMedia("(hover:hover)").matches;
 
   /* ===== IMAGE PATHS: apni images yahan change karo (assets/images/ folder) ===== */
   const IMG = {
@@ -137,68 +292,62 @@ img{display:block;max-width:100%}h1,h2,h3,p{margin-top:0}button{font:inherit;col
     filingCabinet: "assets/images/Modern Office Filing Cabinets with Plants.png",
     mobileCart: "assets/images/Industrial Utility Carts Workshop Banner.png"
   };
-  /* [tag, name, description, image key, name on card] */
+  /* [tag, name, description, image key] */
   const slides = [
-    ["V STEEL | Industrial Steel Furniture", "Industrial Steel Furniture", "Engineered for Performance. Designed for Durability. Comprehensive steel, metal and wood furniture solutions for laboratories, hospitals, offices and industrial facilities.", "banner", "Overview"],
-    ["Industrial Storage", "Storage Cabinet", "Heavy-duty industrial storage cabinet with reinforced steel construction. Features multiple compartments, adjustable shelves and a secure locking system for maximum organization.", "storageCabinet"],
-    ["Industrial Furniture", "Work Table", "Premium industrial workstation with anti-vibration design. Features a scratch-resistant surface, integrated tool storage and ergonomic height for enhanced productivity.", "workTable"],
-    ["Storage Solutions", "Shelving Unit", "Modular shelving system with adjustable heights and expandable design. Perfect for warehouses, offices and industrial spaces with easy assembly and reconfiguration.", "shelvingUnit"],
-    ["Storage Solutions", "Tool Cabinet", "Professional tool storage cabinet with multiple drawers and compartments. Features ball-bearing slides, secure locks and organized tool placement for workshop efficiency.", "toolCabinet"],
-    ["Workshop Solutions", "Workbench with Drawers", "Complete workshop solution with integrated storage drawers. Features a durable work surface, organized tool storage and sturdy construction for heavy-duty applications.", "workbench"],
-    ["Storage Solutions", "Metal Locker", "Secure personal storage lockers with individual compartments. Features ventilation slots, master key system and durable construction ideal for schools, gyms and offices.", "metalLocker"],
-    ["Office Storage", "Filing Cabinet", "Professional document storage with full-extension drawers and central locking system. Features anti-tilt mechanism, label holders and fireproof options available.", "filingCabinet"],
-    ["Mobile Solutions", "Mobile Cart", "Versatile mobile storage cart with smooth-rolling casters and brake system. Features multiple shelves, easy maneuverability, perfect for medical, office or industrial use.", "mobileCart"]
+    ["Overview", "Industrial Steel Furniture", "Engineered for performance. Designed for durability. Steel, metal and wood furniture solutions for laboratories, hospitals, offices and industrial facilities.", "banner"],
+    ["Industrial Storage", "Storage Cabinet", "Heavy-duty storage cabinet with reinforced steel construction, multiple compartments, adjustable shelves and a secure locking system.", "storageCabinet"],
+    ["Industrial Furniture", "Work Table", "Industrial workstation with anti-vibration design, a scratch-resistant surface, integrated tool storage and ergonomic height.", "workTable"],
+    ["Storage Solutions", "Shelving Unit", "Modular shelving with adjustable heights and an expandable design for warehouses, offices and industrial spaces.", "shelvingUnit"],
+    ["Storage Solutions", "Tool Cabinet", "Professional tool cabinet with multiple drawers and compartments, ball-bearing slides and secure locks.", "toolCabinet"],
+    ["Workshop Solutions", "Workbench with Drawers", "Complete workshop solution with integrated storage drawers, a durable work surface and sturdy construction.", "workbench"],
+    ["Storage Solutions", "Metal Locker", "Secure personal storage lockers with individual compartments, ventilation slots and a master key system.", "metalLocker"],
+    ["Office Storage", "Filing Cabinet", "Document storage with full-extension drawers, central locking, an anti-tilt mechanism and label holders.", "filingCabinet"],
+    ["Mobile Solutions", "Mobile Cart", "Mobile storage cart with smooth-rolling casters, a brake system and multiple shelves for medical, office or industrial use.", "mobileCart"]
   ];
-  const split = t => { let j = 0; return t.split(" ").map(w => `<span class="w" aria-hidden="true">${[...w].map(c => `<span class="c" style="--j:${j++}">${c}</span>`).join("")}</span>`).join(" "); };
   const n = slides.length, pad = k => String(k + 1).padStart(2, "0");
-  const xs = $("#xs"), xp = $("#xp");
-  $("#xbg").innerHTML = slides.map((p, i) => `<figure class="photo ${i ? "next" : "on"}" data-label="${p[1]}"><img src="${IMG[p[3]]}" alt="${p[1]}"${i ? "" : ' fetchpriority="high"'} onerror="this.remove()"></figure>`).join("");
-  $("#xtrack").innerHTML = slides.map((p, i) => `<button class="xc${i ? "" : " on"}" type="button" aria-label="${p[1]}"><span class="xci"><img src="${IMG[p[3]]}" alt="" loading="lazy" onerror="this.remove()"><span class="xl"><small>${i ? p[0] : "V STEEL"}</small><b>${p[4] || p[1]}</b></span></span><span class="xcd"><em>${p[2]}</em><u>View details</u></span></button>`).join("");
-  const bgs = $$("#xbg .photo"), cards = $$(".xc"), txt = $("#xtxt"), cnt = $("#xcount"), fill = $("#xfill");
-  let cur = -1;
+  const pageFor = p => ["storageCabinet", "toolCabinet", "metalLocker", "filingCabinet"].includes(p[3]) ? "./cabinets.html" : "./products.html";
+  const bad = `onerror="this.parentNode.classList.add('noimg')"`;
 
-  function show(i) {
-    if (i === cur) return; cur = i;
-    bgs.forEach((f, k) => { f.classList.toggle("on", k === i); f.classList.toggle("past", k < i); f.classList.toggle("next", k > i); });
-    cards.forEach((c, k) => c.classList.toggle("on", k === i));
-    xs.style.setProperty("--i", i);
-    const p = slides[i];
-        txt.innerHTML = `<p class="tag">${p[0]}</p><h2 aria-label="${p[1]}">${split(p[1])}</h2><p>${p[2]}</p>` +
-      (i ? `<a class="act" href="./contact.html">Request a quote</a>` : `<button class="act" type="button" id="go">Explore products</button>`);
-    cnt.innerHTML = `${pad(i)} <span>/ ${pad(n - 1)}</span>`;
-    const go = $("#go"); if (go) go.onclick = () => jump(1);
-  }
-  function progress() {
-    const total = xp.offsetHeight - innerHeight, p = Math.min(1, Math.max(0, -xp.getBoundingClientRect().top / total));
-    fill.style.transform = `scaleX(${p})`;
-    const raw = p * n, i = Math.min(n - 1, Math.floor(raw));
-    show(i);
-    xs.style.setProperty("--z", (1 + Math.min(1, raw - i) * .16).toFixed(3)); /* scroll ke saath lagataar zoom */
-  }
-  function jump(i) {
-    i = Math.min(n - 1, Math.max(0, i));
-    const total = xp.offsetHeight - innerHeight, top = scrollY + xp.getBoundingClientRect().top + (i + .5) / n * total;
-    scrollTo({ top, behavior: reduce ? "auto" : "smooth" });
-  }
-  cards.forEach((c, i) => c.addEventListener("click", () => jump(i)));
-  $("#xprev").onclick = () => jump(cur - 1); $("#xnext").onclick = () => jump(cur + 1);
+  /* hero image + floating photos */
+  const hb = $("#hbg"); hb.innerHTML = `<img src="${IMG.banner}" alt="" fetchpriority="high" ${bad}>`;
+  $("#fts").innerHTML = ["storageCabinet", "workbench", "metalLocker"].map(k => `<span class="fl ph"><img src="${IMG[k]}" alt="" ${bad}></span>`).join("");
 
-  const bar = $("#bar"), top = $("#top");
-  let tick = false;
+  /* showcase cards */
+  const trk = $("#trk");
+  trk.innerHTML = slides.map((p, i) => `<article class="hc"><span class="ph"><img src="${IMG[p[3]]}" alt="${p[1]}" decoding="async" ${bad}></span><span class="no" aria-hidden="true">${pad(i)}</span><div class="in"><span class="tg">${p[0]}</span><h3>${p[1]}</h3><p>${p[2]}</p><a class="btn" href="${i ? pageFor(p) : "./products.html"}" aria-label="View ${p[1]} details">${i ? "View details" : "Explore products"} →</a></div></article>`).join("");
+  const hs = $("#range"), cards = $$(".hc"), cnt = $("#cnt"), fill = $("#fill");
+  let dist = 0, cur = -1;
+  if (reduce) hs.classList.add("flat");
+  const size = () => { if (reduce) return; dist = Math.max(0, trk.scrollWidth - innerWidth); hs.style.height = dist + innerHeight + "px"; };
+  const setCur = i => { if (i === cur) return; cur = i; cards.forEach((c, k) => c.classList.toggle("on", k === i)); cnt.innerHTML = `${pad(i)} <span>/ ${pad(n - 1)}</span>`; };
   function frame() {
-    tick = false;
-    const h = document.documentElement.scrollHeight - innerHeight;
-    bar.style.transform = `scaleX(${h > 0 ? Math.min(1, scrollY / h) : 0})`;
-    top.classList.toggle("show", scrollY > 500);
-    progress();
+    $("#bar").style.transform = `scaleX(${Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))})`;
+    $("#top").classList.toggle("show", scrollY > 600);
+    if (reduce) return setCur(0);
+    const r = hs.getBoundingClientRect(), p = Math.min(1, Math.max(0, -r.top / Math.max(1, hs.offsetHeight - innerHeight))), x = -p * dist;
+    trk.style.transform = `translate3d(${x}px,0,0)`; fill.style.transform = `scaleX(${p})`;
+    let best = 0, bd = 9;
+    cards.forEach((c, k) => { const d = (c.offsetLeft + c.offsetWidth / 2 + x - innerWidth / 2) / innerWidth, a = Math.abs(d); c.style.setProperty("--d", d.toFixed(3)); c.style.setProperty("--s", (1 - Math.min(1, a) * .09).toFixed(3)); if (a < bd) { bd = a; best = k; } });
+    setCur(best);
+    if (!reduce && scrollY < innerHeight * 1.2) hb.style.transform = `translateY(${scrollY * .2}px)`;
   }
-  addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(frame); } }, { passive: true });
-  addEventListener("resize", frame); frame();
-  const ch = $("#cta-t");
-  ch.setAttribute("aria-label", ch.textContent); ch.innerHTML = split(ch.textContent);
-  if ("IntersectionObserver" in window) new IntersectionObserver((es, o) => es.forEach(e => { if (e.isIntersecting) { ch.classList.add("in"); o.disconnect(); } }), { threshold: .4 }).observe(ch);
-  else ch.classList.add("in");
-  top.onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
+  const jump = i => { i = Math.min(n - 1, Math.max(0, i)); if (reduce) return cards[i].scrollIntoView({ behavior: "auto", inline: "center", block: "nearest" }); const total = hs.offsetHeight - innerHeight, c = cards[i], want = Math.max(0, Math.min(dist, c.offsetLeft + c.offsetWidth / 2 - innerWidth / 2)); scrollTo({ top: scrollY + hs.getBoundingClientRect().top + (dist ? want / dist : 0) * total, behavior: "smooth" }); };
+  $("#prev").onclick = () => jump(cur - 1); $("#next").onclick = () => jump(cur + 1);
+  let t = false; addEventListener("scroll", () => { if (!t) { t = true; requestAnimationFrame(() => { t = false; frame(); }); } }, { passive: true });
+  addEventListener("resize", () => { size(); frame(); }); addEventListener("load", () => { size(); frame(); });
+  size(); frame();
+
+  /* word-by-word headlines */
+  const splits = $$("#h1,.h2,.hh h2,.cbox h2").filter(e => !e.children.length);
+  splits.forEach(e => { const tx = e.textContent.trim(); e.setAttribute("aria-label", tx); e.innerHTML = tx.split(/\s+/).map((w, i) => `<span class="wm" aria-hidden="true"><span class="wi" style="--i:${i}">${w}</span></span>`).join(" "); });
+  const ems = $(".hh h2"); if (ems) { ems.innerHTML = `<span class="wm"><span class="wi" style="--i:0">The</span></span> <em><span class="wm"><span class="wi" style="--i:1">range,</span></span></em> <span class="wm"><span class="wi" style="--i:2">one</span></span> <span class="wm"><span class="wi" style="--i:3">scroll</span></span> <span class="wm"><span class="wi" style="--i:4">at</span></span> <span class="wm"><span class="wi" style="--i:5">a</span></span> <span class="wm"><span class="wi" style="--i:6">time.</span></span>`; ems.setAttribute("aria-label", "The range, one scroll at a time."); }
+  const reveal = (sel, fn, th = .2) => { const els = $$(sel); if (reduce || !("IntersectionObserver" in window)) return els.forEach(fn); const o = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { fn(x.target); o.unobserve(x.target); } }), { threshold: th }); els.forEach(e => o.observe(e)); };
+  reveal("#h1", e => e.classList.add("vxs"), .01); reveal(".h2,.hh h2,.cbox h2", e => e.classList.add("vxs"), .3);
+  if (!reduce && "IntersectionObserver" in window) { document.documentElement.classList.add("js"); reveal(".rv", e => e.classList.add("in"), .1); }
+
+  /* magnetic buttons */
+  if (!reduce && fine) $$(".btn").forEach(b => { b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 14}px ${((e.clientY - r.top) / r.height - .5) * 10}px`; }); b.addEventListener("pointerleave", () => b.style.translate = ""); });
+  $("#top").onclick = () => scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 })();
 </script>
 </body>

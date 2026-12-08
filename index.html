@@ -42,8 +42,12 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
 #vx-intro.out{opacity:0;pointer-events:none}
 .fi{position:absolute;left:var(--x);top:var(--y);width:var(--w);aspect-ratio:var(--r);overflow:hidden;background:#e9e5df;opacity:0;transform:translateY(60px) scale(.9);translate:calc(var(--mx,0)*var(--p)) calc(var(--my,0)*var(--p));transition:opacity 1s ease var(--t),transform 1.4s cubic-bezier(.2,.8,.2,1) var(--t),translate .8s ease-out}
 #vx-intro.show .fi{opacity:var(--o,1);transform:none}
-#vx-intro .fi img{display:block;width:100%;height:100%;max-width:none;object-fit:cover;animation:breathe 6s ease-in-out infinite alternate}
-#vx-intro .fi.hero-pick img{animation:none}
+#vx-intro .fi img,
+#vx-intro .fi video{display:block;width:100%;height:100%;max-width:none;object-fit:cover}
+#vx-intro .fi img{animation:breathe 6s ease-in-out infinite alternate}
+#vx-intro .fi video{animation:none}
+#vx-intro .fi.hero-pick img,
+#vx-intro .fi.hero-pick video{animation:none}
 @keyframes breathe{from{scale:1}to{scale:1.09}}
 .dock{position:absolute;z-index:6;left:50%;bottom:clamp(18px,4vh,40px);display:flex;align-items:center;gap:4px;padding:6px;border-radius:8px;background:#000;transform:translateX(-50%);white-space:nowrap;transition:opacity .4s}
 .dock a,.dock button{padding:9px 14px;border:0;border-radius:5px;background:none;color:#999;font:600 15px var(--vb);text-decoration:none;cursor:pointer}
@@ -324,7 +328,7 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
   try { history.scrollRestoration = "manual"; window.scrollTo(0, 0); } catch (e) {}
   var A = "./assets/images/";
   var items = [
-    ["whatwedo.png","42%","31%","15vw","3/4",1,22,"28%","34%","44vw"],
+    ["bannner.mp4","42%","31%","15vw","3/4",1,22,"28%","34%","44vw"],
     ["Modern Steel Storage Cabinet Showroom.png","68%","35%","15vw","3/4",1,34,"68%","58%","40vw"],
     ["Comprehensive Steel Lockers.png","-3%","29%","19vw","3/5",1,48,"-12%","52%","36vw"],
     ["fabrication1.png","36%","-9%","15vw","4/3",1,30,"30%","-3%","46vw"],
@@ -340,7 +344,11 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
   o.innerHTML = items.map(function (it, i) {
     var style = "--x:" + it[1] + ";--y:" + it[2] + ";--w:" + it[3] + ";--r:" + it[4] + ";--o:" + it[5] + ";--p:" + it[6] +
       "px;--mxp:" + it[7] + ";--myp:" + it[8] + ";--mw:" + it[9] + ";--t:" + (i * 0.09) + "s";
-    return '<div class="fi' + (i ? "" : " hero-pick") + '" style="' + style + '"><img src="' + A + it[0] + '" alt="" onerror="this.style.visibility=\'hidden\'"></div>';
+    var isVideo = /\.(mp4|webm|ogg)$/i.test(it[0]);
+    var media = isVideo
+      ? '<video autoplay muted loop playsinline preload="auto"><source src="' + A + it[0] + '" type="' + (/\.webm$/i.test(it[0]) ? 'video/webm' : /\.ogg$/i.test(it[0]) ? 'video/ogg' : 'video/mp4') + '"></video>' 
+      : '<img src="' + A + it[0] + '" alt="" onerror="this.style.visibility=\'hidden\'">';
+    return '<div class="fi' + (i ? "" : " hero-pick") + '" style="' + style + '">' + media + '</div>';
   }).join("") + '<div class="dock"><a href="./products.html">All Work</a><button type="button">Discover +</button></div>';
   d.body.insertBefore(o, d.body.firstChild);
   root.classList.add("vx-lock");
@@ -394,7 +402,17 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
     o.style.setProperty("--mx", (0.5 - e.clientX / innerWidth).toFixed(3));
     o.style.setProperty("--my", (0.5 - e.clientY / innerHeight).toFixed(3));
   });
-  Promise.all([].map.call(o.querySelectorAll("img"), function (i) { return i.decode ? i.decode().catch(function () {}) : 0; })).then(start);
+  var introMedia = [].slice.call(o.querySelectorAll("img,video"));
+  Promise.all(introMedia.map(function (m) {
+    if (m.tagName === "VIDEO") {
+      return m.readyState >= 2 ? Promise.resolve() : new Promise(function (resolve) {
+        var done = function () { m.removeEventListener("loadeddata", done); m.removeEventListener("error", done); resolve(); };
+        m.addEventListener("loadeddata", done, { once: true });
+        m.addEventListener("error", done, { once: true });
+      });
+    }
+    return m.decode ? m.decode().catch(function () {}) : Promise.resolve();
+  })).then(start);
   setTimeout(start, 1800);
   setTimeout(finish, 12000);
 })();
@@ -422,7 +440,7 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
 <section class="sec intro">
   <div class="w">
     <h2 class="big rv">We design, engineer and build storage and furniture for modern workspaces. <span>From a single cabinet to a full laboratory fit-out.</span></h2>
-    <div class="yr rv"><b id="yrs" aria-label="Group backed">Group</b><div><p style="margin-bottom:18px">Manufacturing experience backed by Chameza Group.</p><a class="btn white" href="./about.html">About VSteel</a></div></div>
+    <div class="yr rv"><b id="yrs" aria-label="Group backed">40+</b><div><p style="margin-bottom:18px">Manufacturing experience backed by Chameza Group.</p><a class="btn white" href="./about.html">About VSteel</a></div></div>
   </div>
 </section>
 
@@ -435,7 +453,10 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
 
 <section class="sec soft" aria-labelledby="proc-title">
   <div class="w">
-    <div class="head rv"><h2 class="h2" id="proc-title">From a measured room to a finished install.</h2><p class="lead">Four stages, one coordinated process.</p></div>
+    <div class="head rv">
+      <h2 class="h2" id="proc-title">Our Manufacturing Process.</h2>
+      <p class="lead">Precision engineering. Quality materials. Expert manufacturing.</p>
+    </div>
     <div class="stack" id="stack"></div>
   </div>
 </section>
@@ -541,13 +562,30 @@ body.hm{margin:0;overflow-x:clip;background:#fff;color:var(--ink);font:400 17px/
   $("#cats").innerHTML = CAT.map(c => `<a href="${c[1]}">${img(I + c[2], "")}<span>${c[0]}</span></a>`).join("");
   const CHIPS = [["Heavy-gauge steel", "Organised storage"], ["Secure", "Ventilated"], ["Modular benches", "Lab storage"], ["High load", "Tool storage"], ["Heavy duty", "Smooth mobility"], ["Your dimensions", "Your finish"]];
   panels("#acProd", CAT.map((c, i) => ({ title: c[0], link: c[1], image: c[2], text: c[3], chips: CHIPS[i], cta: "Explore range" })));
+const STEPS = [
+  [
+    "Manufacturing",
+    "We manufacture high-quality steel furniture using precision cutting, sheet metal bending, advanced welding and professional powder coating. Every product is carefully fabricated and quality-checked to ensure strength, durability and a perfect finish.",
+    "manufacturer.png"
+  ]
+];
 
-  const STEPS = [
-    ["Layout", "We measure the space and plan a layout that makes the best use of every inch.", "layout.png"],
-    ["Design", "We turn the concept into technical drawings with exact dimensions, materials and finishes.", "design.png"],
-    ["Manufacturing", "We cut, fold, weld and finish each approved design to the agreed specifications.", "manufacturer.png"],
-    ["Installation", "We install every piece on site and check it against the approved layout.", "installation.png"]
-  ];
+$("#stack").innerHTML = STEPS.map((s, i) => `
+  <article class="sc" style="--n:${i}">
+    <div class="sc-in">
+      <div class="sc-tx">
+        <span class="sc-no" aria-hidden="true">01</span>
+        <div>
+          <h3>${s[0]}</h3>
+          <p>${s[1]}</p>
+        </div>
+      </div>
+      <div class="sc-pic">
+        ${img(I + s[2], s[0], "fabrication1.png")}
+      </div>
+    </div>
+  </article>
+`).join("");
   $("#stack").innerHTML = STEPS.map((s, i) => `<article class="sc" style="--n:${i}"><div class="sc-in"><div class="sc-tx"><span class="sc-no" aria-hidden="true">0${i + 1}</span><div><h3>${s[0]}</h3><p>${s[1]}</p></div></div><div class="sc-pic">${img(I + s[2], s[0], ["whatwedo.png", "homepage/indeximg1.png", "fabrication1.png", "laboratory-installation.png"][i])}</div></div></article>`).join("");
   const cards = $$(".sc"), stackFx = () => cards.forEach((c, i) => {
     const r = c.getBoundingClientRect(), next = cards[i + 1];
