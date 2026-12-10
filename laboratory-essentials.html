@@ -15,11 +15,12 @@
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="./includes.js" defer></script>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400..800&display=swap">
   <style>
     :root {
       color-scheme: light;
-      --primary-red: #B51220;
-      --dark-red: #8F0D18;
+      --primary-red: #000000;
+      --dark-red: #000000;
       --cream: #F3EEE8;
       --taupe: #D8CFC5;
       --charcoal: #202124;
@@ -27,8 +28,8 @@
       --text-light: #F3EEE8;
       --text-muted: #5A554F;
       --border-color: #D8CFC5;
-      --button-bg: #B51220;
-      --button-hover: #8F0D18;
+      --button-bg: #000000;
+      --button-hover: #202124;
 
       --lab-red: var(--primary-red);
       --lab-charcoal: var(--charcoal);
@@ -66,7 +67,7 @@
     /* ---------- Scroll progress ---------- */
     .lab-progress {
       position: fixed; top: 0; left: 0; right: 0; z-index: 9998; height: 3px;
-      background: var(--primary-red); transform: scaleX(0); transform-origin: left; pointer-events: none;
+      background: #000000; transform: scaleX(0); transform-origin: left; pointer-events: none;
     }
 
     /* ---------- Opening intro (unchanged from original) ---------- */
@@ -89,457 +90,203 @@
       letter-spacing: -.03em; line-height: 1;
     }
     .lab-intro__title > span { display: block; }
-    .lab-intro__title > span:last-child { color: var(--primary-red); font-style: italic; }
+    .lab-intro__title > span:last-child { color: #000000; font-style: italic; }
 
-    /* ---------- Hero (full-bleed carousel) ---------- */
-    .lab-hero {
-      position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden;
-      background: var(--charcoal); color: var(--text-light); isolation: isolate;
-    }
-    .lab-hero__visual { position: absolute; inset: 0; z-index: 0; }
-    .lab-hero__visual .lab-image-slot { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; aspect-ratio: auto; border-radius: 0; }
-    .lab-hero__copy {
-      position: absolute; z-index: 2; left: var(--lab-gutter); right: var(--lab-gutter); bottom: clamp(84px, 11vh, 130px);
-      display: flex; flex-direction: column; align-items: flex-start; max-width: 1100px;
-    }
-    .lab-kicker {
-      display: inline-flex; align-items: center; gap: 12px; margin: 0 0 22px;
-      color: var(--taupe); font-size: 11px; font-weight: 700; letter-spacing: .19em; line-height: 1.4; text-transform: uppercase;
-    }
-    .lab-kicker::before { display: block; width: 34px; height: 1px; background: currentColor; content: ""; }
-    .lab-hero__title {
-      margin: 0; font-family: var(--serif); font-weight: 500;
-      font-size: clamp(2.8rem, 6.4vw, 7rem); letter-spacing: -.035em; line-height: .96;
-    }
-    .lab-hero__title-line { display: block; overflow: hidden; padding: .04em .08em .12em 0; }
-    .lab-hero__title-line:last-child { color: var(--primary-red); font-style: italic; }
-    .lab-hero__title-line:nth-child(2) { padding-left: clamp(0px, 6vw, 110px); }
+/* ===== new page design : classes start with q- ===== */
+body.lab-page{background:#0F1115}
+.q{--n:#0F1115;--r:#000000;--s:#F4F5F7;--m:#646A73;--g:clamp(16px,3.4vw,56px);--e:cubic-bezier(.2,.7,.2,1);font-family:'Manrope',Arial,sans-serif;color:var(--n);background:#fff}
+.q :is(h1,h2,h3,p,figure){margin:0;padding:0}
+.q :is(h1,h2,h3,p,a,button,span,b,strong){font-family:'Manrope',Arial,sans-serif!important;text-transform:none!important}
+.q :is(h1,h2,h3){font-weight:800;letter-spacing:-.04em!important;line-height:1.05;color:inherit}
+.q p{line-height:1.6}
+.q a{color:inherit;text-decoration:none}
+.q :focus-visible{outline:3px solid #000000;outline-offset:2px}
+.q img{display:block;width:100%;height:100%;object-fit:cover}
+.q figure{overflow:hidden;background:#2a2d33}
+body .q a.q-btn{display:inline-flex;align-items:center;gap:18px;min-height:54px;padding:8px 8px 8px 22px!important;border:0!important;border-radius:6px!important;background:var(--r)!important;color:#fff!important;font-weight:800;font-size:15px;letter-spacing:0!important}
+body .q a.q-btn i{display:grid;place-items:center;width:38px;height:38px;border-radius:4px;background:#fff;color:var(--n);font-style:normal;transition:rotate .4s var(--e)}
+body .q a.q-btn:hover i{rotate:45deg}
+body .q a.q-btn.lt{background:#fff!important;color:var(--n)!important}
+body .q a.q-btn.lt i{background:var(--r);color:#fff}
+.q-bar{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:14px;padding:clamp(40px,5vw,68px) var(--g) clamp(22px,2.4vw,32px)}
+.q .q-bar h2{font-size:clamp(2.2rem,4.8vw,4.6rem)}
+.q .q-bar p{max-width:30em;color:var(--m)}
+.js .q [data-r]{opacity:0;translate:0 36px;transition:opacity .8s,translate .9s var(--e)}
+.js .q [data-r].in{opacity:1;translate:0 0}
 
-    .lab-scroll-cue {
-      position: absolute; bottom: 26px; right: var(--lab-gutter); z-index: 3;
-      display: inline-flex; align-items: center; gap: 14px; color: var(--text-light);
-      font-size: 10px; font-weight: 700; letter-spacing: .16em; text-decoration: none; text-transform: uppercase;
-    }
-    .lab-scroll-cue__line { position: relative; display: block; width: 60px; height: 1px; overflow: hidden; background: rgba(243, 238, 232, .3); }
-    .lab-scroll-cue__line::after {
-      content: ""; position: absolute; inset: 0; background: var(--primary-red);
-      transform: translateX(-100%); animation: lab-cue-line 1.7s ease-in-out infinite;
-    }
+/* hero (class names the entry animation relies on are kept) */
+.lab-hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--n);color:#fff;isolation:isolate}
+.lab-hero__visual,.lab-hero__visual .lab-image-slot{position:absolute;inset:0}
+.q .q-slide{position:absolute;inset:0;opacity:0;clip-path:circle(0% at 85% 80%);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1),opacity 0s 1.4s}
+.q .q-slide.on{opacity:1;clip-path:circle(150% at 85% 80%);transition:clip-path 1.4s cubic-bezier(.7,0,.2,1);z-index:1}
+.q-slide.on img{animation:qzoom 7s ease-out both}
+@keyframes qzoom{from{scale:1.18}to{scale:1}}
+.lab-hero__visual::after{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(10,11,14,.85),rgba(10,11,14,.15) 70%),linear-gradient(transparent 50%,rgba(10,11,14,.85))}
+.lab-hero__copy{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:150px}
+.q .lab-kicker{margin-bottom:14px;color:#ffffff;font-weight:800}
+.q .lab-hero__title{font-size:clamp(2.5rem,7.4vw,7.2rem);line-height:1}
+.lab-hero__title-line{display:block;overflow:hidden;padding-bottom:.08em}
+.lab-hero__title-line>span{display:block}
+.q-thumbs{position:absolute;z-index:3;left:var(--g);right:var(--g);bottom:22px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.q .q-thumbs button{position:relative;padding:16px 0 0;border:0;border-radius:0;background:none;color:rgba(255,255,255,.55);text-align:left;font-weight:700;font-size:14px;cursor:pointer;border-top:3px solid rgba(255,255,255,.25)}
+.q .q-thumbs button.on{color:#fff}
+.q-thumbs i{position:absolute;left:0;top:-3px;height:3px;width:100%;background:#ffffff;transform:scaleX(0);transform-origin:left}
+.q-thumbs button.on i{animation:qfill 5s linear forwards}
+@keyframes qfill{to{transform:scaleX(1)}}
+.lab-scroll-cue{position:absolute;z-index:3;right:var(--g);bottom:96px;color:#fff;font-weight:700;font-size:14px;animation:qbob 1.8s ease-in-out infinite}
+@keyframes qbob{50%{translate:0 8px}}
 
-    /* ---------- Image slots ---------- */
-    .lab-image-slot {
-      position: relative; display: block; min-width: 0; min-height: 270px; aspect-ratio: 1.38 / 1;
-      overflow: hidden; isolation: isolate; color: var(--text-light); background: var(--charcoal);
-    }
-    .lab-image-slot__media { position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%; object-fit: cover; }
-    .lab-image-slot__label {
-      position: absolute; left: 24px; bottom: 24px; z-index: 2; max-width: calc(100% - 48px);
-      padding: .7em 1.1em; border-left: 3px solid var(--primary-red);
-      background: var(--cream); color: var(--charcoal);
-      font-size: 10px; font-weight: 700; letter-spacing: .14em; line-height: 1.4; text-transform: uppercase;
-    }
+/* stats */
 
-    /* Hero carousel */
-    .lab-hero-carousel__slide {
-      position: absolute; inset: 0; z-index: 0; display: block; width: 100%; height: 100%;
-      object-fit: cover; opacity: 0; transform: scale(1.04);
-      transition: opacity 1000ms ease, transform 7s var(--ease); will-change: opacity, transform;
-    }
-    .lab-hero-carousel__slide.is-active { opacity: 1; transform: scale(1.035); }
-    .lab-hero-carousel::after, .lab-hero-carousel:hover::after {
-      inset: 0; border: 0; z-index: 1;
-      background:
-        linear-gradient(90deg, rgba(32,33,36,.92) 0%, rgba(32,33,36,.35) 60%, rgba(32,33,36,.1) 100%),
-        linear-gradient(0deg, rgba(32,33,36,.92) 0%, rgba(32,33,36,0) 45%);
-    }
-    .lab-hero-carousel__label {
-      position: absolute; z-index: 3; right: var(--lab-gutter); top: 50%; transform: translateY(-50%);
-      writing-mode: vertical-rl; color: var(--text-light); font-family: var(--cond); font-weight: 700;
-      font-size: 14px; letter-spacing: .3em; text-transform: uppercase;
-    }
-    .lab-hero-carousel__footer {
-      position: absolute; z-index: 4; right: var(--lab-gutter); bottom: 26px; left: var(--lab-gutter);
-      display: flex; align-items: center; justify-content: flex-start; gap: 22px;
-    }
-    .lab-hero-carousel__count { color: var(--text-light); font-size: 12px; font-weight: 800; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-    .lab-hero-carousel__count i { color: rgba(243, 238, 232, .6); font-style: normal; font-weight: 500; }
-    .lab-hero-carousel__controls { display: flex; gap: 6px; }
-    .lab-hero-carousel__controls button {
-      display: grid; width: 40px; height: 40px; padding: 0; place-items: center; cursor: pointer;
-      border: 1px solid rgba(243, 238, 232, .5); color: var(--text-light);
-      background: rgba(32, 33, 36, .3); font: 700 10px/1 Arial, Helvetica, sans-serif;
-      transition: background .25s ease, border-color .25s ease, transform .25s ease;
-    }
-    .lab-hero-carousel__controls button:hover { transform: translateY(-2px); border-color: var(--primary-red); }
-    .lab-hero-carousel__controls button[aria-current="true"] { border-color: var(--primary-red); background: var(--primary-red); }
-    .lab-hero-carousel__controls button:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
-    .lab-hero-carousel__progress { position: absolute; z-index: 4; right: 0; bottom: 0; left: 0; height: 3px; overflow: hidden; background: rgba(243, 238, 232, .2); }
-    .lab-hero-carousel__progress span { display: block; width: 20%; height: 100%; background: var(--primary-red); transition: width 500ms ease; }
+/* interactive animated lab */
+.q-lab{background:var(--n);color:#fff}
+.q .q-lab .q-bar p{color:#a3a9b3}
+.q-room{display:grid;grid-template-columns:8fr 4fr;gap:10px;padding:0 10px 10px}
+.q-scene{overflow:hidden;border-radius:8px;background:#e9edf2;display:flex;align-items:flex-end}
+.q-scene svg{display:block;width:100%;height:auto}
+.q-zone{cursor:pointer;outline:none}
+.q-zone .q-hit{fill:rgba(0,0,0,0);stroke:#000000;stroke-width:4;stroke-dasharray:12 9;opacity:0;transition:opacity .3s,fill .3s}
+.q-zone:hover .q-hit,.q-zone:focus-visible .q-hit{opacity:.6}
+.q-zone.on .q-hit{opacity:1;fill:rgba(0,0,0,.07);animation:qmarch 1s linear infinite}
+@keyframes qmarch{to{stroke-dashoffset:-21}}
+.q-tag rect{fill:#0F1115}.q-tag text{fill:#fff;font:800 17px 'Manrope',Arial,sans-serif}
+.q-zone.on .q-tag rect{fill:#000000}
+.q-air{fill:none;stroke:#2b8fd6;stroke-width:4;stroke-linecap:round;stroke-dasharray:10 16;animation:qflow 1s linear infinite}
+@keyframes qflow{to{stroke-dashoffset:-52}}
+.q-bub{animation:qrise 2.2s ease-in infinite;animation-delay:var(--d,0s)}
+@keyframes qrise{0%{translate:0 0;opacity:0}20%{opacity:1}100%{translate:0 -62px;opacity:0}}
+.q-drop{animation:qfall .9s linear infinite;animation-delay:var(--d,0s)}
+@keyframes qfall{from{translate:0 0;opacity:1}to{translate:0 150px;opacity:0}}
+.q-fan{transform-box:fill-box;transform-origin:center;animation:qspin 1.6s linear infinite}
+@keyframes qspin{to{rotate:360deg}}
+.q-info{display:flex;flex-direction:column;border-radius:8px;overflow:hidden;background:#1A1D23}
+.q .q-info figure{flex:1;min-height:200px;animation:qwipe .8s var(--e) both}
+@keyframes qwipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.q-info>div{padding:26px;animation:qup .6s .15s var(--e) both}
+@keyframes qup{from{opacity:0;translate:0 20px}}
+.q .q-info h3{font-size:1.9rem;margin-bottom:10px}
+.q .q-info p{color:#b7bcc5;margin-bottom:20px}
 
-    /* ---------- Manifesto strip (dense, no empty space) ---------- */
-    .lab-strip {
-      display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(24px, 4vw, 60px); align-items: center;
-      padding: clamp(44px, 5vw, 70px) var(--lab-gutter); background: var(--primary-red); color: var(--text-light);
-    }
-    .lab-strip__text { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.9rem, 3.6vw, 3.6rem); line-height: 1.08; letter-spacing: -.02em; }
-    .lab-strip__text em { color: var(--taupe); }
-    .lab-strip__stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1px; background: rgba(243, 238, 232, .3); }
-    .lab-strip__stats div { padding: 18px 20px; background: var(--primary-red); }
-    .lab-strip__stats strong { display: block; font: 700 clamp(40px, 4.4vw, 60px)/1 var(--cond); }
-    .lab-strip__stats span { display: block; margin-top: 6px; font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; opacity: .9; }
+/* five categories: columns that open, no gaps */
+.q-cols{display:flex;height:max(520px,82vh);background:var(--n)}
+.q-col{position:relative;flex:1;min-width:0;overflow:hidden;color:#fff;cursor:pointer;border-left:2px solid #fff;transition:flex-grow .8s var(--e)}
+.q-col.on{flex-grow:4}
+.q .q-col figure{position:absolute;inset:0}
+.q-col img{filter:grayscale(1) brightness(.6);scale:1.2;transition:filter .6s,scale 1.4s var(--e)}
+.q-col.on img{filter:none;scale:1}
+.q-col::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,11,14,.92))}
+.q-col>b{position:absolute;z-index:2;left:18px;top:18px;display:grid;place-items:center;width:48px;height:48px;border-radius:6px;background:var(--r)}
+.q-col>div{position:absolute;z-index:2;left:22px;bottom:26px;width:min(420px,calc(100% - 44px))}
+.q .q-col h3{font-size:clamp(1.05rem,1.7vw,1.6rem);transition:font-size .6s var(--e)}
+.q .q-col.on h3{font-size:clamp(1.9rem,3.4vw,3.2rem)}
+.q .q-col p{max-height:0;opacity:0;overflow:hidden;transition:.5s}
+.q .q-col.on p{max-height:90px;opacity:1;margin-top:8px}
 
-    /* ---------- Stories (full-bleed, alternating) ---------- */
-    .lab-story {
-      position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
-      min-height: min(78vh, 700px); overflow: hidden; background: var(--cream);
-    }
-    .lab-story:nth-of-type(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
-    .lab-story:nth-of-type(even) .lab-story__visual { order: 2; }
-    .lab-story__visual { position: relative; min-width: 0; overflow: hidden; }
-    .lab-story__visual .lab-image-slot { position: absolute; inset: 0; min-height: 0; aspect-ratio: auto; }
-    .lab-story__copy {
-      position: relative; z-index: 1; display: flex; flex-direction: column; justify-content: flex-end;
-      padding: clamp(32px, 4vw, 64px) clamp(28px, 3.6vw, 56px);
-      background: var(--cream);
-    }
-    .lab-story:nth-of-type(odd) .lab-story__copy { background: var(--cream); }
-    .lab-story:nth-of-type(even) .lab-story__copy { background: var(--taupe); }
-    .lab-story__copy::before {
-      content: attr(data-num); position: absolute; top: 10px; right: 20px;
-      font: italic 500 clamp(120px, 14vw, 220px)/1 var(--serif); color: rgba(181, 18, 32, .08); pointer-events: none;
-    }
-    .lab-story__number { display: block; margin-bottom: 18px; color: var(--primary-red); font-size: 12px; font-weight: 700; letter-spacing: .16em; }
-    .lab-story__title {
-      margin: 0; font-family: var(--serif); font-weight: 500;
-      font-size: clamp(2.3rem, 4.4vw, 4.6rem); letter-spacing: -.03em; line-height: 1;
-    }
-    .lab-story__description { margin: 18px 0 0; color: var(--text-muted); font-size: clamp(15px, 1.2vw, 17px); line-height: 1.7; max-width: 36ch; }
-    .lab-story__rule { display: block; width: 90px; height: 3px; margin-top: 26px; background: var(--primary-red); transform-origin: left center; }
+/* gallery mosaic */
+.q-mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(190px,21vw,330px);gap:6px;padding:0 6px 6px}
+.q .q-mosaic figure{position:relative;border-radius:4px;clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.7,0,.2,1)}
+.js .q .q-mosaic figure:not(.in){clip-path:inset(100% 0 0 0)}
+.q-mosaic figure:nth-child(1){grid-area:span 2/span 2}
+.q-mosaic figure:nth-child(n+4){grid-column:span 2}
+.q-mosaic img{transition:scale 1s var(--e)}.q-mosaic figure:hover img{scale:1.1}
+.q-mosaic span{position:absolute;left:0;bottom:0;padding:12px 18px;background:#fff;font-weight:800;translate:0 101%;transition:translate .45s var(--e)}
+.q-mosaic figure:hover span{translate:0 0}
 
-    /* ---------- Pinned horizontal reel (dark) ---------- */
-    .lab-reel { position: relative; overflow-x: auto; padding: 0; background: var(--charcoal); }
-    .lab-reel__head {
-      position: absolute; z-index: 2; top: clamp(28px, 4vw, 56px); left: var(--lab-gutter);
-      font-family: var(--serif); font-size: clamp(2rem, 4vw, 3.8rem); font-weight: 500; color: var(--text-light); letter-spacing: -.02em;
-    }
-    .lab-reel__head em { color: var(--primary-red); }
-    .lab-reel.is-js { display: flex; align-items: center; height: 100vh; height: 100svh; overflow: hidden; }
-    .lab-reel__track { display: flex; align-items: stretch; gap: clamp(14px, 2vw, 26px); width: max-content; padding: 0 var(--lab-gutter); }
-    .lab-reel__card { flex: none; width: clamp(300px, 34vw, 560px); height: min(72svh, 680px); margin: 0; }
-    .lab-reel__card .lab-image-slot { height: 100%; min-height: 0; aspect-ratio: auto; }
-    .lab-reel__card:nth-child(even) { margin-top: clamp(40px, 8vh, 90px); }
-    .lab-reel__bar { display: none; position: absolute; left: var(--lab-gutter); right: var(--lab-gutter); bottom: 26px; height: 2px; background: rgba(243, 238, 232, .18); }
-    .lab-reel.is-js .lab-reel__bar { display: block; }
-    .lab-reel__bar::after { content: ""; position: absolute; inset: 0; background: var(--primary-red); transform: scaleX(var(--p, 0)); transform-origin: left; }
+/* solutions 2 x 2 */
+.q-sols{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 6px 6px}
+.q-sol{position:relative;min-height:clamp(340px,34vw,500px);overflow:hidden;border-radius:6px;color:#fff;background:var(--n)}
+.q .q-sol figure{position:absolute;inset:0}
+.q-sol img{transition:scale 1.1s var(--e)}.q-sol:hover img{scale:1.08}
+.q-sol::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 20%,rgba(10,11,14,.93))}
+.q-sol>div{position:absolute;z-index:2;left:clamp(20px,3vw,40px);right:clamp(20px,3vw,40px);bottom:clamp(20px,3vw,36px)}
+.q .q-sol h3{font-size:clamp(1.6rem,2.7vw,2.6rem)}
+.q .q-sol p{max-width:34em;margin:10px 0 18px;color:#d5d8de}
 
-    /* ---------- Solutions (full-bleed tiles) ---------- */
-    .lab-solutions { background: var(--charcoal); color: var(--text-light); }
-    .lab-solutions__heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; flex-wrap: wrap; padding: clamp(60px, 7vw, 96px) var(--lab-gutter) clamp(30px, 3vw, 40px); }
-    .lab-solutions__heading h2 {
-      margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.8rem, 6.4vw, 6.4rem); letter-spacing: -.03em; line-height: .95;
-    }
-    .lab-solutions__heading h2 em { color: var(--primary-red); }
-    .lab-solutions__heading p { max-width: 380px; margin: 0; color: var(--taupe); line-height: 1.7; font-size: 15px; }
-    .lab-solutions__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
-    .lab-solution {
-      position: relative; display: flex; align-items: flex-end; min-height: min(72vh, 620px); overflow: hidden; isolation: isolate;
-    }
-    .lab-solution__visual { position: absolute; inset: 0; z-index: -1; }
-    .lab-solution__visual .lab-image-slot { position: absolute; inset: 0; min-height: 0; aspect-ratio: auto; }
-    .lab-solution__visual::after {
-      content: ""; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(0deg, rgba(32,33,36,.96) 0%, rgba(32,33,36,.55) 45%, rgba(32,33,36,.15) 100%);
-    }
-    .lab-solution__content { position: relative; z-index: 2; padding: clamp(26px, 3vw, 48px); max-width: 620px; }
-    .lab-solution__index {
-      position: absolute; top: clamp(16px, 2vw, 30px); right: clamp(20px, 2.4vw, 36px); z-index: 2;
-      font-family: var(--serif); font-style: italic; font-size: clamp(4rem, 8vw, 8rem); line-height: 1;
-      color: rgba(243, 238, 232, .2); pointer-events: none;
-    }
-    .lab-solution__title { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.6vw, 3.6rem); letter-spacing: -.02em; line-height: 1.02; }
-    .lab-solution__description { margin: 14px 0 0; color: rgba(243, 238, 232, .8); font-size: 15px; line-height: 1.7; max-width: 46ch; }
-    .lab-solution:hover .lab-solution__visual .lab-image-slot { transform: scale(1.04); transition: transform 1.2s var(--ease); }
-    .lab-solution__visual .lab-image-slot { transition: transform 1.2s var(--ease); }
+/* industries */
+.q-ind{position:relative;overflow:hidden;color:#fff;background:var(--n);isolation:isolate}
+.q .q-ind>figure{position:absolute;inset:-12% 0;z-index:-2}
+.q-ind::after{content:"";position:absolute;inset:0;z-index:-1;background:rgba(10,11,14,.76)}
+.q-ind-top{padding:clamp(60px,8vw,110px) var(--g) clamp(34px,4vw,56px)}
+.q .q-ind h2{max-width:13em;font-size:clamp(2.3rem,5.6vw,5.4rem)}
+.q .q-ind-top p{max-width:36em;margin:18px 0 26px;color:#d5d8de;font-size:1.1rem}
+.q-four{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid rgba(255,255,255,.25)}
+.q-four span{padding:30px var(--g);border-left:1px solid rgba(255,255,255,.2);font-weight:800;font-size:clamp(1.1rem,2vw,1.8rem);transition:background .35s}
+.q-four span:hover{background:#000000}
 
-    /* ---------- Buttons ---------- */
-    .lab-button {
-      position: relative; display: inline-flex; align-items: center; justify-content: space-between; gap: 28px;
-      min-width: 170px; min-height: 52px; margin-top: 26px; padding: 0 20px; overflow: hidden; isolation: isolate;
-      border: 1px solid var(--primary-red); color: var(--text-light); font-size: 12px; font-weight: 700; letter-spacing: .05em;
-      text-decoration: none; text-transform: uppercase; background: var(--primary-red);
-      transition: color .3s ease, box-shadow .3s ease;
-    }
-    .lab-button::before {
-      content: ""; position: absolute; inset: 0; z-index: -1; background: var(--cream);
-      transform: translateX(-101%); transition: transform .5s var(--ease);
-    }
-    .lab-button span { font-size: 18px; line-height: 1; transition: transform .3s ease; }
-    .lab-button:hover, .lab-button:focus-visible { color: var(--charcoal); }
-    .lab-button:hover::before, .lab-button:focus-visible::before { transform: none; }
-    .lab-button:hover span, .lab-button:focus-visible span { transform: translate(4px, -4px); }
+/* why */
+.q-why{display:grid;grid-template-columns:1fr 1fr;background:var(--s)}
+.q .q-why figure{min-height:420px;position:relative}.q-why figure img{position:absolute;inset:0}
+.q-why>div{padding:clamp(40px,5vw,80px) var(--g)}
+.q .q-why h2{font-size:clamp(2rem,3.8vw,3.6rem)}
+.q .q-why>div>p{margin:18px 0 26px;color:var(--m)}
+.q-feat{margin-bottom:12px;padding:22px 24px;border-left:5px solid var(--r);background:#fff;transition:translate .4s var(--e),background .3s,color .3s}
+.q-feat:hover{translate:10px 0;background:var(--n);color:#fff}
+.q .q-feat h3{font-size:1.35rem;margin-bottom:6px}
+.q-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
 
-    /* ---------- Comprehensive ---------- */
-    .lab-comprehensive {
-      position: relative; display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr);
-      min-height: 80vh; overflow: hidden; isolation: isolate; color: var(--text-light); background: var(--charcoal);
-    }
-    .lab-comprehensive__backdrop { position: absolute; inset: 0; z-index: -1; }
-    .lab-comprehensive__backdrop .lab-image-slot { position: absolute; inset: 0; min-height: 0; aspect-ratio: auto; }
-    .lab-comprehensive__backdrop .lab-image-slot::after {
-      content: ""; position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(32,33,36,.97) 0%, rgba(32,33,36,.8) 50%, rgba(143,13,24,.55) 100%);
-    }
-    .lab-comprehensive__copy { display: flex; flex-direction: column; justify-content: center; padding: clamp(60px, 7vw, 110px) var(--lab-gutter); max-width: 820px; }
-    .lab-comprehensive__title {
-      margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(2.8rem, 6vw, 6rem); letter-spacing: -.03em; line-height: .98;
-    }
-    .lab-comprehensive__title em { color: var(--taupe); }
-    .lab-comprehensive__description { max-width: 560px; margin: 24px 0 0; color: rgba(243, 238, 232, .8); font-size: clamp(15px, 1.3vw, 18px); line-height: 1.8; }
-    .lab-comprehensive__stats { display: grid; align-content: center; gap: 0; padding: 0 var(--lab-gutter) 0 0; }
-    .lab-stat { padding: 26px 0; border-top: 1px solid rgba(216, 207, 197, .35); }
-    .lab-stat:last-child { border-bottom: 1px solid rgba(216, 207, 197, .35); }
-    .lab-stat__number {
-      display: block; color: var(--cream); font-family: var(--cond); font-weight: 700;
-      font-size: clamp(4.4rem, 9vw, 8.4rem); letter-spacing: -.01em; line-height: .85; font-variant-numeric: tabular-nums;
-    }
-    .lab-stat__label { display: block; margin-top: 12px; color: var(--taupe); font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+@media(max-width:1000px){
+ .q-room,.q-why{grid-template-columns:minmax(0,1fr)}
+ .q-four{grid-template-columns:1fr 1fr}
+ .q-cols{flex-direction:column;height:720px}
+ .q-col{border-left:0;border-top:2px solid #fff}
+ .q-col>div{left:80px;bottom:14px;width:calc(100% - 100px)}.q-col.on>div{left:20px;width:calc(100% - 40px);bottom:20px}
+ .q-sols{grid-template-columns:1fr}
+ .q-mosaic{grid-template-columns:1fr 1fr}
+ .q-mosaic figure:nth-child(n){grid-area:auto}
+}
+@media(max-width:700px){
+ .q-scene{overflow-x:auto}.q-scene svg{min-width:720px}
+ .q-thumbs span{display:none}
+ .lab-hero__copy{bottom:100px}.lab-scroll-cue{display:none}
+}
+@media(prefers-reduced-motion:reduce){.q *{animation:none!important;transition:none!important}}
 
-    /* ---------- Why ---------- */
-    .lab-why { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); background: var(--cream); overflow: hidden; }
-    .lab-why__visual { position: relative; min-height: 640px; overflow: hidden; }
-    .lab-why__visual .lab-image-slot { position: absolute; inset: 0; min-height: 0; aspect-ratio: auto; }
-    .lab-why__content { display: flex; flex-direction: column; justify-content: center; padding: clamp(60px, 7vw, 110px) var(--lab-gutter); }
-    .lab-why__title {
-      margin: 0 0 22px; color: var(--charcoal); font-family: var(--serif); font-weight: 500;
-      font-size: clamp(2.6rem, 5vw, 5.2rem); letter-spacing: -.03em; line-height: .98;
-    }
-    .lab-why__title em { color: var(--primary-red); }
-    .lab-why__description { max-width: 560px; margin: 0 0 30px; color: var(--text-muted); font-size: clamp(15px, 1.3vw, 17px); line-height: 1.8; }
-    .lab-feature {
-      display: grid; grid-template-columns: 70px minmax(0, 1fr); gap: 16px; padding: 24px 0;
-      border-top: 1px solid var(--border-color); transition: padding-left .4s var(--ease);
-    }
-    .lab-feature:last-of-type { border-bottom: 1px solid var(--border-color); }
-    .lab-feature:hover { padding-left: 14px; }
-    .lab-feature__number { color: var(--primary-red); font-family: var(--serif); font-style: italic; font-size: 38px; line-height: 1; }
-    .lab-feature h3 { margin: 0; font-family: var(--serif); font-weight: 500; font-size: clamp(1.5rem, 2.4vw, 2.2rem); letter-spacing: -.02em; line-height: 1.1; }
-    .lab-feature p { max-width: 480px; margin: 10px 0 0; color: var(--text-muted); font-size: 14px; line-height: 1.75; }
-    .lab-why__content .lab-button { align-self: flex-start; margin-top: 30px; }
+/* ===== locked colours and spacing: the site stylesheet must not change these ===== */
+html body.lab-page main.q > section{margin:0!important;padding:0!important;max-width:none!important;width:auto!important}
+html body.lab-page main.q > section:not(.lab-hero):not(.q-ind):not(.q-why){background:#F3EEE8 url("./assets/images/bg-texture.png") center / 260px auto repeat!important}
+html body.lab-page main.q > section.q-why{background:#F3EEE8 url("./assets/images/bg-texture.png") center / 260px auto repeat!important}
+html body.lab-page main.q > section.lab-hero,html body.lab-page main.q > section.q-ind{background:#0F1115!important}
+html body.lab-page main.q .q-bar{padding:34px var(--g) 18px}
+html body.lab-page main.q .q-bar h2{color:#0F1115!important}
+html body.lab-page main.q .q-bar h2 em{font-style:normal;color:#000000}
+html body.lab-page main.q .q-bar p{color:#4b515b!important}
 
-    /* ---------- Stories v2: full-bleed image cards with slanted panels ---------- */
-    .lab-story {
-      position: relative; display: grid; grid-template-columns: minmax(0, 1fr); align-items: center;
-      min-height: min(90vh, 780px); overflow: hidden; background: var(--charcoal);
-      padding: clamp(40px, 5vw, 80px) var(--lab-gutter);
-    }
-    .lab-story:nth-of-type(even) { grid-template-columns: minmax(0, 1fr); background: var(--charcoal); }
-    .lab-story:nth-of-type(even) .lab-story__visual { order: 0; }
-    .lab-story__visual { position: absolute; inset: 0; z-index: 0; }
-    .lab-story__visual .lab-image-slot { position: absolute; inset: 0; min-height: 0; aspect-ratio: auto; }
-    .lab-story__visual::after {
-      content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-      background: linear-gradient(90deg, rgba(32,33,36,.92) 0%, rgba(32,33,36,.4) 52%, rgba(32,33,36,.05) 100%);
-    }
-    .lab-story:nth-of-type(even) .lab-story__visual::after {
-      background: linear-gradient(270deg, rgba(32,33,36,.92) 0%, rgba(32,33,36,.4) 52%, rgba(32,33,36,.05) 100%);
-    }
-    .lab-story .lab-image-slot__label { display: none; }
-    .lab-story__copy {
-      position: relative; z-index: 2; justify-self: start; width: min(560px, 92%); overflow: hidden;
-      padding: clamp(30px, 3.4vw, 54px);
-      background: rgba(243, 238, 232, .96);
-      clip-path: polygon(0 0, 100% 0, calc(100% - 52px) 100%, 0 100%);
-      box-shadow: 0 30px 60px rgba(0, 0, 0, .35);
-    }
-    .lab-story:nth-of-type(even) .lab-story__copy {
-      justify-self: end; background: rgba(243, 238, 232, .96);
-      clip-path: polygon(52px 0, 100% 0, 100% 100%, 0 100%);
-    }
-    .lab-story:nth-of-type(odd) .lab-story__copy::before,
-    .lab-story:nth-of-type(even) .lab-story__copy::before {
-      content: attr(data-num); position: absolute; top: -10px; right: 16px; z-index: 0;
-      font: italic 500 clamp(120px, 13vw, 200px)/1 var(--serif); color: transparent;
-      -webkit-text-stroke: 1px rgba(181, 18, 32, .35); pointer-events: none;
-    }
-    .lab-story__copy > * { position: relative; z-index: 1; }
-    .lab-story__number { display: inline-block; margin-bottom: 18px; padding: 6px 12px; background: var(--primary-red); color: var(--text-light); font-size: 11px; font-weight: 700; letter-spacing: .16em; }
-    .lab-story__title { font-size: clamp(2.2rem, 4.2vw, 4.4rem); }
-    .lab-story__description { font-family: var(--cond); font-size: clamp(18px, 1.6vw, 24px); font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--primary-red); max-width: none; }
-    .lab-story__rule { width: 72px; height: 3px; }
-    @media (max-width: 1000px) {
-      .lab-story { min-height: min(100svh, 720px); padding: 32px var(--lab-gutter); }
-      .lab-story__copy, .lab-story:nth-of-type(even) .lab-story__copy { width: 100%; justify-self: stretch; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 28px), calc(100% - 28px) 100%, 0 100%); }
-      .lab-story:nth-of-type(even) .lab-story__copy { clip-path: polygon(28px 0, 100% 0, 100% 100%, 0 100%); }
-    }
+/* stats: one solid band */
+html.js body.lab-page main.q .q-band{opacity:1;translate:0 0}
+html body.lab-page main.q > section.q-stats{display:block;padding:12px 10px 0!important}
+html body.lab-page main.q .q-band{display:grid;grid-template-columns:repeat(4,1fr);border-radius:8px;overflow:hidden;background:#14161B!important}
+.q .q-band .q-stat{position:relative;display:flex;align-items:center;justify-content:center;gap:20px;min-width:0;padding:30px 16px;border:0;isolation:isolate}
+.q .q-stat+.q-stat{border-left:1px solid #30343d}
+.q .q-stat::before{content:"";position:absolute;inset:0;z-index:-1;background:#000000;transform:scaleY(0);transform-origin:bottom;transition:transform .45s var(--e)}
+.q .q-stat:hover::before{transform:scaleY(1)}
+.q .q-stat svg{flex:none;width:clamp(44px,3.6vw,64px);height:auto;fill:none;stroke:#ffffff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:stroke .3s}
+.q .q-stat svg *{stroke-dasharray:220;stroke-dashoffset:0}
+.js .q .q-band svg *{stroke-dashoffset:220;transition:stroke-dashoffset 1.8s .3s ease}
+.js .q .q-band.in svg *{stroke-dashoffset:0}
+.q .q-stat:hover svg{stroke:#fff}
+html body.lab-page main.q .q-stat strong{display:block;color:#fff!important;font-size:clamp(2rem,3.4vw,3.4rem);font-weight:800;line-height:1.05;letter-spacing:-.04em}
+html body.lab-page main.q .q-stat span{color:#c9cdd5!important;font-weight:700;font-size:15px}
+html body.lab-page main.q .q-stat:hover span{color:#fff!important}
 
-    /* ---------- Sticky split showcase (stories) ---------- */
-    .lsx { position: relative; background: var(--cream); }
-    .lsx__wrap { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); }
-    .lsx__stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--charcoal); }
-    .lsx__stage::after {
-      content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
-      background: linear-gradient(0deg, rgba(32,33,36,.7) 0%, rgba(32,33,36,0) 45%);
-    }
-    .lsx__img { position: absolute; inset: 0; clip-path: inset(100% 0 0 0); transition: clip-path 1.1s cubic-bezier(.7,0,.2,1); }
-    .lsx__img img { width: 100%; height: 100%; object-fit: cover; object-position: center; transform: scale(1.02); transition: transform 1.8s var(--ease); }
-    .lsx__img.is-on { clip-path: inset(0 0 0 0); }
-    .lsx__img.is-on img { transform: scale(1.02); }
-    .lsx__meter { position: absolute; left: var(--lab-gutter); bottom: clamp(30px, 6vh, 60px); z-index: 3; display: flex; align-items: baseline; gap: 10px; color: var(--text-light); }
-    .lsx__meter b { font: 700 clamp(84px, 9vw, 150px)/.8 var(--cond); color: var(--primary-red); }
-    .lsx__meter span { font: 700 13px var(--sans, Arial); letter-spacing: .14em; }
-    .lsx__bar { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: 4px; background: rgba(243, 238, 232, .2); }
-    .lsx__bar i { display: block; width: 100%; height: 100%; background: var(--primary-red); transform: scaleX(.2); transform-origin: left; transition: transform .7s var(--ease); }
-    .lsx__list { padding: 0 var(--lab-gutter) 18vh 0; }
-    .lsx__head { padding: clamp(80px, 11vh, 130px) 0 clamp(40px, 6vh, 70px); }
-    .lsx__head .lab-kicker { color: var(--primary-red); }
-    .lsx__title { margin: 18px 0 18px; font: 500 clamp(2.6rem, 4.6vw, 4.8rem)/1 var(--serif); letter-spacing: -.03em; color: var(--charcoal); }
-    .lsx__title em { color: var(--primary-red); }
-    .lsx__lead { max-width: 40ch; color: var(--text-muted); line-height: 1.7; }
-    .lsx__item {
-      min-height: 60vh; display: flex; align-items: center; gap: clamp(18px, 2vw, 30px); padding: 30px 0;
-      border-top: 1px solid var(--border-color); opacity: .26; transform: translateX(18px);
-      transition: opacity .6s ease, transform .8s var(--ease);
-    }
-    .lsx__item:last-child { border-bottom: 1px solid var(--border-color); }
-    .lsx__item.is-on { opacity: 1; transform: none; }
-    .lsx__n { min-width: 1.5em; font: italic 500 clamp(54px, 6vw, 96px)/1 var(--serif); color: var(--primary-red); }
-    .lsx__item h3 { margin: 0; font: 500 clamp(2.2rem, 3.8vw, 3.8rem)/1.02 var(--serif); letter-spacing: -.02em; color: var(--charcoal); }
-    .lsx__item p { margin: 12px 0 0; font: 600 clamp(16px, 1.4vw, 20px)/1.3 var(--cond); text-transform: uppercase; letter-spacing: .05em; color: var(--text-muted); }
-    @media (max-width: 1000px) {
-      .lsx__wrap { display: block; }
-      .lsx__stage { position: relative; top: auto; height: 46svh; min-height: 300px; }
-      .lsx__list { padding: 0 var(--lab-gutter) 40px; }
-      .lsx__item { min-height: 46vh; }
-    }
+/* lab */
+.q-tabs{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;padding:0 10px 10px}
+.q .q-tabs button{position:relative;overflow:hidden;padding:16px 10px;border:1.5px solid #cfd3da;border-radius:6px!important;background:#fff;color:#0F1115;font-weight:800;font-size:15px;cursor:pointer;transition:background .3s,color .3s}
+.q .q-tabs button[aria-pressed="true"]{background:#0F1115;border-color:#0F1115;color:#fff}
+.q-tabs i{position:absolute;left:0;bottom:0;width:100%;height:4px;background:#ffffff;transform:scaleX(0);transform-origin:left;transition:transform .6s var(--e)}
+.q-tabs button[aria-pressed="true"] i{transform:scaleX(1)}
+.q .q-scene{align-items:stretch;border:1px solid #dfe2e7}
+.q .q-scene svg{height:100%;min-height:100%}
+.q .q-info{background:#F4F5F7;border:1px solid #dfe2e7}
+.q .q-info h3{color:#0F1115}
+.q .q-info p{color:#4b515b}
 
-    /* ---------- Keyframes ---------- */
-    @keyframes lab-cue-line { 0% { transform: translateX(-100%); } 60%, 100% { transform: translateX(100%); } }
-
-    /* ---------- Responsive ---------- */
-    @media (max-width: 1000px) {
-      .lab-strip { grid-template-columns: 1fr; }
-      .lab-story, .lab-story:nth-of-type(even) { grid-template-columns: 1fr; min-height: 0; }
-      .lab-story:nth-of-type(even) .lab-story__visual { order: 0; }
-      .lab-story__visual { min-height: 380px; }
-      .lab-story__visual .lab-image-slot { position: absolute; }
-      .lab-solutions__grid { grid-template-columns: 1fr; }
-      .lab-comprehensive { grid-template-columns: 1fr; min-height: 0; }
-      .lab-comprehensive__stats { grid-template-columns: repeat(2, 1fr); gap: 24px; padding: 0 var(--lab-gutter) 60px; }
-      .lab-stat { border-bottom: 0; }
-      .lab-why { grid-template-columns: 1fr; }
-      .lab-why__visual { min-height: 420px; }
-    }
-    @media (max-width: 680px) {
-      html { scroll-padding-top: 76px; }
-      .lab-hero { min-height: 640px; }
-      .lab-hero__title { font-size: clamp(2.35rem, 10vw, 3.8rem); }
-      .lab-hero__title-line:nth-child(2) { padding-left: 0; }
-      .lab-hero__copy { bottom: 110px; }
-      .lab-hero-carousel__label { display: none; }
-      .lab-hero-carousel__controls button { width: 34px; height: 34px; }
-      .lab-scroll-cue { display: none; }
-      .lab-image-slot__label { left: 14px; bottom: 14px; max-width: calc(100% - 28px); font-size: 9px; }
-      .lab-reel__card { width: min(78vw, 360px); }
-      .lab-story__copy { padding: 30px 22px 36px; }
-      .lab-solution { min-height: 460px; }
-      .lab-solution__content { padding: 24px 22px; }
-      .lab-comprehensive__stats { grid-template-columns: 1fr; }
-      .lab-feature { grid-template-columns: 46px minmax(0, 1fr); gap: 12px; }
-      .lab-feature__number { font-size: 30px; }
-      .lab-why__visual { min-height: 340px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; transition-duration: .01ms !important; }
-      .lab-hero-carousel__slide { transition: none !important; }
-    }
-
-    /* ---------- Visual refinement: natural image scale + smoky hero ---------- */
-    .lab-hero-carousel {
-      overflow: hidden;
-      background: #343438;
-      isolation: isolate;
-    }
-    .lab-hero-carousel__slide {
-      object-fit: cover;
-      object-position: center center;
-      transform: scale(1) !important;
-    }
-    .lab-hero-carousel__slide.is-active {
-      transform: scale(1.035) !important;
-    }
-    .lab-hero-carousel::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg,
-          rgba(24, 25, 28, .68) 0%,
-          rgba(35, 35, 38, .43) 42%,
-          rgba(35, 35, 38, .18) 100%),
-        linear-gradient(0deg,
-          rgba(25, 25, 28, .54) 0%,
-          rgba(40, 40, 43, .12) 52%,
-          rgba(255, 255, 255, .10) 100%);
-      -webkit-backdrop-filter: blur(1.5px);
-      backdrop-filter: blur(1.5px);
-    }
-    .lab-hero__copy { z-index: 3; max-width: min(900px, 78vw); }
-    .lab-hero__title {
-      max-width: 100%;
-      font-size: clamp(2.8rem, 6.4vw, 7rem);
-      line-height: .98;
-      text-wrap: balance;
-      text-shadow: 0 2px 22px rgba(0, 0, 0, .18);
-    }
-    .lab-hero__title-line { overflow: visible; }
-    .lab-hero-carousel__label,
-    .lab-hero-carousel__footer,
-    .lab-hero-carousel__progress { z-index: 4; }
-
-    /* Keep all editorial and product images close to their natural scale. */
-    .lab-page .lab-image-slot__media {
-      object-fit: cover;
-      object-position: center;
-      transform: none !important;
-    }
-    .lab-hero { height: min(88svh, 820px); min-height: 560px; }
-    .lab-page .lab-solution__visual .lab-image-slot,
-    .lab-page .lab-story__visual .lab-image-slot,
-    .lab-page .lab-comprehensive__backdrop .lab-image-slot,
-    .lab-page .lab-why__visual .lab-image-slot {
-      overflow: hidden;
-    }
-    .lab-page .lab-solution:hover .lab-solution__visual .lab-image-slot {
-      transform: none;
-    }
-    .lab-page .lab-solution__visual .lab-image-slot,
-    .lab-page .lab-solution__visual .lab-image-slot__media {
-      transition: none;
-    }
-    .lsx__img img { transform: scale(1.02) !important; }
-    .lab-reel__card .lab-image-slot__media { transform: none !important; }
-
-    @media (max-width: 1000px) {
-      .lab-hero__copy { max-width: 88vw; }
-      .lab-hero__title { font-size: clamp(2.65rem, 7.5vw, 5.4rem); }
-    }
-    @media (max-width: 680px) {
-      .lab-hero { height: 76svh; min-height: 540px; }
-      .lab-hero__copy { right: 20px; left: 20px; bottom: 100px; max-width: none; }
-      .lab-hero__title { font-size: clamp(2.35rem, 10vw, 3.8rem); line-height: 1; }
-      .lab-hero__title-line:nth-child(2) { padding-left: 0; }
-      .lab-hero-carousel::after {
-        background:
-          linear-gradient(90deg, rgba(24,25,28,.62), rgba(35,35,38,.24)),
-          linear-gradient(0deg, rgba(25,25,28,.62), rgba(40,40,43,.08) 72%);
-      }
-      .lab-story__visual .lab-image-slot,
-      .lab-why__visual .lab-image-slot { object-position: center; }
-    }
-
+@media(max-width:900px){html body.lab-page main.q .q-band{grid-template-columns:1fr 1fr}.q .q-stat:nth-child(3){border-left:0}.q .q-stat:nth-child(n+3){border-top:1px solid #30343d}.q .q-band .q-stat{flex-direction:column;gap:10px;text-align:center;padding:22px 8px}}
+@media(max-width:700px){
+ .q-tabs{grid-template-columns:1fr 1fr}
+ .q .q-scene{overflow-x:auto}.q .q-scene svg{height:auto;min-height:0}
+}
+.q .q-info figure{position:relative}.q .q-info figure img{position:absolute;inset:0}
+@media(max-width:700px){.q-tabs button:last-child{grid-column:1/-1}}
   </style>
 </head>
 <body class="vs-page lab-page">
@@ -570,34 +317,14 @@
     })();
   </script>
 
+
   <div class="lab-progress" aria-hidden="true"></div>
   <div id="navbar-placeholder"></div>
 
-  <main class="lab-main">
+  <main class="lab-main q">
 
-    <!-- HERO: full-bleed carousel with headline over it -->
     <section class="lab-hero" aria-labelledby="lab-hero-title">
-      <div class="lab-hero__visual">
-        <div class="lab-image-slot lab-hero-carousel" data-lab-carousel aria-label="Laboratory equipment image carousel">
-          <img class="lab-image-slot__media lab-hero-carousel__slide is-active" data-lab-hero-slide src="./assets/images/Equipment1.png" alt="Laboratory equipment" loading="eager" fetchpriority="high" decoding="async" aria-hidden="false">
-          <img class="lab-image-slot__media lab-hero-carousel__slide" data-lab-hero-slide src="./assets/images/Equipment2.png" alt="Stainless steel laboratory equipment" loading="lazy" decoding="async" aria-hidden="true">
-          <img class="lab-image-slot__media lab-hero-carousel__slide" data-lab-hero-slide src="./assets/images/Equipment3.png" alt="Laboratory workstation" loading="lazy" decoding="async" aria-hidden="true">
-          <img class="lab-image-slot__media lab-hero-carousel__slide" data-lab-hero-slide src="./assets/images/Equipment4.png" alt="Laboratory safety equipment and fume hood" loading="lazy" decoding="async" aria-hidden="true">
-          <img class="lab-image-slot__media lab-hero-carousel__slide" data-lab-hero-slide src="./assets/images/customsteel3.png" alt="Laboratory solutions and equipment" loading="lazy" decoding="async" aria-hidden="true">
-          <span class="lab-hero-carousel__label" data-lab-hero-label>Laboratory equipment</span>
-          <div class="lab-hero-carousel__footer">
-            <span class="lab-hero-carousel__count" data-lab-hero-count>01 <i>/ 05</i></span>
-            <div class="lab-hero-carousel__controls" role="group" aria-label="Choose laboratory image">
-              <button type="button" data-lab-hero-to="0" aria-label="Image 1" aria-current="true">01</button>
-              <button type="button" data-lab-hero-to="1" aria-label="Image 2" aria-current="false">02</button>
-              <button type="button" data-lab-hero-to="2" aria-label="Image 3" aria-current="false">03</button>
-              <button type="button" data-lab-hero-to="3" aria-label="Image 4" aria-current="false">04</button>
-              <button type="button" data-lab-hero-to="4" aria-label="Image 5" aria-current="false">05</button>
-            </div>
-          </div>
-          <span class="lab-hero-carousel__progress" aria-hidden="true"><span data-lab-hero-progress></span></span>
-        </div>
-      </div>
+      <div class="lab-hero__visual"><div class="lab-image-slot" id="slides"></div></div>
       <div class="lab-hero__copy">
         <p class="lab-kicker">Laboratory Solutions</p>
         <h1 class="lab-hero__title" id="lab-hero-title">
@@ -606,175 +333,147 @@
           <span class="lab-hero__title-line"><span>Essential Equipment</span></span>
         </h1>
       </div>
-      <a class="lab-scroll-cue" href="#lab-stories">
-        <span class="lab-scroll-cue__line" aria-hidden="true"></span>
-        <span>Scroll to explore</span>
-      </a>
+      <a class="lab-scroll-cue" href="#lab-room">Explore the lab ↓</a>
+      <div class="q-thumbs" id="thumbs"></div>
     </section>
 
-    <!-- STRIP: statement + stats in one dense band -->
-    <section class="lab-strip" aria-label="Highlights">
-      <p class="lab-strip__text">Stainless steel benches, workstations, fume hoods and safety systems, <em>engineered for precise and safe research.</em></p>
-      <div class="lab-strip__stats">
-        <div><strong class="count" data-count="40" data-suffix="+">40+</strong><span>Years of excellence</span></div>
-        <div><strong class="count" data-count="1000" data-suffix="+">1000+</strong><span>Projects completed</span></div>
-        <div><strong class="count" data-count="3" data-suffix="">3</strong><span>Core materials</span></div>
-        <div><strong class="count" data-count="4" data-suffix="">4</strong><span>Sectors served</span></div>
+    <section class="q-stats" aria-label="Highlights">
+      <div class="q-band" data-r>
+        <div class="q-stat"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="18" r="12"/><path d="M17 28l-5 15 12-6 12 6-5-15M19 18l4 4 7-8"/></svg><div><strong data-count="40" data-suffix="+">40+</strong><span>Years of excellence</span></div></div>
+        <div class="q-stat"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M16 8H10v36h28V8h-6M17 4h14v8H17zM16 22l3 3 5-6M16 34l3 3 5-6M29 23h4M29 35h4"/></svg><div><strong data-count="1000" data-suffix="+">1000+</strong><span>Projects completed</span></div></div>
+        <div class="q-stat"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l19 9-19 9L5 15zM5 24l19 9 19-9M5 33l19 9 19-9"/></svg><div><strong data-count="3" data-suffix="">3</strong><span>Core materials</span></div></div>
+        <div class="q-stat"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 43V14l17-8v37M23 18l19 7v18M3 43h42M12 20h5M12 28h5M12 36h5M30 31h5M30 37h5"/></svg><div><strong data-count="4" data-suffix="">4</strong><span>Sectors served</span></div></div>
       </div>
     </section>
 
-    <!-- STORIES: full-bleed alternating panels -->
-    <section class="lsx" id="lab-stories" aria-label="Laboratory equipment categories">
-  <div class="lsx__wrap">
-    <div class="lsx__stage" aria-hidden="true">
-      <div class="lsx__img is-on"><img src="./assets/images/Equipment2.png" alt=""></div>
-      <div class="lsx__img"><img src="./assets/images/Equipment3.png" alt=""></div>
-      <div class="lsx__img"><img src="./assets/images/Equipment4.png" alt=""></div>
-      <div class="lsx__img"><img src="./assets/images/customsteel3.png" alt=""></div>
-      <div class="lsx__img"><img src="./assets/images/Equipment1.png" alt=""></div>
-      <div class="lsx__meter"><b data-lsx-num>01</b><span>/ 05</span></div>
-      <div class="lsx__bar"><i data-lsx-bar></i></div>
-    </div>
-    <div class="lsx__list">
-      <header class="lsx__head">
-        <p class="lab-kicker">Equipment categories</p>
-        <h2 class="lsx__title">Built for every <em>bench</em></h2>
-        <p class="lsx__lead">Five core lines, each engineered around safety, cleanability and daily use. Scroll to explore.</p>
-      </header>
-      <article class="lsx__item is-on" data-lsx="0"><span class="lsx__n">01</span><div><h3>Stainless Steel Lab Equipment</h3><p>Precision engineered solutions</p></div></article>
-      <article class="lsx__item" data-lsx="1"><span class="lsx__n">02</span><div><h3>Laboratory Workstations</h3><p>Advanced workstations, custom laboratory solutions</p></div></article>
-      <article class="lsx__item" data-lsx="2"><span class="lsx__n">03</span><div><h3>Laboratory Safety Equipment</h3><p>Comprehensive protection</p></div></article>
-      <article class="lsx__item" data-lsx="3"><span class="lsx__n">04</span><div><h3>Laboratory Storage Solutions</h3><p>Efficient organization</p></div></article>
-      <article class="lsx__item" data-lsx="4"><span class="lsx__n">05</span><div><h3>Custom Laboratory Fabrication</h3><p>Tailored laboratory solutions</p></div></article>
-    </div>
-  </div>
-</section>
+    <section class="q-lab" id="lab-room" aria-labelledby="room-t">
+      <div class="q-bar" data-r><h2 id="room-t">Walk into our <em>lab.</em></h2><p>Pick an area, or tap it inside the room, to see what we build for it.</p></div>
+      <div class="q-tabs" id="tabs"></div>
+      <div class="q-room">
+        <div class="q-scene">
+          <svg viewBox="0 0 1200 640" preserveAspectRatio="xMidYMid meet" aria-label="Illustration of a laboratory">
+            <rect width="1200" height="640" fill="#e9edf2"/>
+            <rect y="560" width="1200" height="80" fill="#c9cfd8"/>
+            <path d="M0 600H1200M150 560L90 640M400 560L370 640M650 560V640M900 560L930 640" stroke="#b4bbc6" stroke-width="2" fill="none"/>
 
-    <!-- REEL: pinned horizontal gallery -->
-    <section class="lab-reel" aria-label="Laboratory equipment gallery">
-      <h2 class="lab-reel__head">Inside the <em>lab</em></h2>
-      <div class="lab-reel__track">
-        <figure class="lab-reel__card"><div class="lab-image-slot lab-image-slot--photo"><img class="lab-image-slot__media" src="./assets/images/customsteel3.png" alt="Laboratory solutions and equipment" loading="lazy" decoding="async"><span class="lab-image-slot__label">Custom laboratory fabrication</span></div></figure>
-        <figure class="lab-reel__card"><div class="lab-image-slot lab-image-slot--photo"><img class="lab-image-slot__media" src="./assets/images/Equipment3.png" alt="Laboratory workstation with fume extraction and storage" loading="lazy" decoding="async"><span class="lab-image-slot__label">Laboratory workstations</span></div></figure>
-        <figure class="lab-reel__card"><div class="lab-image-slot lab-image-slot--photo"><img class="lab-image-slot__media" src="./assets/images/Equipment4.png" alt="Laboratory safety and fume hood equipment" loading="lazy" decoding="async"><span class="lab-image-slot__label">Laboratory safety equipment</span></div></figure>
-        <figure class="lab-reel__card"><div class="lab-image-slot lab-image-slot--photo"><img class="lab-image-slot__media" src="./assets/images/Equipment2.png" alt="Stainless steel laboratory equipment and work surfaces" loading="lazy" decoding="async"><span class="lab-image-slot__label">Stainless steel lab equipment</span></div></figure>
-        <figure class="lab-reel__card"><div class="lab-image-slot lab-image-slot--photo"><img class="lab-image-slot__media" src="./assets/images/Equipment5.png" alt="Laboratory and industrial equipment" loading="lazy" decoding="async"><span class="lab-image-slot__label">Multi industry manufacturing</span></div></figure>
-        <figure class="lab-reel__card"><div class="lab-image-slot lab-image-slot--photo"><img class="lab-image-slot__media" src="./assets/images/Equipment1.png" alt="Modern laboratory equipment and work surfaces" loading="lazy" decoding="async"><span class="lab-image-slot__label">Laboratory and industrial solutions</span></div></figure>
-      </div>
-      <span class="lab-reel__bar" aria-hidden="true"></span>
-    </section>
+            <!-- ventilation -->
+            <g class="q-zone" data-z="4" tabindex="0" role="button" aria-label="HVAC turnkey solutions">
+              <rect x="0" y="34" width="1200" height="46" fill="#aab2be"/>
+              <path d="M120 34v46M360 34v46M600 34v46M840 34v46M1080 34v46" stroke="#8e97a5" stroke-width="5"/>
+              <rect x="150" y="80" width="90" height="60" fill="#aab2be"/>
+              <g transform="translate(700 57)"><circle r="19" fill="#e9edf2"/><g class="q-fan" fill="#3b424d"><circle r="19" fill="none"/><path d="M0 0C-4-8-3-17 5-17C11-12 8-4 0 0ZM0 0C9-1 17 4 13 12C6 15 1 9 0 0ZM0 0C-5 8-14 11-18 4C-17-4-9-5 0 0Z"/></g></g>
+              <path class="q-air" d="M520 86q-14 26 0 52M570 86q-14 26 0 52M620 86q-14 26 0 52"/>
+              <rect class="q-hit" x="440" y="14" width="330" height="130" rx="8"/>
+              <g class="q-tag" transform="translate(792 96)"><rect width="150" height="34" rx="5"/><text x="75" y="23" text-anchor="middle">Ventilation</text></g>
+            </g>
 
-    <!-- SOLUTIONS: full-bleed tiles -->
-    <section class="lab-solutions" aria-labelledby="lab-solutions-title">
-      <header class="lab-solutions__heading">
-        <h2 id="lab-solutions-title">Our <em>Solutions</em></h2>
-        <p>From a single bench to a complete turnkey facility, our solutions cover every part of the build.</p>
-      </header>
-      <div class="lab-solutions__grid">
-        <article class="lab-solution" data-solution>
-          <div class="lab-solution__visual"><div class="lab-image-slot lab-image-slot--photo" data-image-slot="solution-laboratory-furniture"><img class="lab-image-slot__media" src="./assets/images/Equipment4.png" alt="Laboratory furniture and fume hoods" loading="lazy" decoding="async"></div></div>
-          <span class="lab-solution__index" aria-hidden="true">01</span>
-          <div class="lab-solution__content">
-            <h3 class="lab-solution__title">Laboratory Furniture &amp; Fume Hoods</h3>
-            <p class="lab-solution__description">Complete laboratory setups including workbenches, fume hoods, and chemical-resistant furniture for research facilities.</p>
-            <a class="lab-button" href="./contact.html">Contact Us <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </article>
-        <article class="lab-solution" data-solution>
-          <div class="lab-solution__visual"><div class="lab-image-slot lab-image-slot--photo" data-image-slot="solution-industrial-workbenches-storage"><img class="lab-image-slot__media" src="./assets/images/Equipment3.png" alt="Laboratory workbenches and storage" loading="lazy" decoding="async"></div></div>
-          <span class="lab-solution__index" aria-hidden="true">02</span>
-          <div class="lab-solution__content">
-            <h3 class="lab-solution__title">Industrial Workbenches &amp; Storage</h3>
-            <p class="lab-solution__description">Heavy-duty workbenches, tool trolleys, and warehouse racking systems for manufacturing environments.</p>
-            <a class="lab-button" href="./contact.html">Contact Us <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </article>
-        <article class="lab-solution" data-solution>
-          <div class="lab-solution__visual"><div class="lab-image-slot lab-image-slot--photo" data-image-slot="solution-office-furniture"><img class="lab-image-slot__media" src="./assets/images/Equipment2.png" alt="Laboratory workstation furniture and cabinets" loading="lazy" decoding="async"></div></div>
-          <span class="lab-solution__index" aria-hidden="true">03</span>
-          <div class="lab-solution__content">
-            <h3 class="lab-solution__title">Office Furniture Solutions</h3>
-            <p class="lab-solution__description">Modern office desks, filing cabinets, storage compactors, and ergonomic furniture for professional workspaces.</p>
-            <a class="lab-button" href="./contact.html">Contact Us <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </article>
-        <article class="lab-solution" data-solution>
-          <div class="lab-solution__visual"><div class="lab-image-slot lab-image-slot--photo" data-image-slot="solution-hvac-turnkey"><img class="lab-image-slot__media" src="./assets/images/Equipment4.png" alt="Laboratory ventilation and turnkey equipment" loading="lazy" decoding="async"></div></div>
-          <span class="lab-solution__index" aria-hidden="true">04</span>
-          <div class="lab-solution__content">
-            <h3 class="lab-solution__title">HVAC Turnkey Solutions</h3>
-            <p class="lab-solution__description">Complete HVAC system design, installation, and maintenance for industrial and commercial facilities.</p>
-            <a class="lab-button" href="./contact.html">Contact Us <span aria-hidden="true">&#8599;</span></a>
-          </div>
-        </article>
-      </div>
-    </section>
+            <!-- fume hood -->
+            <g class="q-zone" data-z="0" tabindex="0" role="button" aria-label="Laboratory furniture and fume hoods">
+              <rect x="70" y="140" width="250" height="260" rx="8" fill="#fff" stroke="#8e97a5" stroke-width="4"/>
+              <rect x="92" y="176" width="206" height="200" fill="#d6ecf8"/>
+              <rect x="92" y="176" width="206" height="62" fill="#bcdcf0" stroke="#8e97a5" stroke-width="3"/>
+              <rect x="170" y="224" width="50" height="8" rx="4" fill="#3b424d"/>
+              <path class="q-air" d="M140 340V190M195 330V190M250 340V190"/>
+              <path d="M150 332h28v14l20 30h-68l20-30Z" fill="#fff" stroke="#3b424d" stroke-width="3"/><path d="M141 362h46l10 14h-66Z" fill="#37b58a"/>
+              <rect x="70" y="400" width="250" height="18" fill="#2b2f36"/>
+              <rect x="80" y="418" width="230" height="142" fill="#000000"/>
+              <path d="M195 424v130" stroke="#fff" stroke-width="3"/><path d="M170 466v32M220 466v32" stroke="#fff" stroke-width="7" stroke-linecap="round"/>
+              <rect class="q-hit" x="56" y="128" width="278" height="440" rx="8"/>
+              <g class="q-tag" transform="translate(110 580)"><rect width="170" height="34" rx="5"/><text x="85" y="23" text-anchor="middle">Fume hood</text></g>
+            </g>
 
-    <!-- COMPREHENSIVE: full-bleed with stats -->
-    <section class="lab-comprehensive" aria-labelledby="lab-comprehensive-title">
-      <div class="lab-comprehensive__backdrop" aria-hidden="true">
-        <div class="lab-image-slot lab-image-slot--photo" data-image-slot="comprehensive-solutions-background">
-          <img class="lab-image-slot__media" src="./assets/images/Equipment7.png" alt="" loading="lazy" decoding="async">
+            <!-- bench with glassware -->
+            <g class="q-zone" data-z="1" tabindex="0" role="button" aria-label="Laboratory workstations">
+              <rect x="390" y="300" width="400" height="10" fill="#8e97a5"/><path d="M406 300v110M774 300v110" stroke="#8e97a5" stroke-width="8"/>
+              <g fill="#7fb6e8" stroke="#3b424d" stroke-width="2"><rect x="430" y="264" width="22" height="36" rx="3"/><rect x="460" y="272" width="22" height="28" rx="3"/><rect x="700" y="260" width="26" height="40" rx="3" fill="#f2b324"/></g>
+              <rect x="380" y="406" width="420" height="20" fill="#2b2f36"/>
+              <rect x="392" y="426" width="396" height="22" fill="#6d7480"/>
+              <path d="M404 448v112M776 448v112" stroke="#6d7480" stroke-width="16"/>
+              <rect x="640" y="448" width="124" height="100" fill="#000000"/><path d="M640 481h124M640 514h124" stroke="#fff" stroke-width="2"/><path d="M682 465h40M682 498h40M682 531h40" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+              <!-- flask -->
+              <path d="M450 346h26v22l26 38h-78l26-38Z" fill="#fff" stroke="#3b424d" stroke-width="3"/><path d="M436 388h54l11 17h-76Z" fill="#202124"/>
+              <g fill="#202124"><circle class="q-bub" cx="458" cy="380" r="5"/><circle class="q-bub" style="--d:.7s" cx="468" cy="372" r="4"/><circle class="q-bub" style="--d:1.4s" cx="462" cy="376" r="6"/></g>
+              <!-- beaker -->
+              <path d="M530 348v58h56v-58" fill="#fff" stroke="#3b424d" stroke-width="3"/><rect x="532" y="374" width="52" height="30" fill="#2b8fd6"/>
+              <g fill="#2b8fd6"><circle class="q-bub" style="--d:.3s" cx="548" cy="370" r="4"/><circle class="q-bub" style="--d:1.1s" cx="566" cy="372" r="5"/></g>
+              <!-- test tubes -->
+              <g fill="#fff" stroke="#3b424d" stroke-width="3"><path d="M614 344v48a8 8 0 0 0 16 0v-48M640 344v48a8 8 0 0 0 16 0v-48M666 344v48a8 8 0 0 0 16 0v-48"/></g>
+              <path d="M622 370v22M648 362v30M674 378v14" stroke="#37b58a" stroke-width="11" stroke-linecap="round"/>
+              <rect x="604" y="384" width="90" height="8" fill="#3b424d"/>
+              <rect class="q-hit" x="368" y="244" width="444" height="324" rx="8"/>
+              <g class="q-tag" transform="translate(504 580)"><rect width="170" height="34" rx="5"/><text x="85" y="23" text-anchor="middle">Workstation</text></g>
+            </g>
+
+            <!-- storage -->
+            <g class="q-zone" data-z="2" tabindex="0" role="button" aria-label="Laboratory storage">
+              <rect x="850" y="180" width="170" height="380" rx="6" fill="#fff" stroke="#8e97a5" stroke-width="4"/>
+              <rect x="864" y="196" width="142" height="180" fill="#d6ecf8"/>
+              <path d="M864 256h142M864 316h142M935 196v180M850 392h170M935 392v168" stroke="#8e97a5" stroke-width="4" fill="none"/>
+              <g fill="#b9814a"><rect x="876" y="226" width="18" height="28"/><rect x="900" y="232" width="18" height="22"/><rect x="950" y="286" width="18" height="28"/><rect x="976" y="286" width="18" height="28"/><rect x="878" y="346" width="40" height="28" fill="#245a9c"/><rect x="954" y="224" width="30" height="30" fill="#37b58a"/></g>
+              <path d="M918 456v36M952 456v36" stroke="#3b424d" stroke-width="7" stroke-linecap="round"/>
+              <rect class="q-hit" x="836" y="166" width="198" height="402" rx="8"/>
+              <g class="q-tag" transform="translate(860 580)"><rect width="150" height="34" rx="5"/><text x="75" y="23" text-anchor="middle">Storage</text></g>
+            </g>
+
+            <!-- safety shower -->
+            <g class="q-zone" data-z="3" tabindex="0" role="button" aria-label="Laboratory safety equipment">
+              <path d="M1140 560V170H1096v22" fill="none" stroke="#2f9e63" stroke-width="12"/>
+              <path d="M1072 192h48l10 18h-68Z" fill="#f2b324"/>
+              <g fill="#2b8fd6"><circle class="q-drop" cx="1078" cy="220" r="4"/><circle class="q-drop" style="--d:.3s" cx="1096" cy="222" r="4"/><circle class="q-drop" style="--d:.6s" cx="1114" cy="220" r="4"/><circle class="q-drop" style="--d:.45s" cx="1087" cy="220" r="3"/></g>
+              <path d="M1140 420h-50" stroke="#2f9e63" stroke-width="10"/><path d="M1058 410h56a28 24 0 0 1-56 0Z" fill="#f2b324"/>
+              <rect x="1112" y="110" width="56" height="42" rx="5" fill="#2f9e63"/><path d="M1140 118v26M1127 131h26" stroke="#fff" stroke-width="8"/>
+              <rect class="q-hit" x="1048" y="98" width="136" height="470" rx="8"/>
+              <g class="q-tag" transform="translate(1056 580)"><rect width="120" height="34" rx="5"/><text x="60" y="23" text-anchor="middle">Safety</text></g>
+            </g>
+          </svg>
         </div>
-      </div>
-      <div class="lab-comprehensive__copy">
-        <p class="lab-kicker">Our Comprehensive Solutions</p>
-        <h2 class="lab-comprehensive__title" id="lab-comprehensive-title">Multi Industry <em>Manufacturing</em> Expertise</h2>
-        <p class="lab-comprehensive__description">Specialized manufacturer serving laboratories, hospitals, offices, and industrial facilities with custom steel, metal, and wood furniture solutions.</p>
-        <a class="lab-button" href="./products.html" style="align-self:flex-start">View All Products <span aria-hidden="true">&#8599;</span></a>
-      </div>
-      <div class="lab-comprehensive__stats" aria-label="Manufacturing statistics">
-        <div class="lab-stat">
-          <span class="lab-stat__number" data-count="40" data-suffix="+">40+</span>
-          <span class="lab-stat__label">Years of Excellence</span>
-        </div>
-        <div class="lab-stat">
-          <span class="lab-stat__number" data-count="1000" data-suffix="+">1000+</span>
-          <span class="lab-stat__label">Projects Completed</span>
-        </div>
+        <div class="q-info" id="info" aria-live="polite"></div>
       </div>
     </section>
 
-    <!-- WHY -->
-    <section class="lab-why" aria-labelledby="lab-why-section-title">
-      <div class="lab-why__visual">
-        <div class="lab-image-slot lab-image-slot--photo" data-image-slot="why-choose-vishal-steel">
-          <img class="lab-image-slot__media" src="./assets/images/Equipment1.png" alt="Modern laboratory equipment and work surfaces" loading="lazy" decoding="async">
-          <span class="lab-image-slot__label">Laboratory &amp; industrial solutions</span>
-        </div>
-      </div>
-      <div class="lab-why__content">
-        <p class="lab-kicker">Why Choose Vishal Steel Products</p>
-        <h2 class="lab-why__title" id="lab-why-section-title">Complete Laboratory &amp; <em>Industrial</em> Solutions</h2>
-        <p class="lab-why__description">Specialized manufacturer of laboratory furniture, fume hoods, hospital equipment, and industrial storage systems with expertise in steel, metal, and wood fabrication.</p>
-        <article class="lab-feature">
-          <span class="lab-feature__number">01</span>
-          <div>
-            <h3>Multi-Material Expertise</h3>
-            <p>Advanced fabrication in steel, metal, and wood for laboratories, hospitals, offices, and industrial applications.</p>
-          </div>
-        </article>
-        <article class="lab-feature">
-          <span class="lab-feature__number">02</span>
-          <div>
-            <h3>Turnkey Solutions</h3>
-            <p>Complete project delivery including design, manufacturing, installation, and HVAC turnkey setups for all industries.</p>
-          </div>
-        </article>
-        <a class="lab-button" href="./products.html">View All Products <span aria-hidden="true">&#8599;</span></a>
-      </div>
+    <section id="lab-stories" aria-labelledby="cat-t">
+      <div class="q-bar" data-r><h2 id="cat-t">Built for every bench.</h2><p>Five core lines, each engineered around safety, cleanability and daily use.</p></div>
+      <div class="q-cols" id="cols"></div>
     </section>
 
+    <section aria-labelledby="gal-t">
+      <div class="q-bar" data-r><h2 id="gal-t">Inside the lab.</h2><p>Stainless steel benches, workstations, fume hoods and safety systems, engineered for precise and safe research.</p></div>
+      <div class="q-mosaic" id="mosaic"></div>
+    </section>
+
+    <section aria-labelledby="sol-t">
+      <div class="q-bar" data-r><h2 id="sol-t">Our solutions.</h2><p>From a single bench to a complete turnkey facility, our solutions cover every part of the build.</p></div>
+      <div class="q-sols" id="sols"></div>
+    </section>
+
+    <section class="q-ind" id="ind" aria-labelledby="ind-t">
+      <figure id="indfig"><img src="./assets/images/Equipment7.png" alt="" loading="lazy"></figure>
+      <div class="q-ind-top" data-r>
+        <h2 id="ind-t">Multi Industry Manufacturing Expertise</h2>
+        <p>Specialized manufacturer serving laboratories, hospitals, offices, and industrial facilities with custom steel, metal, and wood furniture solutions.</p>
+        <a class="q-btn" href="./products.html">View all products <i>↗</i></a>
+      </div>
+      <div class="q-four"><span>Laboratories</span><span>Hospitals</span><span>Offices</span><span>Industrial facilities</span></div>
+    </section>
+
+    <section class="q-why" aria-labelledby="why-t">
+      <figure><img src="./assets/images/Equipment1.png" alt="Modern laboratory equipment and work surfaces" loading="lazy"></figure>
+      <div data-r>
+        <h2 id="why-t">Complete Laboratory &amp; Industrial Solutions</h2>
+        <p>Specialized manufacturer of laboratory furniture, fume hoods, hospital equipment, and industrial storage systems with expertise in steel, metal, and wood fabrication.</p>
+        <article class="q-feat"><h3>Multi-Material Expertise</h3><p>Advanced fabrication in steel, metal, and wood for laboratories, hospitals, offices, and industrial applications.</p></article>
+        <article class="q-feat"><h3>Turnkey Solutions</h3><p>Complete project delivery including design, manufacturing, installation, and HVAC turnkey setups for all industries.</p></article>
+        <div class="q-acts"><a class="q-btn" href="./contact.html">Contact us <i>↗</i></a><a class="q-btn lt" href="./products.html">View all products <i>↗</i></a></div>
+      </div>
+    </section>
   </main>
   <div id="footer-placeholder"></div>
-
   <script>
     (() => {
       const root = document.documentElement;
       const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       let initialized = false;
       let carousel = null;
-
       /* ---------- Split text helper ---------- */
       function split(el, mode, label) {
         if (!el) return [];
@@ -802,57 +501,11 @@
         el._parts = parts;
         return parts;
       }
-
-      /* ---------- Hero carousel ---------- */
-      function setupHeroCarousel() {
-        const box = document.querySelector("[data-lab-carousel]");
-        if (!box || box.dataset.initialized === "true") return null;
-        box.dataset.initialized = "true";
-        const slides = Array.from(box.querySelectorAll("[data-lab-hero-slide]"));
-        const controls = Array.from(box.querySelectorAll("[data-lab-hero-to]"));
-        const count = box.querySelector("[data-lab-hero-count]");
-        const progress = box.querySelector("[data-lab-hero-progress]");
-        const label = box.querySelector("[data-lab-hero-label]");
-        const labels = ["Laboratory equipment", "Stainless steel", "Workstations", "Safety & fume hoods", "Integrated solutions"];
-        if (slides.length < 2) return null;
-        let active = 0, timer = 0;
-        const show = (index) => {
-          active = (index + slides.length) % slides.length;
-          slides.forEach((s, i) => { s.classList.toggle("is-active", i === active); s.setAttribute("aria-hidden", String(i !== active)); });
-          controls.forEach((b, i) => b.setAttribute("aria-current", String(i === active)));
-          if (count) count.innerHTML = `${String(active + 1).padStart(2, "0")} <i>/ ${String(slides.length).padStart(2, "0")}</i>`;
-          if (label) label.textContent = labels[active] || "";
-          if (progress) progress.style.width = `${((active + 1) / slides.length) * 100}%`;
-        };
-        controls.forEach((b) => b.addEventListener("click", () => show(Number(b.dataset.labHeroTo))));
-        show(0);
-        window.addEventListener("pagehide", () => window.clearInterval(timer), { once: true });
-        return {
-          start() { if (!reducedMotion && !timer) timer = window.setInterval(() => show(active + 1), 5600); }
-        };
-      }
-
-      function animateCount(el, target, suffix) {
-        const obj = { v: 0 };
-        window.gsap.to(obj, {
-          v: target, duration: 1.8, ease: "power4.out",
-          onUpdate: () => { el.textContent = `${Math.round(obj.v)}${suffix}`; },
-          onComplete: () => { el.textContent = `${target}${suffix}`; }
-        });
-      }
-
       function cleanupIntro() {
         const intro = document.getElementById("lab-intro");
         if (intro) intro.remove();
         root.classList.remove("lab-intro-on", "lab-locked");
       }
-
-      function showStaticCounts() {
-        document.querySelectorAll("[data-count]").forEach((el) => {
-          el.textContent = `${Number(el.dataset.count)}${el.dataset.suffix || ""}`;
-        });
-      }
-
       /* ---------- Smooth scrolling ---------- */
       function setupLenis(gsap, ScrollTrigger) {
         if (!window.Lenis) return null;
@@ -947,147 +600,122 @@
         });
       }
 
-      /* ---------- Scroll animations ---------- */
-      function buildScroll(gsap, ScrollTrigger) {
-        const trig = (trigger, start) => ({ trigger, start: start || "top 84%", toggleActions: "play none none none" });
+      /* ---------- Page content and animations ---------- */
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => Array.from(document.querySelectorAll(s));
+      const I = "./assets/images/";
+      const img = (n, alt = "") => `<img src="${I + n}.png" alt="${alt}" loading="lazy">`;
 
-        gsap.to(".lab-progress", {
-          scaleX: 1, ease: "none",
-          scrollTrigger: { trigger: root, start: "top top", end: "bottom bottom", scrub: 0.3 }
-        });
-
-        gsap.to(".lab-hero__copy", { y: -90, opacity: 0.2, ease: "none", scrollTrigger: { trigger: ".lab-hero", start: "top top", end: "bottom top", scrub: true } });
-        gsap.to(".lab-hero-carousel__slide.is-active, .lab-hero__visual .lab-image-slot", { yPercent: 4, ease: "none", scrollTrigger: { trigger: ".lab-hero", start: "top top", end: "bottom top", scrub: true } });
-
-        const revealImage = (slot, trigger, dir) => {
-          if (!slot) return;
-          const media = slot.querySelector("img");
-          const from = { up: "inset(0 0 100% 0)", left: "inset(0 100% 0 0)", right: "inset(0 0 0 100%)" }[dir] || "inset(0 0 100% 0)";
-          gsap.fromTo(slot, { clipPath: from }, { clipPath: "inset(0 0 0 0)", duration: 1.3, ease: "power4.inOut", clearProps: "clipPath", scrollTrigger: trig(trigger, "top 82%") });
-          if (media) {
-            gsap.fromTo(media, { scale: 1.04, autoAlpha: 0, filter: "blur(7px)" }, {
-              scale: 1, autoAlpha: 1, filter: "blur(0px)", duration: 1.25, ease: "power3.out", clearProps: "filter",
-              scrollTrigger: trig(trigger, "top 82%")
-            });
-            gsap.fromTo(media, { yPercent: -6 }, { yPercent: 6, ease: "none", scrollTrigger: { trigger, start: "top bottom", end: "bottom top", scrub: 0.8 } });
-          }
+      function setupHero() {
+        const list = [["Equipment1", "Laboratory equipment"], ["Equipment2", "Stainless steel"], ["Equipment3", "Workstations"], ["Equipment4", "Safety & fume hoods"], ["customsteel3", "Integrated solutions"]];
+        $("#slides").innerHTML = list.map((s, i) => `<figure class="q-slide${i ? "" : " on"}"><img src="${I + s[0]}.png" alt="${s[1]}"></figure>`).join("");
+        $("#thumbs").innerHTML = list.map((s, i) => `<button type="button" class="${i ? "" : "on"}" aria-label="${s[1]}"><i></i><span>${s[1]}</span></button>`).join("");
+        const slides = $$(".q-slide"), buttons = $$("#thumbs button");
+        let at = 0;
+        const show = (n) => {
+          at = n % list.length;
+          slides.forEach((s, i) => s.classList.toggle("on", i === at));
+          buttons.forEach((b, i) => { b.classList.remove("on"); void b.offsetWidth; b.classList.toggle("on", i === at); });
         };
-        const revealText = (el, mode, trigger, start) => {
-          if (!el) return;
-          gsap.fromTo(split(el, mode), { yPercent: 118 }, {
-            yPercent: 0, duration: mode === "chars" ? 1.1 : 1, ease: "power4.out", stagger: mode === "chars" ? 0.022 : 0.07,
-            scrollTrigger: trig(trigger || el, start || "top 86%")
-          });
+        buttons.forEach((b, i) => b.addEventListener("click", () => show(i)));
+        $("#thumbs").addEventListener("animationend", () => show(at + 1));
+      }
+
+      function setupContent() {
+        const ZONES = [
+          ["Laboratory Furniture & Fume Hoods", "Complete laboratory setups including workbenches, fume hoods, and chemical-resistant furniture for research facilities.", "Equipment4"],
+          ["Laboratory Workstations", "Advanced workstations, custom laboratory solutions.", "Equipment3"],
+          ["Laboratory Storage Solutions", "Efficient organization.", "customsteel3"],
+          ["Laboratory Safety Equipment", "Comprehensive protection.", "Equipment1"],
+          ["HVAC Turnkey Solutions", "Complete HVAC system design, installation, and maintenance for industrial and commercial facilities.", "Equipment2"]
+        ];
+        const zones = $$(".q-zone");
+        const ORDER = [[0, "Fume hood"], [1, "Workstation"], [2, "Storage"], [3, "Safety"], [4, "Ventilation"]];
+        $("#tabs").innerHTML = ORDER.map((t) => `<button type="button" data-t="${t[0]}"><i></i>${t[1]}</button>`).join("");
+        const tabs = $$("#tabs button");
+        let zone = -1, touched = false, visible = false;
+        const choose = (n) => {
+          if (n === zone) return;
+          zone = n;
+          zones.forEach((z) => { const on = Number(z.dataset.z) === n; z.classList.toggle("on", on); z.setAttribute("aria-pressed", String(on)); });
+          tabs.forEach((t) => t.setAttribute("aria-pressed", String(Number(t.dataset.t) === n)));
+          const d = ZONES[n];
+          $("#info").innerHTML = `<figure>${img(d[2], d[0])}</figure><div><h3>${d[0]}</h3><p>${d[1]}</p><a class="q-btn" href="./contact.html">Contact us <i>↗</i></a></div>`;
         };
-        const fadeUp = (targets, trigger, start, x) => {
-          gsap.fromTo(targets, { y: 30, x: x || 0, autoAlpha: 0 }, {
-            y: 0, x: 0, autoAlpha: 1, duration: 0.9, ease: "power3.out", stagger: 0.12,
-            clearProps: "transform,opacity,visibility", scrollTrigger: trig(trigger, start || "top 82%")
-          });
+        zones.forEach((z) => {
+          const pick = () => { touched = true; choose(Number(z.dataset.z)); };
+          z.addEventListener("click", pick);
+          z.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); pick(); } });
+        });
+        tabs.forEach((t) => t.addEventListener("click", () => { touched = true; choose(Number(t.dataset.t)); }));
+        choose(0);
+        if ("IntersectionObserver" in window) new IntersectionObserver((l) => { visible = l[0].isIntersecting; }).observe($("#lab-room"));
+        if (!reducedMotion) setInterval(() => { if (visible && !touched) choose((zone + 1) % ZONES.length); }, 3500);
+
+        const CATS = [
+          ["Stainless Steel Lab Equipment", "Precision engineered solutions", "Equipment2"],
+          ["Laboratory Workstations", "Advanced workstations, custom laboratory solutions", "Equipment3"],
+          ["Laboratory Safety Equipment", "Comprehensive protection", "Equipment4"],
+          ["Laboratory Storage Solutions", "Efficient organization", "customsteel3"],
+          ["Custom Laboratory Fabrication", "Tailored laboratory solutions", "Equipment1"]
+        ];
+        $("#cols").innerHTML = CATS.map((c, i) => `<article class="q-col${i ? "" : " on"}" tabindex="0"><figure>${img(c[2], c[0])}</figure><b>${i + 1}</b><div><h3>${c[0]}</h3><p>${c[1]}</p></div></article>`).join("");
+        const cols = $$(".q-col");
+        cols.forEach((c) => ["pointerenter", "focus", "click"].forEach((e) => c.addEventListener(e, () => cols.forEach((x) => x.classList.toggle("on", x === c)))));
+
+        const GAL = [["customsteel3", "Custom laboratory fabrication"], ["Equipment3", "Laboratory workstations"], ["Equipment4", "Laboratory safety equipment"], ["Equipment2", "Stainless steel lab equipment"], ["Equipment5", "Multi industry manufacturing"], ["Equipment1", "Laboratory and industrial solutions"]];
+        $("#mosaic").innerHTML = GAL.map((g) => `<figure>${img(g[0], g[1])}<span>${g[1]}</span></figure>`).join("");
+
+        const SOLS = [
+          ["Laboratory Furniture & Fume Hoods", ZONES[0][1], "Equipment4"],
+          ["Industrial Workbenches & Storage", "Heavy-duty workbenches, tool trolleys, and warehouse racking systems for manufacturing environments.", "Equipment3"],
+          ["Office Furniture Solutions", "Modern office desks, filing cabinets, storage compactors, and ergonomic furniture for professional workspaces.", "Equipment2"],
+          ["HVAC Turnkey Solutions", ZONES[4][1], "Equipment5"]
+        ];
+        $("#sols").innerHTML = SOLS.map((s) => `<article class="q-sol" data-r><figure>${img(s[2], s[0])}</figure><div><h3>${s[0]}</h3><p>${s[1]}</p><a class="q-btn lt" href="./contact.html">Contact us <i>↗</i></a></div></article>`).join("");
+      }
+
+      function setupScroll() {
+        const bar = $(".lab-progress"), ind = $("#ind"), fig = $("#indfig");
+        const frame = () => {
+          const max = root.scrollHeight - innerHeight;
+          bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+          if (!reducedMotion) fig.style.transform = `translateY(${(ind.getBoundingClientRect().top / innerHeight) * -7}%)`;
         };
-
-        // Strip counters
-        document.querySelectorAll(".lab-strip [data-count]").forEach((el) => {
-          ScrollTrigger.create({ trigger: el, start: "top 90%", once: true, onEnter: () => animateCount(el, Number(el.dataset.count), el.dataset.suffix || "") });
-        });
-
-        // Stories
-        gsap.utils.toArray(".lab-story").forEach((story, i) => {
-          revealImage(story.querySelector(".lab-image-slot"), story, i % 2 === 0 ? "left" : "right");
-          revealText(story.querySelector(".lab-story__title"), "words", story, "top 80%");
-          fadeUp(story.querySelectorAll(".lab-story__number, .lab-story__description"), story, "top 80%");
-          gsap.fromTo(story.querySelector(".lab-story__rule"), { scaleX: 0 }, { scaleX: 1, duration: 1, ease: "power3.out", scrollTrigger: trig(story, "top 78%") });
-        });
-
-        // Stories: sticky image stage follows the active category
-        (function () {
-          const items = document.querySelectorAll(".lsx__item");
-          const imgs = document.querySelectorAll(".lsx__img");
-          const num = document.querySelector("[data-lsx-num]");
-          const bar = document.querySelector("[data-lsx-bar]");
-          if (!items.length) return;
-          const setActive = (i) => {
-            items.forEach((el, k) => el.classList.toggle("is-on", k === i));
-            imgs.forEach((el, k) => el.classList.toggle("is-on", k === i));
-            if (num) num.textContent = String(i + 1).padStart(2, "0");
-            if (bar) bar.style.transform = `scaleX(${(i + 1) / items.length})`;
-          };
-          if ("IntersectionObserver" in window) {
-            const io2 = new IntersectionObserver((es) => {
-              es.forEach((e) => { if (e.isIntersecting) setActive(Number(e.target.dataset.lsx)); });
-            }, { rootMargin: "-45% 0px -45% 0px" });
-            items.forEach((el) => io2.observe(el));
-          }
-        })();
-
-        // Pinned horizontal reel
-        const reel = document.querySelector(".lab-reel");
-        if (reel) {
-          reel.classList.add("is-js");
-          const track = reel.querySelector(".lab-reel__track");
-          const dist = () => Math.max(0, track.scrollWidth - root.clientWidth);
-          const move = gsap.to(track, {
-            x: () => -dist(), ease: "none",
-            scrollTrigger: {
-              trigger: reel, start: "top top", end: () => "+=" + dist(), pin: true, scrub: 0.8,
-              anticipatePin: 1, invalidateOnRefresh: true,
-              onUpdate: (self) => reel.style.setProperty("--p", self.progress)
-            }
-          });
-          reel.querySelectorAll(".lab-reel__card").forEach((card) => {
-            const m = card.querySelector("img");
-            gsap.set(m, { scale: 1.02 });
-            gsap.fromTo(m, { xPercent: -2 }, { xPercent: 2, ease: "none", scrollTrigger: { trigger: card, containerAnimation: move, start: "left right", end: "right left", scrub: true } });
-          });
-        }
-
-        // Solutions
-        revealText(document.querySelector(".lab-solutions__heading h2"), "chars", ".lab-solutions__heading", "top 88%");
-        gsap.utils.toArray("[data-solution]").forEach((sol) => {
-          revealImage(sol.querySelector(".lab-image-slot"), sol, "up");
-          revealText(sol.querySelector(".lab-solution__title"), "words", sol, "top 80%");
-          fadeUp(sol.querySelectorAll(".lab-solution__description, .lab-button"), sol, "top 78%");
-          gsap.fromTo(sol.querySelector(".lab-solution__index"), { yPercent: 14 }, { yPercent: -14, ease: "none", scrollTrigger: { trigger: sol, start: "top bottom", end: "bottom top", scrub: 0.7 } });
-        });
-
-        // Comprehensive
-        const comp = document.querySelector(".lab-comprehensive");
-        if (comp) {
-          revealText(comp.querySelector(".lab-comprehensive__title"), "words", comp, "top 76%");
-          fadeUp(comp.querySelectorAll(".lab-comprehensive__copy > :not(.lab-comprehensive__title)"), comp, "top 76%");
-          fadeUp(comp.querySelectorAll(".lab-stat"), comp.querySelector(".lab-comprehensive__stats"), "top 88%");
-          revealImage(comp.querySelector(".lab-comprehensive__backdrop .lab-image-slot"), comp, "right");
-          comp.querySelectorAll("[data-count]").forEach((el) => {
-            ScrollTrigger.create({ trigger: comp.querySelector(".lab-comprehensive__stats"), start: "top 82%", once: true, onEnter: () => animateCount(el, Number(el.dataset.count), el.dataset.suffix || "") });
-          });
-        }
-
-        // Why
-        const why = document.querySelector(".lab-why");
-        if (why) {
-          revealImage(why.querySelector(".lab-why__visual .lab-image-slot"), why, "left");
-          revealText(why.querySelector(".lab-why__title"), "words", why, "top 77%");
-          fadeUp(why.querySelectorAll(".lab-why__description, .lab-feature, .lab-why__content > .lab-button"), why.querySelector(".lab-why__content"), "top 80%", 36);
-        }
-
-        window.addEventListener("load", () => ScrollTrigger.refresh(), { once: true });
-        document.fonts?.ready.then(() => ScrollTrigger.refresh());
-        ScrollTrigger.refresh();
+        addEventListener("scroll", frame, { passive: true });
+        frame();
+        if (reducedMotion || !("IntersectionObserver" in window)) return;
+        root.classList.add("js");
+        const io = new IntersectionObserver((list) => list.forEach((x) => {
+          if (!x.isIntersecting) return;
+          io.unobserve(x.target);
+          x.target.classList.add("in");
+        }), { rootMargin: "0px 0px -8% 0px" });
+        $$(".q [data-r], .q-mosaic figure").forEach((x) => io.observe(x));
+        /* clipped figures have no visible area, so watch the grid instead */
+        new IntersectionObserver((l, o) => {
+          if (!l[0].isIntersecting) return;
+          o.disconnect();
+          $$("#mosaic figure").forEach((f, i) => setTimeout(() => f.classList.add("in"), i * 110));
+        }).observe($("#mosaic"));
+        const count = new IntersectionObserver((list) => list.forEach((x) => {
+          if (!x.isIntersecting) return;
+          count.unobserve(x.target);
+          const el = x.target, to = Number(el.dataset.count), t0 = performance.now();
+          const step = (t) => { const k = Math.min(1, Math.max(0, (t - t0) / 1600)); el.textContent = Math.round(to * (1 - Math.pow(1 - k, 3))) + el.dataset.suffix; if (k < 1) requestAnimationFrame(step); };
+          requestAnimationFrame(step);
+        }));
+        $$("[data-count]").forEach((el) => count.observe(el));
       }
 
       /* ---------- Init ---------- */
       function init() {
-        if (initialized) return;
-        initialized = true;
-        carousel = setupHeroCarousel();
+        setupHero();
+        setupContent();
+        setupScroll();
 
         const { gsap, ScrollTrigger } = window;
-        if (reducedMotion || !gsap || !ScrollTrigger) {
-          cleanupIntro();
-          showStaticCounts();
-          if (carousel) carousel.start();
-          return;
-        }
+        if (reducedMotion || !gsap || !ScrollTrigger) { cleanupIntro(); return; }
         gsap.registerPlugin(ScrollTrigger);
 
         const hasIntro = !!document.getElementById("lab-intro");
@@ -1106,23 +734,12 @@
           tl.fromTo(heroSecondary, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.14, clearProps: "transform" }, typeof at === "number" ? at + 0.35 : `${at}+=0.35`);
         };
 
-        buildScroll(gsap, ScrollTrigger);
-
-        const done = () => {
-          ScrollTrigger.refresh();
-          if (carousel) carousel.start();
-        };
-
-        if (hasIntro) {
-          runIntro({ gsap, lenis, heroIn, nav }).then(done);
-        } else {
-          heroIn(gsap.timeline(), 0.1);
-          done();
-        }
+        if (hasIntro) runIntro({ gsap, lenis, heroIn, nav });
+        else heroIn(gsap.timeline(), 0.1);
       }
 
       const start = () => {
-        try { init(); } catch (err) { console.error(err); cleanupIntro(); showStaticCounts(); }
+        try { init(); } catch (err) { console.error(err); cleanupIntro(); }
       };
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start, { once: true });
       else start();

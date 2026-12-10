@@ -12,6 +12,7 @@
 <script src="./chatbot.js" defer></script>
 <script src="./includes.js" defer></script>
 <style>
+  
 :root{--primary-red:#B51220;--dark-red:#8F0D18;--cream:#F3EEE8;--taupe:#D8CFC5;--charcoal:#202124;--text-dark:#202124;--text-muted:#5A554F;--border-color:#D8CFC5;--head:"Archivo",Arial,sans-serif;--body:"Inter",Arial,sans-serif;--ease:cubic-bezier(.22,.7,.2,1)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -284,6 +285,20 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   .wi{transform:none}
   .tp-grid,.tp-wheelbig{display:none}
 }
+
+/* Trolley range: black text on the light background */
+.tp-range{color:#202124 !important}
+.tp-range h2,
+.tp-range .tp-head p,
+.tp-range h3,
+.tp-range p{color:#202124 !important}
+.tp-range .tp-head p{opacity:.85}
+.tp-range .tp-product{background:#FFFFFF;color:#202124}
+.tp-range .tp-product div:last-child p{color:#202124 !important}
+.tp-range .tp-nav button{border:1px solid #202124;color:#202124}
+.tp-range .tp-nav button:hover{background:#202124;color:#FFFFFF}
+.tp-range .tp-track{background:rgba(32,33,36,.2)}
+.tp-range .tp-track i{background:#B51220}
 </style>
 </head>
 <body class="vs-page vs-page--trolleys">
@@ -316,10 +331,7 @@ body{margin:0;background:#fff;color:var(--text-dark);font-family:var(--body)}
   </div>
 </section>
 
-<div class="tp-mq" aria-hidden="true">
-  <div class="tp-mq__row"><span>Industrial</span><i>✱</i><span>Medical</span><i>✱</i><span>Laboratory</span><i>✱</i><span>Warehouse</span><i>✱</i><span>Transport</span><i>✱</i><span>Industrial</span><i>✱</i><span>Medical</span><i>✱</i><span>Laboratory</span><i>✱</i><span>Warehouse</span><i>✱</i><span>Transport</span><i>✱</i></div>
-  <div class="tp-mq__row rev out"><span>Built to roll</span><i>✱</i><span>Built to carry</span><i>✱</i><span>Built to last</span><i>✱</i><span>Built to roll</span><i>✱</i><span>Built to carry</span><i>✱</i><span>Built to last</span><i>✱</i><span>Built to roll</span><i>✱</i><span>Built to carry</span><i>✱</i><span>Built to last</span><i>✱</i></div>
-</div>
+
 
 <section class="tp-facts">
   <div class="tp-wrap tp-facts__grid">
