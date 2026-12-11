@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>contrast audit</title></head>
+<body>
+<pre id="result">running</pre>
+<iframe id="page" style="width:100%;height:1000px;border:0"></iframe>
+<script>
+(() => {
+  const params = new URLSearchParams(location.search);
+  const page = params.get("page");
+  const frame = document.getElementById("page");
+  const output = document.getElementById("result");
+
+  const parse = value => {
+    const match = value.match(/rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?\)/);
+    return match ? { r: +match[1], g: +match[2], b: +match[3], a: match[4] === undefined ? 1 : +match[4] } : null;
+  };
+  const luminance = c => {
+    const rgb = [c.r, c.g, c.b].map(v => {
+      v /= 255;
+      return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4);
+    });
+    return .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+  };
+  const contrast = (a, b) => {
+    const x = luminance(a), y = luminance(b);
+    return (Math.max(x, y) + .05) / (Math.min(x, y) + .05);
+  };
+  const background = el => {
+    let node = el;
+    while (node) {
+      const style = getComputedStyle(node);
+      const c = parse(style.backgroundColor);
+      if (c && c.a > .9 && (c.r + c.g + c.b) < 750) return c;
+      if (c && c.a > .9) return c;
+      node = node.parentElement;
+    }
+    return { r: 255, g: 255, b: 255, a: 1 };
+  };
+  const visible = el => {
+    const style = getComputedStyle(el);
+    if (style.display === "none" || style.visibility === "hidden" || +style.opacity === 0) return false;
+    const rect = el.getBoundingClientRect();
+    return rect.width > 0 && rect.height > 0;
+  };
+
+  frame.addEventListener("load", () => setTimeout(() => {
+    const doc = frame.contentDocument;
+    const findings = [];
+    for (const el of doc.querySelectorAll("body *")) {
+      if (!visible(el)) continue;
+      const direct = [...el.childNodes].some(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+      if (!direct) continue;
+      const style = getComputedStyle(el);
+      const color = parse(style.color);
+      if (!color) continue;
+      const bg = background(el);
+      const ratio = contrast(color, bg);
+      const size = parseFloat(style.fontSize);
+      const weight = parseInt(style.fontWeight, 10) || 400;
+      const threshold = size >= 24 || (size >= 18.66 && weight >= 700) ? 3 : 4.5;
+      if (ratio < threshold) {
+        const text = el.textContent.replace(/\s+/g, " ").trim().slice(0, 90);
+        findings.push({
+          tag: el.tagName.toLowerCase(),
+          class: el.className && typeof el.className === "string" ? el.className.slice(0, 100) : "",
+          id: el.id,
+          text,
+          color: style.color,
+          background: `rgb(${bg.r}, ${bg.g}, ${bg.b})`,
+          ratio: +ratio.toFixed(2),
+          fontSize: style.fontSize,
+          fontWeight: style.fontWeight
+        });
+      }
+    }
+    output.textContent = JSON.stringify({ page, count: findings.length, findings }, null, 2);
+    document.title = "done";
+  }, 3500));
+  frame.src = "./" + page;
+})();
+</script>
+</body>
+</html>

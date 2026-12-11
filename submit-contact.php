@@ -6,6 +6,7 @@ ini_set('log_errors', '1');
 
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store');
+header('X-Robots-Tag: noindex,nofollow,noarchive');
 
 function respond(int $status, array $body): void
 {

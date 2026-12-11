@@ -3,9 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Discover Vishal Steel Products, a Chameza Group company building practical manufacturing solutions across steel, metal and wood since 1986.">
+<meta name="description" content="Learn about V STEEL and its steel, metal and wood manufacturing expertise for laboratories, hospitals, offices and industrial environments.">
 <meta name="theme-color" content="#202124">
-<title>About Vishal Steel Products | Built for Better Workspaces</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>About V STEEL | Steel Furniture Manufacturer</title>
+<link rel="canonical" href="https://www.vsteelproducts.com/about.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="V STEEL">
+<meta property="og:title" content="About V STEEL | Steel Furniture Manufacturer">
+<meta property="og:description" content="Learn about V STEEL and its steel, metal and wood manufacturing expertise for laboratories, hospitals, offices and industrial environments.">
+<meta property="og:url" content="https://www.vsteelproducts.com/about.html">
+<meta property="og:image" content="https://www.vsteelproducts.com/assets/images/about.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="About V STEEL | Steel Furniture Manufacturer">
+<meta name="twitter:description" content="Learn about V STEEL and its steel, metal and wood manufacturing expertise for laboratories, hospitals, offices and industrial environments.">
+<meta name="twitter:image" content="https://www.vsteelproducts.com/assets/images/about.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
@@ -513,63 +525,104 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
   .hz__item.on .hz__card{box-shadow:9px 9px 0 #B51220 !important}
 }
 /* ===== JOURNEY: horizontal pinned timeline (clean) ===== */
-.jt{position:relative;height:340vh;background:#F3EEE8;color:#202124}
-.jt__pin{position:sticky;top:0;height:100vh;min-height:620px;display:flex;flex-direction:column;justify-content:center;gap:clamp(22px,4.5vh,44px);padding-top:70px;overflow:hidden}
+/* ===== JOURNEY: wave line timeline ===== */
+.wl{position:relative;height:450vh;background:#F3EEE8;color:#202124}
+.wl__pin{position:sticky;top:0;height:100vh;min-height:640px;display:flex;flex-direction:column;padding-top:90px;overflow:hidden;isolation:isolate}
 
-.jt__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad)}
-.jt__eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 16px;font:700 11px/1 "Barlow",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#B51220}
-.jt__eyebrow::before{content:"";width:34px;height:2px;background:#B51220}
-.jt__head h2{margin:0;font:800 clamp(52px,7vw,108px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#202124}
-.jt__head h2 em{font:400 1.05em/1 "Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;color:#B51220}
-.jt__counter{font:800 clamp(44px,5vw,68px)/1 "Barlow Condensed",Impact,sans-serif;color:#B51220;white-space:nowrap}
-.jt__counter small{margin-left:6px;font-size:.42em;color:#202124;opacity:.55}
+/* background layers */
+.wl__grid{position:absolute;inset:0;z-index:-3;background-image:linear-gradient(rgba(32,33,36,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(32,33,36,.07) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(180deg,transparent,#000 18%,#000 82%,transparent)}
+.wl__ghost{position:absolute;left:50%;bottom:-4vw;z-index:-2;transform:translateX(-50%);font:800 clamp(200px,30vw,480px)/.8 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.03em;color:transparent;-webkit-text-stroke:2px rgba(32,33,36,.08);pointer-events:none;user-select:none;font-variant-numeric:tabular-nums}
+.wl__glow{position:absolute;left:0;top:0;z-index:-1;width:46vw;height:46vw;margin:-23vw 0 0 -23vw;border-radius:50%;background:radial-gradient(circle,rgba(181,18,32,.16),transparent 62%);pointer-events:none;will-change:transform}
 
-/* progress rail with milestone dots */
-.jt__rail{position:relative;height:40px;margin:0 var(--pad)}
-.jt__line{position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:rgba(32,33,36,.18)}
-.jt__fill{position:absolute;left:0;top:50%;height:2px;width:100%;margin-top:-1px;background:#B51220;transform:scaleX(0);transform-origin:left}
-.jt__dot{position:absolute;top:50%;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#F3EEE8;border:2px solid #202124;transition:background .4s,border-color .4s}
-.jt__dot.on{background:#B51220;border-color:#B51220}
-.jt__dot span{position:absolute;left:50%;top:26px;transform:translateX(-50%);font:700 12px/1 "Barlow",Arial,sans-serif;letter-spacing:.14em;white-space:nowrap;color:#202124}
-.jt__dot.on span{color:#B51220}
+/* header */
+.wl__head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;padding:0 var(--pad)}
+.wl__eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 14px;font:700 11px/1 "Barlow",Arial,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:#B51220}
+.wl__eyebrow::before{content:"";width:34px;height:2px;background:#B51220}
+.wl__head h2{margin:0;font:800 clamp(46px,6.2vw,96px)/.9 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#202124}
+.wl__head h2 em{font:400 1.05em/1 "Instrument Serif",Georgia,serif;font-style:italic;text-transform:none;color:#B51220}
+.wl__count{font:800 clamp(44px,5vw,68px)/1 "Barlow Condensed",Impact,sans-serif;color:#B51220;white-space:nowrap}
+.wl__count small{margin-left:6px;font-size:.42em;color:#202124;opacity:.55}
 
-/* cards */
-.jt__track{display:flex;align-items:flex-start;gap:clamp(28px,3.6vw,64px);width:max-content;padding:0 var(--pad);will-change:transform}
-.jt__card{flex:none;width:min(44vw,600px);opacity:.38;transform:translateY(18px);transition:opacity .7s ease,transform .8s cubic-bezier(.2,.8,.2,1)}
-.jt__card.on{opacity:1;transform:none}
-.jt__media{position:relative;aspect-ratio:16/10;overflow:hidden;background:#E7E3DE}
-.jt__media img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transform:scale(1.08);transition:filter .8s ease,transform 1.2s cubic-bezier(.2,.8,.2,1)}
-.jt__card.on .jt__media img{filter:none;transform:scale(1)}
-.jt__body{position:relative;padding-top:26px;border-top:2px solid #202124;transition:border-color .6s ease}
-.jt__card.on .jt__body{border-top-color:#B51220}
-.jt__year{display:block;margin-bottom:14px;font:800 clamp(60px,6.6vw,104px)/.84 "Barlow Condensed",Impact,sans-serif;letter-spacing:-.02em;color:#202124;transition:color .6s ease}
-.jt__card.on .jt__year{color:#B51220}
-.jt__kick{display:inline-block;margin-bottom:12px;font:700 11px/1 "Barlow",Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#B51220}
-.jt__body h3{margin:0 0 12px;font:700 clamp(24px,2.4vw,34px)/1.06 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#202124}
-.jt__body p{margin:0;max-width:50ch;font-size:15px;line-height:1.7;color:#202124}
+/* moving track */
+.wl__view{position:relative;flex:1;min-height:0}
+.wl__track{position:absolute;left:0;top:0;bottom:0;width:max(280vw,2600px);will-change:transform}
+.wl__svg{position:absolute;left:0;top:0;overflow:visible}
+.wl__base{fill:none;stroke:rgba(32,33,36,.28);stroke-width:2;stroke-dasharray:2 10;stroke-linecap:round}
+.wl__glowline{fill:none;stroke:#B51220;stroke-width:14;stroke-linecap:round;opacity:.16;filter:blur(6px)}
+.wl__line{fill:none;stroke:#B51220;stroke-width:4;stroke-linecap:round}
 
-/* responsive */
-@media (max-width:860px){
-  .jt__card{width:72vw}
-  .jt__head{align-items:flex-start;flex-direction:column}
+/* travelling head */
+.wl__dot{position:absolute;z-index:5;width:22px;height:22px;margin:-11px 0 0 -11px;border-radius:50%;background:#B51220;box-shadow:0 0 0 5px #F3EEE8,0 0 0 7px #B51220,0 0 26px 8px rgba(181,18,32,.45)}
+.wl__dot::after{content:"";position:absolute;inset:-12px;border-radius:50%;border:2px solid #B51220;animation:wlPing 1.6s ease-out infinite}
+@keyframes wlPing{from{transform:scale(.6);opacity:1}to{transform:scale(1.8);opacity:0}}
+.wl__dot span{position:absolute;left:50%;bottom:calc(100% + 16px);transform:translateX(-50%);padding:6px 10px;background:#202124;color:#F3EEE8;font:800 15px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.06em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wl__dot span::after{content:"";position:absolute;left:50%;top:100%;margin-left:-5px;border:5px solid transparent;border-top-color:#202124}
+
+/* milestones */
+.wl__ms{position:absolute;z-index:4;width:128px;height:128px;transform:translate(-50%,-50%)}
+.wl__ph{position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#D8CFC5;border:4px solid #202124;box-shadow:0 0 0 8px #F3EEE8;transition:border-color .5s,box-shadow .5s,transform .6s cubic-bezier(.2,1.4,.4,1)}
+.wl__ph img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transform:scale(1.15);transition:filter .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.wl__ms.on .wl__ph{border-color:#B51220;box-shadow:0 0 0 8px #F3EEE8,0 0 0 10px rgba(181,18,32,.3);transform:scale(1.06)}
+.wl__ms.on .wl__ph img{filter:none;transform:scale(1)}
+.wl__ms:hover .wl__ph img{transform:scale(1.1)}
+.wl__ms::after{content:"";position:absolute;inset:-16px;border-radius:50%;border:2px solid #B51220;opacity:0;pointer-events:none}
+.wl__ms.on::after{animation:wlRing 1s ease-out}
+@keyframes wlRing{from{transform:scale(.8);opacity:1}to{transform:scale(1.5);opacity:0}}
+.wl__no{position:absolute;top:2px;right:2px;z-index:2;padding:6px 7px;background:#202124;color:#fff;font:800 11px/1 "Barlow Condensed",Impact,sans-serif;letter-spacing:.08em;transition:background .4s}
+.wl__ms.on .wl__no{background:#B51220}
+
+.wl__txt{position:absolute;left:50%;top:calc(100% + 26px);width:300px;transform:translateX(-50%);text-align:center;opacity:.35;transition:opacity .6s ease}
+.wl__ms.up .wl__txt{top:auto;bottom:calc(100% + 26px)}
+.wl__ms.on .wl__txt{opacity:1}
+.wl__txt::before{content:"";position:absolute;left:50%;top:-22px;width:2px;height:16px;background:#202124;transition:background .4s}
+.wl__ms.up .wl__txt::before{top:auto;bottom:-22px}
+.wl__ms.on .wl__txt::before{background:#B51220}
+.wl__year{display:block;margin-bottom:8px;font:800 clamp(48px,4.4vw,64px)/.85 "Barlow Condensed",Impact,sans-serif;color:transparent;-webkit-text-stroke:1.5px #202124;transition:color .6s ease .2s,-webkit-text-stroke-color .6s ease .2s}
+.wl__ms.on .wl__year{color:#B51220;-webkit-text-stroke-color:#B51220}
+.wl__kick{display:block;margin-bottom:8px;font:700 10px/1 "Barlow",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#B51220}
+.wl__txt h3{margin:0 0 8px;font:700 clamp(21px,1.8vw,26px)/1.05 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#202124}
+.wl__txt p{margin:0;font-size:14px;line-height:1.6;color:#202124}
+
+/* end arrow */
+.wl__end{position:absolute;z-index:4;width:0;height:0}
+.wl__end i{position:absolute;left:-14px;top:-12px;width:0;height:0;border-left:26px solid #B51220;border-top:12px solid transparent;border-bottom:12px solid transparent;transform:rotate(var(--a,0rad));transform-origin:14px 12px;opacity:.25;transition:opacity .4s}
+.wl__end.on i{opacity:1}
+.wl__end a{position:absolute;right:30px;top:26px;display:flex;flex-direction:column;align-items:flex-end;gap:6px;white-space:nowrap;text-decoration:none;opacity:.3;transform:translateY(10px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.wl__end.on a{opacity:1;transform:none}
+.wl__end a small{font:700 10px/1 "Barlow",Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#B51220}
+.wl__end a b{font:800 clamp(30px,3vw,44px)/1 "Barlow Condensed",Impact,sans-serif;text-transform:uppercase;color:#202124}
+.wl__end a span{font:700 12px/1 "Barlow",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:#202124;border-bottom:2px solid #B51220;padding-bottom:4px}
+
+/* footer bar */
+.wl__foot{display:flex;align-items:center;gap:18px;padding:16px var(--pad) 26px;font:700 11px/1 "Barlow",Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#202124}
+.wl__bar{flex:1;max-width:420px;height:3px;background:rgba(32,33,36,.15);overflow:hidden}
+.wl__bar i{display:block;height:100%;background:#B51220;transform:scaleX(0);transform-origin:left}
+
+/* mobile */
+@media (max-width:760px){
+  .wl{height:380vh}
+  .wl__pin{padding-top:96px}
+  .wl__count{display:none}
+  .wl__track{width:max(340vw,1500px)}
+  .wl__ms{width:86px;height:86px}
+  .wl__txt{width:230px;top:calc(100% + 22px)}
+  .wl__ms.up .wl__txt{bottom:calc(100% + 22px)}
+  .wl__year{font-size:40px}
+  .wl__txt h3{font-size:18px}
+  .wl__txt p{font-size:13px;line-height:1.5}
+  .wl__foot span:last-child{display:none}
 }
-@media (max-width:560px){
-  .jt{height:300vh}
-  .jt__pin{padding-top:96px}
-  .jt__card{width:82vw}
-  .jt__dot span{display:none}
-}
 
-/* reduced motion: no pinning, plain horizontal scroll with snapping */
+/* reduced motion: no pin, swipe the full drawn line */
 @media (prefers-reduced-motion:reduce){
-  .jt{height:auto}
-  .jt__pin{position:relative;height:auto;min-height:0;padding:80px 0}
-  .jt__track{transform:none!important;width:100%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px}
-  .jt__card{scroll-snap-align:start;opacity:1;transform:none}
-  .jt__media img{filter:none;transform:none}
-  .jt__card .jt__year{color:#B51220}
+  .wl{height:auto}
+  .wl__pin{position:relative;height:auto;min-height:0;padding:90px 0 30px}
+  .wl__view{height:620px;flex:none;overflow-x:auto}
+  .wl__dot,.wl__glow{display:none}
 }
-/* "STEEL" in the About heading: solid red text (no background-clip gradient) */
+
+
+/* "STEEL" in the About heading: solid red text */
 .ab__steel{
   background:none !important;
   -webkit-background-clip:border-box !important;
@@ -578,6 +631,9 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
   -webkit-text-fill-color:#B51220 !important;
 }
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vsteelproducts.com/index.html"},{"@type":"ListItem","position":2,"name":"About V STEEL","item":"https://www.vsteelproducts.com/about.html"}]}
+</script>
 </head>
 <body>
 
@@ -629,103 +685,85 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
 </section>
 
 <!-- ===== JOURNEY: horizontal scroll-pinned timeline ===== -->
-<section class="hz" id="history-old" hidden data-tone="light" aria-labelledby="hzTitle">
-  <div class="hz__pin">
-    <header class="hz__head">
+<!-- ===== JOURNEY: wave line timeline ===== -->
+<section class="wl" id="journey" data-tone="light" aria-labelledby="wlTitle">
+  <div class="wl__pin">
+    <div class="wl__grid" aria-hidden="true"></div>
+    <div class="wl__ghost" aria-hidden="true">1986</div>
+    <div class="wl__glow" aria-hidden="true"></div>
+
+    <header class="wl__head">
       <div>
-        <p class="kick">Our journey / Since 1986</p>
-        <h2 id="hzTitle">Made through <em>the years.</em></h2>
+        <p class="wl__eyebrow">Our journey / Since 1986</p>
+        <h2 id="wlTitle">Made through <em>the years.</em></h2>
       </div>
-      <span class="hz__hint">Scroll to travel →</span>
+      <div class="wl__count" aria-hidden="true"><span id="wlNum">01</span><small>/ 03</small></div>
     </header>
 
-    <div class="hz__meta">
-      <span class="hz__count" id="hzCount">01 <span>/ 03</span></span>
-      <div class="hz__line"><i id="hzFill"></i></div>
-    </div>
+    <div class="wl__view">
+      <div class="wl__track" id="wlTrack">
+        <svg class="wl__svg" aria-hidden="true">
+          <path class="wl__base"/>
+          <path class="wl__glowline"/>
+          <path class="wl__line"/>
+        </svg>
 
-    <div class="hz__track" id="hzTrack">
-      <article class="hz__item on">
-        <div class="hz__year">1986</div>
-        <div class="hz__card">
-          <div class="hz__img"><img src="assets/images/vsteel-history-1986-cabinet.jpg" alt="Steel storage cabinet representing the early product range" loading="lazy"></div>
-          <div class="hz__copy">
-            <span class="hz__tag">The beginning</span>
-            <h3>Vishal Steel Products is founded.</h3>
-            <p>Mr. Kirit P. Panchal establishes the business, beginning with mild-steel products for office and commercial use.</p>
-          </div>
-        </div>
-      </article>
-      <article class="hz__item">
-        <div class="hz__year">2014</div>
-        <div class="hz__card">
-          <div class="hz__img"><img src="assets/images/vsteel-history-2014-framework.jpg" alt="Steel framework representing expanded turnkey project capabilities" loading="lazy"></div>
-          <div class="hz__copy">
-            <span class="hz__tag">Expansion</span>
-            <h3>Turnkey project capabilities expand.</h3>
-            <p>Chameza Enterprises is established to focus on end-to-end infrastructure solutions and broaden the project offering.</p>
-          </div>
-        </div>
-      </article>
-      <article class="hz__item">
-        <div class="hz__year">2023</div>
-        <div class="hz__card">
-          <div class="hz__img"><img src="assets/images/vsteel-history-2023-facility.jpg" alt="Manufacturing facility representing the next chapter" loading="lazy"></div>
-          <div class="hz__copy">
-            <span class="hz__tag">The next chapter</span>
-            <h3>Becoming part of Chameza Group.</h3>
-            <p>Vishal Steel Products becomes an integral part of Chameza Group, bringing wider capabilities and services to its customers.</p>
-          </div>
-        </div>
-      </article>
-    </div>
-  </div>
-</section>
+        <div class="wl__dot" aria-hidden="true"><span>1986</span></div>
 
-<!-- ===== JOURNEY: professional horizontal timeline ===== -->
-<section class="jt" id="journey" data-tone="light" aria-labelledby="jtTitle">
-  <div class="jt__pin">
-    <header class="jt__head">
-      <div>
-        <p class="jt__eyebrow">Our journey / Since 1986</p>
-        <h2 id="jtTitle">Made through <em>the years.</em></h2>
+        <article class="wl__ms" data-year="1986" data-x=".22" data-y=".36">
+          <div class="wl__ph">
+            <img src="assets/images/vsteel-history-1986-cabinet.jpg" alt="Steel storage cabinet representing the early product range" loading="lazy">
+            <span class="wl__no">01</span>
+          </div>
+          <div class="wl__txt">
+            <span class="wl__year">1986</span>
+            <span class="wl__kick">The beginning</span>
+            <h3>A practical idea takes shape.</h3>
+            <p>Mr. Kirit P. Panchal starts Vishal Steel Products with mild-steel products for office and commercial use.</p>
+          </div>
+        </article>
+
+        <article class="wl__ms" data-year="2014" data-x=".52" data-y=".28">
+          <div class="wl__ph">
+            <img src="assets/images/vsteel-history-2014-framework.jpg" alt="Steel framework representing expanded turnkey project capabilities" loading="lazy">
+            <span class="wl__no">02</span>
+          </div>
+          <div class="wl__txt">
+            <span class="wl__year">2014</span>
+            <span class="wl__kick">Expansion</span>
+            <h3>From product to project.</h3>
+            <p>Chameza Enterprises is set up to deliver end-to-end infrastructure and broaden the project offering.</p>
+          </div>
+        </article>
+
+        <article class="wl__ms" data-year="2023" data-x=".80" data-y=".66">
+          <div class="wl__ph">
+            <img src="assets/images/vsteel-history-2023-facility.jpg" alt="Manufacturing facility representing the next chapter" loading="lazy">
+            <span class="wl__no">03</span>
+          </div>
+          <div class="wl__txt">
+            <span class="wl__year">2023</span>
+            <span class="wl__kick">Next chapter</span>
+            <h3>One group. Wider possibilities.</h3>
+            <p>Vishal Steel Products becomes part of Chameza Group, connecting material craft with broader services.</p>
+          </div>
+        </article>
+
+        <div class="wl__end">
+          <i></i>
+          <a href="./contact.html">
+            <small>Today · <span class="wl__now">2026</span></small>
+            <b>What's next?</b>
+            <span>Build it with us →</span>
+          </a>
+        </div>
       </div>
-      <div class="jt__counter" aria-hidden="true"><span id="jtNum">01</span><small>/ 03</small></div>
-    </header>
-
-    <div class="jt__rail" aria-hidden="true">
-      <div class="jt__line"></div>
-      <div class="jt__fill" id="jtFill"></div>
     </div>
 
-    <div class="jt__track" id="jtTrack">
-      <article class="jt__card on" data-year="1986">
-        <div class="jt__media"><img src="assets/images/vsteel-history-1986-cabinet.jpg" alt="Steel storage cabinet representing the early product range" loading="lazy"></div>
-        <div class="jt__body">
-          <span class="jt__year">1986</span>
-          <span class="jt__kick">The beginning</span>
-          <h3>Vishal Steel Products is founded.</h3>
-          <p>Mr. Kirit P. Panchal establishes the business, beginning with mild-steel products for office and commercial use.</p>
-        </div>
-      </article>
-      <article class="jt__card" data-year="2014">
-        <div class="jt__media"><img src="assets/images/vsteel-history-2014-framework.jpg" alt="Steel framework representing expanded turnkey project capabilities" loading="lazy"></div>
-        <div class="jt__body">
-          <span class="jt__year">2014</span>
-          <span class="jt__kick">Expansion</span>
-          <h3>Turnkey project capabilities expand.</h3>
-          <p>Chameza Enterprises is established to focus on end-to-end infrastructure solutions and broaden the project offering.</p>
-        </div>
-      </article>
-      <article class="jt__card" data-year="2023">
-        <div class="jt__media"><img src="assets/images/vsteel-history-2023-facility.jpg" alt="Manufacturing facility representing the next chapter" loading="lazy"></div>
-        <div class="jt__body">
-          <span class="jt__year">2023</span>
-          <span class="jt__kick">The next chapter</span>
-          <h3>Becoming part of Chameza Group.</h3>
-          <p>Vishal Steel Products becomes an integral part of Chameza Group, bringing wider capabilities and services to its customers.</p>
-        </div>
-      </article>
+    <div class="wl__foot">
+      <span>Scroll to travel</span>
+      <div class="wl__bar"><i></i></div>
+      <span>1986 → Today</span>
     </div>
   </div>
 </section>
@@ -799,8 +837,8 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
     <div class="ba__more">
       <article class="rv">
         <div class="cmp">
-          <img src="./assets/images/before-01.png" alt="Before installation: empty storage area" loading="lazy">
-          <img class="before" src="./assets/images/after-01.png" alt="After installation: completed storage area" loading="lazy">
+          <img src="./assets/images/after-01.png" alt="Before installation: empty storage area" loading="lazy">
+          <img class="before" src="./assets/images/before-01.png" alt="After installation: completed storage area" loading="lazy">
           <span class="tag tag--b">Before</span><span class="tag tag--a">After</span>
           <span class="divider"></span><span class="knob">↔</span>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare storage area before and after">
@@ -809,8 +847,8 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
       </article>
       <article class="rv">
         <div class="cmp">
-          <img src="./assets/images/workbench-before.png" alt="Before installation: empty work area" loading="lazy">
-          <img class="before" src="./assets/images/workbench-after.png" alt="After installation: fitted workbench" loading="lazy">
+          <img src="./assets/images/workbench-after.png" alt="Before installation: empty work area" loading="lazy">
+          <img class="before" src="./assets/images/workbench-before.png" alt="After installation: fitted workbench" loading="lazy">
           <span class="tag tag--b">Before</span><span class="tag tag--a">After</span>
           <span class="divider"></span><span class="knob">↔</span>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare workbench before and after">
@@ -819,8 +857,8 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
       </article>
       <article class="rv">
         <div class="cmp">
-          <img src="./assets/images/before-03.png" alt="Before installation: unfinished laboratory area" loading="lazy">
-          <img class="before" src="./assets/images/after-03.png" alt="After installation: completed laboratory furniture" loading="lazy">
+          <img src="./assets/images/after1.png" alt="Before installation: unfinished laboratory area" loading="lazy">
+          <img class="before" src="./assets/images/before.png" alt="After installation: completed laboratory furniture" loading="lazy">
           <span class="tag tag--b">Before</span><span class="tag tag--a">After</span>
           <span class="divider"></span><span class="knob">↔</span>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare laboratory furniture before and after">
@@ -829,8 +867,8 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
       </article>
       <article class="rv">
         <div class="cmp">
-          <img src="./assets/images/before-04.png" alt="Before fabrication: empty installation area" loading="lazy">
-          <img class="before" src="./assets/images/after-04.png" alt="After fabrication: completed custom steel furniture" loading="lazy">
+          <img src="./assets/images/Custom-after.png" alt="Before fabrication: empty installation area" loading="lazy">
+          <img class="before" src="./assets/images/beforecoustom.png" alt="After fabrication: completed custom steel furniture" loading="lazy">
           <span class="tag tag--b">Before</span><span class="tag tag--a">After</span>
           <span class="divider"></span><span class="knob">↔</span>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare custom fabrication before and after">
@@ -875,7 +913,7 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
         <span class="pc__arrow">↗</span>
       </article>
       <article class="pc" tabindex="0" aria-expanded="false">
-        <img src="./assets/images/homepage/indeximg1.png" alt="Industrial storage and warehouse infrastructure" loading="lazy">
+        <img src="./assets/images/rack.png" alt="Industrial storage and warehouse infrastructure" loading="lazy">
         <span class="pc__idx">04 / 04</span>
         <span class="pc__v">Industrial storage</span>
         <div class="pc__info"><small class="pc__small">STORAGE &amp; OPERATIONS</small><h3>Industrial storage and infrastructure</h3><p>Racking, lockers and shelving that keep warehouses and plants running smoothly.</p></div>
@@ -1138,55 +1176,119 @@ body,.sec,.hz,.hz__pin,.tl,.vs-tl,.vs-ba,.vs-ba-more,.vs-about,.capability-secti
 <script>
 (function(){
   var sec = document.getElementById('journey');
-  if(!sec) return;
-  var pin   = sec.querySelector('.jt__pin');
-  var track = document.getElementById('jtTrack');
-  var fill  = document.getElementById('jtFill');
-  var num   = document.getElementById('jtNum');
-  var rail  = sec.querySelector('.jt__rail');
-  var cards = Array.prototype.slice.call(sec.querySelectorAll('.jt__card'));
-  var n = cards.length, maxX = 0, ticking = false, dots = [];
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!sec || !sec.classList.contains('wl')) return;
+  var q = function(s){ return sec.querySelector(s); };
+  var view = q('.wl__view'), track = q('.wl__track'), svg = q('.wl__svg');
+  var base = q('.wl__base'), glowL = q('.wl__glowline'), line = q('.wl__line');
+  var dot = q('.wl__dot'), dotLbl = q('.wl__dot span'), endEl = q('.wl__end');
+  var grid = q('.wl__grid'), ghost = q('.wl__ghost'), glow = q('.wl__glow'), bar = q('.wl__bar i');
+  var num = document.getElementById('wlNum');
+  var ms = Array.prototype.slice.call(sec.querySelectorAll('.wl__ms'));
+  var years = ms.map(function(e){ return +e.getAttribute('data-year'); });
+  var NOW = new Date().getFullYear();
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  sec.querySelector('.wl__now').textContent = NOW;
 
-  /* one dot per milestone, placed along the rail */
-  cards.forEach(function(c, i){
-    var d = document.createElement('span');
-    d.className = 'jt__dot';
-    d.style.left = (n === 1 ? 0 : (i / (n - 1)) * 100) + '%';
-    var label = document.createElement('span');
-    label.textContent = c.getAttribute('data-year');
-    d.appendChild(label);
-    rail.appendChild(d);
-    dots.push(d);
-  });
+  var W, H, L, vw, maxX, lut = [], msLen = [];
 
-  function measure(){
-    maxX = Math.max(0, track.scrollWidth - pin.clientWidth);
+  /* wave shape: x/y as fractions of the track (milestones come from data-x / data-y) */
+  function nodes(){
+    var m = ms.map(function(e){ return [+e.getAttribute('data-x'), +e.getAttribute('data-y')]; });
+    return [[0,.58],[.1,.68],m[0],[.37,.6],m[1],[.66,.5],m[2],[.9,.46],[1,.12]];
+  }
+  function px(n){ return [40 + n[0] * (W - 110), n[1] * H]; }
+
+  function lenAtX(x){
+    if (x <= lut[0][1]) return 0;
+    var lo = 0, hi = lut.length - 1;
+    if (x >= lut[hi][1]) return L;
+    while (hi - lo > 1){ var mid = (lo + hi) >> 1; if (lut[mid][1] < x) lo = mid; else hi = mid; }
+    var a = lut[lo], b = lut[hi], f = (x - a[1]) / ((b[1] - a[1]) || 1);
+    return a[0] + (b[0] - a[0]) * f;
+  }
+
+  function build(){
+    W = track.offsetWidth; H = track.offsetHeight; vw = view.clientWidth; maxX = Math.max(0, W - vw);
+    svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
+    svg.setAttribute('width', W); svg.setAttribute('height', H);
+
+    /* smooth curve through every node (Catmull-Rom → Bezier) */
+    var p = nodes().map(px), d = 'M' + p[0][0] + ' ' + p[0][1];
+    for (var i = 0; i < p.length - 1; i++){
+      var a = p[i-1] || p[i], b = p[i], c = p[i+1], e = p[i+2] || c;
+      d += ' C' + (b[0] + (c[0] - a[0]) / 6) + ' ' + (b[1] + (c[1] - a[1]) / 6) + ' ' +
+                  (c[0] - (e[0] - b[0]) / 6) + ' ' + (c[1] - (e[1] - b[1]) / 6) + ' ' + c[0] + ' ' + c[1];
+    }
+    [base, glowL, line].forEach(function(el){ el.setAttribute('d', d); });
+    L = line.getTotalLength();
+    line.style.strokeDasharray = L; glowL.style.strokeDasharray = L;
+
+    lut = [];
+    for (var k = 0; k <= 400; k++){ var l = L * k / 400; lut.push([l, line.getPointAtLength(l).x]); }
+
+    ms.forEach(function(el, idx){
+      var pt = px([+el.getAttribute('data-x'), +el.getAttribute('data-y')]);
+      el.style.left = pt[0] + 'px'; el.style.top = pt[1] + 'px';
+      el.classList.toggle('up', +el.getAttribute('data-y') > .5);
+      msLen[idx] = lenAtX(pt[0]);
+    });
+
+    var pe = line.getPointAtLength(L), pb = line.getPointAtLength(L - 10);
+    endEl.style.left = pe.x + 'px'; endEl.style.top = pe.y + 'px';
+    endEl.style.setProperty('--a', Math.atan2(pe.y - pb.y, pe.x - pb.x) + 'rad');
+  }
+
+  function yearAt(len){
+    if (len <= msLen[0]) return years[0];
+    for (var i = 0; i < msLen.length - 1; i++){
+      if (len <= msLen[i+1]) return years[i] + (years[i+1] - years[i]) * (len - msLen[i]) / (msLen[i+1] - msLen[i]);
+    }
+    var last = msLen.length - 1;
+    return years[last] + (NOW - years[last]) * Math.min(1, (len - msLen[last]) / ((L - msLen[last]) || 1));
   }
 
   function frame(){
-    if(reduce) return;
     var total = sec.offsetHeight - window.innerHeight;
     var p = total > 0 ? Math.min(1, Math.max(0, -sec.getBoundingClientRect().top / total)) : 0;
-    track.style.transform = 'translate3d(' + (-p * maxX).toFixed(1) + 'px,0,0)';
-    fill.style.transform  = 'scaleX(' + p.toFixed(4) + ')';
-    var idx = Math.round(p * (n - 1));
-    cards.forEach(function(c, i){ c.classList.toggle('on', i === idx); });
-    dots.forEach(function(d, i){ d.classList.toggle('on', i <= idx); });
+    var tx = p * maxX;
+    track.style.transform = 'translate3d(' + (-tx).toFixed(1) + 'px,0,0)';
+
+    var hx = vw * .18 + p * (W - vw * .18);
+    var len = lenAtX(hx);
+    line.style.strokeDashoffset = L - len;
+    glowL.style.strokeDashoffset = L - len;
+
+    var pt = line.getPointAtLength(len);
+    dot.style.left = pt.x + 'px'; dot.style.top = pt.y + 'px';
+    glow.style.transform = 'translate(' + (pt.x - tx).toFixed(1) + 'px,' + (pt.y + view.offsetTop).toFixed(1) + 'px)';
+
+    var y = Math.round(yearAt(len));
+    dotLbl.textContent = y; ghost.textContent = y;
+
+    var idx = 0;
+    ms.forEach(function(el, i){ var on = len >= msLen[i] - 2; el.classList.toggle('on', on); if (on) idx = i; });
     num.textContent = ('0' + (idx + 1)).slice(-2);
+    endEl.classList.toggle('on', len >= L - 4);
+
+    bar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    grid.style.backgroundPosition = (-tx * .35).toFixed(1) + 'px 0';
   }
 
-  function request(){
-    if(!ticking){
-      ticking = true;
-      requestAnimationFrame(function(){ ticking = false; frame(); });
-    }
+  build();
+
+  if (reduce){
+    line.style.strokeDashoffset = 0; glowL.style.strokeDashoffset = 0;
+    ms.forEach(function(el){ el.classList.add('on'); });
+    endEl.classList.add('on');
+    return;
   }
 
+  var ticking = false;
+  function request(){ if (!ticking){ ticking = true; requestAnimationFrame(function(){ ticking = false; frame(); }); } }
   window.addEventListener('scroll', request, {passive:true});
-  window.addEventListener('resize', function(){ measure(); request(); });
-  window.addEventListener('load', function(){ measure(); request(); });
-  measure(); frame();
+  window.addEventListener('resize', function(){ build(); frame(); });
+  window.addEventListener('load', function(){ build(); frame(); });
+  frame();
 })();
 </script>
 </body>

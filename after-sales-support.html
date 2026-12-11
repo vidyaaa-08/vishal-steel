@@ -1,403 +1,547 @@
 <!doctype html>
-<html lang="en" class="vs-html">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="After-sales support for healthcare, laboratory, industrial and HVAC solutions from Vishal Steel Products.">
-<meta name="theme-color" content="#171719">
+<meta name="theme-color" content="#202124">
 <title>After-Sales Support | VISHAL STEEL PRODUCTS</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600&family=Instrument+Serif&display=swap" rel="stylesheet">
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
-<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,400..800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <script src="./includes.js" defer></script>
 <style>
-:root{--red:#A30F20;--bur:#780B18;--ch:#171719;--iv:#F3F0E9;--st:#D6D0C6;--mu:#777;--g:clamp(20px,5.5vw,84px);--s:'Instrument Serif','Times New Roman',serif;--b:'Archivo',Arial,Helvetica,sans-serif}
-body.as{margin:0;min-width:320px;background:var(--iv);color:var(--ch);font-family:var(--b);overflow-x:clip}
-.as *,.as *::before,.as *::after{box-sizing:border-box}
-.as :focus-visible{outline:3px solid var(--red);outline-offset:3px}
-.as h1,.as h2,.as h3,.as p{margin:0}
-.as h1,.as h2,.as h3{font-family:var(--s);font-weight:400;letter-spacing:-.02em;line-height:.94}
-.as-ln{display:block;overflow:hidden;padding-bottom:.1em}.as-ln>span{display:block}
-.as-w{display:inline-block}
-.as-lb{font:600 12px var(--b);letter-spacing:.18em;text-transform:uppercase;display:flex;gap:10px;color:var(--red)}
-.as-lb i{font-style:normal;font-weight:400;color:var(--mu)}
-.as-dk .as-lb{color:var(--iv)}.as-dk .as-lb i{color:var(--red)}
-.as-btn{display:inline-flex;gap:14px;align-items:center;min-height:50px;padding:0 22px;background:var(--red);color:#fff!important;font:600 13px var(--b);text-decoration:none;transition:background .25s,color .25s,transform .25s}
-.as-btn:hover{background:var(--ch);transform:translateY(-3px)}
-.as-ic{display:grid;width:52px;height:52px;place-items:center;border-radius:50%;background:var(--red);color:#fff;flex:none}
-.as-ic svg,.as-pl svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6}
-/* HERO */
-.as-hero{position:relative;display:flex;align-items:center;min-height:min(100svh,880px);padding:clamp(90px,10vw,150px) var(--g) clamp(70px,8vw,110px);background:var(--ch);color:var(--iv);overflow:hidden;isolation:isolate}
-.as-hero__bg{position:absolute;left:0;top:-6%;width:100%;height:112%;object-fit:cover;z-index:-2;opacity:.5}
-.as-hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(100deg,rgba(23,23,25,.96),rgba(120,11,24,.74) 62%,rgba(163,15,32,.5))}
-.as-hero__in{width:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(30px,6vw,90px);align-items:center}
-.as-hero h1{font-size:clamp(4.4rem,11.5vw,12.5rem);margin:24px 0 28px}
-.as-hero__p{max-width:44ch;font-size:16px;line-height:1.8;color:rgba(243,240,233,.82)}
-.as-tk{position:relative;justify-self:end;width:min(100%,400px);padding:34px 30px 28px;background:var(--iv);color:var(--ch);rotate:3deg;box-shadow:0 40px 70px -30px rgba(0,0,0,.75)}
-.as-tk small{font:600 11px var(--b);letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
-.as-tk h2{margin:12px 0 22px;font-size:clamp(2.3rem,3.4vw,3.2rem)}
-.as-tk a{display:block;color:var(--ch);text-decoration:none;font-weight:600;overflow-wrap:anywhere}
-.as-tk a:hover{color:var(--red)}
-.as-tk .ph{font:400 clamp(1.8rem,2.6vw,2.4rem)/1.1 var(--s)}
-.as-tk .em{margin-top:8px;font-size:13px}
-.as-tk .st{display:flex;align-items:center;gap:10px;margin-top:22px;padding-top:20px;border-top:2px dashed rgba(23,23,25,.25);font-size:12px;font-weight:600}
-.as-dot{width:10px;height:10px;border-radius:50%;background:var(--red);animation:pl 2s infinite}
-@keyframes pl{0%{box-shadow:0 0 0 0 rgba(163,15,32,.6)}70%,100%{box-shadow:0 0 0 14px rgba(163,15,32,0)}}
-.as-bar{height:26px;margin-top:20px;background:repeating-linear-gradient(90deg,var(--ch) 0 2px,transparent 2px 5px,var(--ch) 5px 6px,transparent 6px 10px,var(--ch) 10px 13px,transparent 13px 15px);opacity:.8}
-/* INTRO */
-.as-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(34px,7vw,110px);align-items:center;padding:clamp(80px,11vw,160px) var(--g);background:var(--iv)}
-.as-archw{position:relative;max-width:480px;width:100%}
-.as-archw::before{content:"";position:absolute;inset:-16px -16px 0 16px;border:2px solid var(--red);border-radius:999px 999px 0 0}
-.as-arch{position:relative;aspect-ratio:3/4;border-radius:999px 999px 0 0;overflow:hidden;background:var(--bur)}
-.as-arch img{position:absolute;left:0;top:0;width:100%;height:116%;object-fit:cover;display:block}
-.as-in h2{font-size:clamp(3rem,6.6vw,7.2rem);margin:22px 0 28px}
-.as-in p.as-cp{max-width:56ch;font-size:16px;line-height:1.85;color:#444}
-/* SERVICES: scrollytelling */
-.as-sv{background:var(--ch);color:var(--iv);padding:clamp(80px,10vw,140px) var(--g)}
-.as-sv__h{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(30px,6vw,90px);align-items:end;margin-bottom:clamp(36px,5vw,70px)}
-.as-sv__h h2{font-size:clamp(2.8rem,6.4vw,6.8rem);margin-top:20px}
-.as-sv__h p{font-size:15px;line-height:1.85;color:rgba(243,240,233,.75);max-width:48ch}
-.as-sv__nav{display:none}
-.as-sv__l{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
-.as-sv article{padding:30px;background:rgba(243,240,233,.05);border:1px solid rgba(243,240,233,.14)}
-.as-sv article h3{margin:22px 0 14px;font-size:clamp(2rem,3vw,3rem)}
-.as-sv article p{font-size:15px;line-height:1.8;color:rgba(243,240,233,.78)}
-.tabs .as-sv{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding-block:clamp(70px,8vw,100px)}
-.tabs .as-sv__h{margin-bottom:34px}
-.tabs .as-sv__st{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,5vw,80px);align-items:stretch}
-.tabs .as-sv__nav{display:flex;flex-direction:column;position:relative;padding-left:22px;border-left:1px solid rgba(243,240,233,.2)}
-.as-sv__nav button{display:flex;gap:16px;align-items:baseline;padding:14px 0;background:none;border:0;color:rgba(243,240,233,.75);font:400 clamp(1.5rem,2.4vw,2.4rem)/1.05 var(--s);text-align:left;cursor:pointer;transition:color .35s,transform .35s}
-.as-sv__nav button em{font:600 11px var(--b);letter-spacing:.14em;font-style:normal;color:var(--red)}
-.as-sv__nav button.on{color:var(--iv);transform:translateX(12px)}
-.as-sv__nav i{position:absolute;left:-1px;top:0;width:3px;height:25%;background:var(--red);transition:transform .5s cubic-bezier(.2,.75,.2,1)}
-.tabs .as-sv__l{display:block;position:relative;min-height:360px}
-.tabs .as-sv article{position:absolute;inset:0;padding:clamp(28px,4vw,52px);opacity:0;visibility:hidden;transform:translateY(24px);transition:opacity .5s,transform .5s,visibility .5s}
-.tabs .as-sv article.on{opacity:1;visibility:visible;transform:none}
-.tabs .as-sv article p{max-width:54ch;font-size:16px}
-/* MARQUEE */
-.as-mq{padding:clamp(80px,10vw,140px) 0;background:var(--iv);overflow:hidden}
-.as-mq__h{padding:0 var(--g);margin-bottom:clamp(36px,5vw,64px)}
-.as-mq__h h2{font-size:clamp(3rem,7vw,7.4rem);margin-top:20px;max-width:14ch}
-.as-pills{display:flex;flex-wrap:wrap;gap:14px;margin:0;padding:0 var(--g);list-style:none}
-.as-pl{display:inline-flex;align-items:center;gap:16px;padding:16px 30px 16px 18px;border:1.5px solid var(--ch);border-radius:999px;font:400 clamp(1.5rem,2.4vw,2.4rem)/1 var(--s);white-space:nowrap}
-.as-pl svg{color:var(--red);flex:none}
-.as-pl:nth-child(3n+2){background:var(--ch);color:var(--iv)}
-.as-pl:nth-child(3n){background:var(--red);border-color:var(--red);color:#fff}.as-pl:nth-child(3n) svg{color:#fff}
-.as-mq__r{overflow:hidden;margin-top:14px}
-.as-mq__t{display:flex;width:max-content;animation:mq 45s linear infinite}
-.as-mq__r.rv .as-mq__t{animation-direction:reverse;animation-duration:55s}
-.as-mq__t:hover{animation-play-state:paused}
-.as-mq__t .as-pills{flex-wrap:nowrap;padding:0 7px}
-@keyframes mq{to{transform:translateX(-50%)}}
-/* COMMITMENT */
-.as-cm{position:relative;isolation:isolate;padding:clamp(80px,11vw,160px) var(--g);background:var(--bur);color:var(--iv);overflow:hidden}
-.as-cm::before{content:"";position:absolute;z-index:-1;top:-40%;right:-10%;width:min(60vw,720px);aspect-ratio:1;border:1px solid rgba(243,240,233,.14);border-radius:50%;box-shadow:0 0 0 46px rgba(243,240,233,.03),0 0 0 92px rgba(243,240,233,.02)}
-.as-cm__h{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(30px,6vw,90px);align-items:end}
-.as-cm__h h2{font-size:clamp(3rem,7vw,7.6rem);margin-top:20px}
-.as-cm__h p{font-size:16px;line-height:1.8;color:rgba(243,240,233,.82);max-width:46ch}
-.as-nums{display:flex;gap:clamp(30px,8vw,120px);margin:clamp(50px,7vw,100px) 0;padding:clamp(24px,3vw,40px) 0;border-block:1px solid rgba(243,240,233,.25)}
-.as-nums b{display:block;font:400 clamp(5.5rem,13vw,13rem)/.85 var(--s)}
-.as-nums span{display:block;margin-top:12px;font:600 12px var(--b);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,233,.75)}
-.as-cm__b{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,90px)}
-.as-cm__a{font:400 clamp(1.7rem,2.6vw,2.6rem)/1.15 var(--s);max-width:20ch}
-.as-cm__c>p{font-size:16px;line-height:1.8;color:rgba(243,240,233,.82);max-width:62ch}
-.as-fts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:30px 0}
-.as-fts div{padding:20px 18px;border:1px solid rgba(243,240,233,.3);font-weight:600;font-size:15px;line-height:1.4}
-.as-fts div::before{content:"";display:block;width:22px;height:3px;margin-bottom:14px;background:var(--iv)}
-.as-cl{padding-left:18px;border-left:3px solid var(--iv);color:#fff!important}
-/* DIRECTORY */
-.as-dr{padding:clamp(80px,10vw,140px) var(--g);background:var(--st)}
-.as-dr__g{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(34px,6vw,90px);align-items:start}
-.as-dr h2.as-big{font-size:clamp(3rem,6vw,6.4rem);margin-top:20px}
-.as-sf{margin-top:28px}
-.as-sf label{display:block;margin-bottom:9px;font:600 11px var(--b);letter-spacing:.14em;text-transform:uppercase;color:#444}
-.as-sf__f{display:flex;min-height:58px;align-items:center;gap:12px;padding:0 16px;background:#fff;border:2px solid var(--ch);transition:box-shadow .25s,border-color .25s}
-.as-sf__f:focus-within{border-color:var(--red);box-shadow:6px 6px 0 var(--red)}
-.as-sf__f svg{width:20px;height:20px;flex:none;fill:none;stroke:var(--red);stroke-width:1.8}
-.as-sf input{width:100%;min-width:0;height:54px;border:0;outline:0;background:transparent;color:var(--ch);font:inherit;font-size:15px}
-.as-ss{min-height:20px;margin-top:10px;font-size:12px;color:#444}
-.as-sl h3{margin-bottom:18px;font-size:2.2rem}
-.as-sl ul{margin:0;padding:0;list-style:none;border-top:2px solid var(--ch)}
-.as-sl li[hidden]{display:none!important}
-.as-sl a{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px;padding:0 6px;border-bottom:1px solid rgba(23,23,25,.3);color:var(--ch);font:400 clamp(1.6rem,2.6vw,2.4rem)/1 var(--s);text-decoration:none;transition:padding .3s,background .3s,color .3s}
-.as-sl a:hover{padding-inline:20px;background:var(--red);color:#fff}
-.as-sl a span:last-child{display:grid;place-items:center;width:38px;height:38px;border:1px solid currentColor;border-radius:50%;font:400 16px var(--b);flex:none}
-/* SOLUTIONS */
-.as-so{padding:clamp(80px,10vw,140px) var(--g);background:var(--iv)}
-.as-so h2.as-big{font-size:clamp(3rem,6.8vw,7.2rem);margin:20px 0 clamp(40px,6vw,80px);max-width:16ch}
-.as-so__g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,6vw,90px);align-items:start}
-.as-so__m{position:sticky;top:110px}
-.as-so__f{position:relative;aspect-ratio:.95/1;background:var(--ch);box-shadow:18px 18px 0 var(--red);overflow:hidden}
-.as-so__f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.as-it{padding:28px 0;border-top:1px solid rgba(23,23,25,.25)}
-.as-it:last-child{border-bottom:1px solid rgba(23,23,25,.25)}
-.as-it h3{font-size:clamp(2.2rem,3.6vw,3.8rem)}
-.as-it p{max-width:56ch;margin:14px 0 6px;font-size:15px;line-height:1.8;color:#444}
-.as-it .as-btn{margin-top:14px}
-/* CONTACT */
-.as-ct{position:relative;isolation:isolate;padding:clamp(90px,12vw,180px) var(--g);background:var(--ch);color:var(--iv);overflow:hidden}
-.as-ct::before{content:"";position:absolute;z-index:-1;top:-40%;right:-14%;width:min(70vw,860px);aspect-ratio:1;border:1px solid rgba(243,240,233,.1);border-radius:50%;box-shadow:0 0 0 46px rgba(243,240,233,.02),0 0 0 92px rgba(163,15,32,.12)}
-.as-ct h2{font-size:clamp(3.4rem,10vw,11rem);margin:22px 0 0;max-width:12ch}
-.as-ct h2 .as-ln:last-child{color:var(--red)}
-.as-ct__g{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(30px,6vw,80px);margin-top:clamp(40px,6vw,80px);padding-top:32px;border-top:1px solid rgba(243,240,233,.25)}
-.as-ct__m{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px}
-.as-ct__lab{display:flex;align-items:center;gap:10px;margin-bottom:12px;font:600 11px var(--b);letter-spacing:.16em;text-transform:uppercase;color:rgba(243,240,233,.7)}
-.as-ct__v{color:#fff;font:400 clamp(1.8rem,2.8vw,2.9rem)/1.1 var(--s);overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--red);text-underline-offset:8px;text-decoration-thickness:2px}
-.as-ct__v:hover{color:var(--red)}
-.as-wa{display:inline-flex;min-height:50px;align-items:center;gap:10px;padding:0 20px;border:1.5px solid rgba(243,240,233,.5);color:#fff!important;font:600 13px var(--b);text-decoration:none}
-.as-wa svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
-.as-wa[aria-disabled="true"]{opacity:.6;cursor:not-allowed}
-.as-wa:not([aria-disabled="true"]):hover{background:#fff;color:var(--red)!important}
-.as-wst{max-width:34ch;margin-top:12px;font-size:12px;line-height:1.6;color:rgba(243,240,233,.6)}
-.as-wst[hidden]{display:none}
-.as-soc h2{margin:0 0 16px;font-size:2rem}
-.as-soc ul{display:flex;gap:10px;margin:0;padding:0;list-style:none}
-.as-soc li span{display:grid;width:46px;height:46px;place-items:center;border:1px solid rgba(243,240,233,.35);border-radius:50%;color:#fff}
-.as-soc svg{width:20px;height:20px}
-.as-soc p{max-width:34ch;margin-top:14px;font-size:12px;line-height:1.6;color:rgba(243,240,233,.6)}
-@media(max-width:900px){
-.as-hero__in,.as-in,.as-sv__h,.as-cm__h,.as-cm__b,.as-dr__g,.as-so__g,.as-ct__g{grid-template-columns:1fr}
-.as-tk{justify-self:start;rotate:-2deg}
-.as-archw{max-width:340px;margin-right:16px}
-.as-sv__l{grid-template-columns:1fr}
-.as-so__m{position:relative;top:auto}.as-so__f{aspect-ratio:1.2/1;box-shadow:12px 12px 0 var(--red);margin-right:12px}
+:root{
+  --sv-red:#B51220;--sv-red-d:#8F0D18;--sv-ink:#202124;--sv-ink-2:#2b2c30;
+  --sv-paper:#F3EEE8;--sv-line:#D8CFC5;--sv-mute:#5F6368;--sv-white:#FFFFFF;--sv-pink:#ffb3b9;--sv-soft:#e5e2dd;
+  --sv-gut:clamp(20px,5vw,72px);--sv-ease:cubic-bezier(.2,.8,.2,1);
+  --sv-disp:'Bricolage Grotesque','Arial Narrow',sans-serif;--sv-body:'Figtree',Arial,sans-serif;
 }
-@media(max-width:560px){.as-ct__m,.as-fts{grid-template-columns:1fr}.as-nums{flex-direction:column;gap:30px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition-duration:.01ms!important}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:var(--sv-paper);color:var(--sv-ink);font:400 16px/1.65 var(--sv-body);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul{margin:0;padding:0}
+ul{list-style:none}
+:focus-visible{outline:3px solid var(--sv-pink);outline-offset:3px}
+.sv-wrap{max-width:1400px;margin:0 auto;padding-inline:var(--sv-gut)}
+.sv-title{font-family:var(--sv-disp);font-stretch:84%;font-weight:800;line-height:.95;letter-spacing:-.02em;color:inherit}
+.sv-kick{display:inline-flex;align-items:center;gap:12px;margin-bottom:18px;font-size:14px;font-weight:700}
+.sv-kick::before{content:"";width:30px;height:4px;background:currentColor}
+.sv-kick--red{color:var(--sv-red)}
+.sv-kick--pink{color:var(--sv-pink)}
+.sv-btn{display:inline-flex;align-items:center;gap:12px;min-height:54px;padding:0 28px;border:0;border-radius:4px;background:var(--sv-red);color:var(--sv-white);font:700 15px/1 var(--sv-body);text-decoration:none;cursor:pointer;transition:background .25s,transform .3s var(--sv-ease),color .25s}
+.sv-btn:hover{background:var(--sv-red-d);transform:translateY(-2px)}
+.sv-btn--outline{background:transparent;color:var(--sv-white);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.75)}
+.sv-btn--outline:hover{background:var(--sv-white);color:var(--sv-ink)}
+.sv-btn--dark{background:var(--sv-ink);color:var(--sv-white)}
+.sv-btn--dark:hover{background:var(--sv-red)}
+.sv-reveal{opacity:0;transform:translateY(36px);transition:opacity .9s var(--sv-ease),transform 1s var(--sv-ease);transition-delay:var(--sv-d,0s)}
+.sv-reveal.is-in{opacity:1;transform:none}
+.sv-section{padding:clamp(80px,10vw,140px) 0}
+.sv-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;margin-bottom:clamp(34px,4.5vw,56px)}
+.sv-head .sv-title{font-size:clamp(2.5rem,5.4vw,5rem);margin-top:4px}
+.sv-head p{max-width:36ch;color:var(--sv-mute)}
+
+/* ===== HERO CAROUSEL ===== */
+.sv-hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;background:var(--sv-ink);color:var(--sv-white);isolation:isolate}
+.sv-slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity 1.2s var(--sv-ease),visibility 1.2s}
+.sv-slide.is-on{opacity:1;visibility:visible;z-index:1}
+.sv-slide img{width:100%;height:100%;object-fit:cover;transform:scale(1.14);transition:transform 9s linear}
+.sv-slide.is-on img{transform:scale(1)}
+.sv-slide::after{content:"";position:absolute;inset:0;background:linear-gradient(95deg,rgba(32,33,36,.94) 0%,rgba(32,33,36,.6) 48%,rgba(32,33,36,.15) 100%),linear-gradient(0deg,rgba(32,33,36,.85),transparent 40%)}
+.sv-hero__grid{position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.08;background-image:linear-gradient(#fff 1px,transparent 1px),linear-gradient(90deg,#fff 1px,transparent 1px);background-size:70px 70px}
+.sv-hero__copy{position:absolute;z-index:3;left:var(--sv-gut);right:var(--sv-gut);bottom:clamp(120px,16vh,170px);max-width:860px;color:var(--sv-white)}
+.sv-hero__eye{display:inline-flex;align-items:center;gap:12px;margin-bottom:22px;font-size:14px;font-weight:700;color:var(--sv-pink)}
+.sv-hero__eye::before{content:"";width:30px;height:4px;background:currentColor}
+.sv-hero__title{font-size:clamp(3.2rem,7.8vw,7.6rem);line-height:.9;color:var(--sv-white)}
+.sv-hero__title em{font-style:normal;color:var(--sv-pink)}
+.sv-hero__text{margin-top:24px;max-width:50ch;font-size:clamp(1rem,1.2vw,1.12rem);line-height:1.7;color:#e3e5e9;min-height:3.4em;transition:opacity .5s,transform .6s}
+.sv-hero__cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.sv-hero__ctrl{position:absolute;z-index:4;left:var(--sv-gut);right:var(--sv-gut);bottom:34px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.sv-dots{display:flex;gap:10px}
+.sv-dot{position:relative;width:56px;height:4px;padding:0;border:0;background:rgba(255,255,255,.3);overflow:hidden;cursor:pointer}
+.sv-dot__bar{position:absolute;inset:0;background:var(--sv-red);transform:scaleX(0);transform-origin:left}
+.sv-dot.is-on .sv-dot__bar{animation:sv-fill var(--sv-dur,6s) linear forwards}
+.sv-dot.is-done .sv-dot__bar{transform:scaleX(1)}
+@keyframes sv-fill{to{transform:scaleX(1)}}
+.sv-count{min-width:70px;font:800 15px/1 var(--sv-disp);font-stretch:84%;letter-spacing:.06em;color:var(--sv-white)}
+.sv-count span{opacity:.6}
+.sv-arrows{margin-left:auto;display:flex;gap:10px}
+.sv-arrows button{width:52px;height:52px;border-radius:50%;border:1.5px solid rgba(255,255,255,.6);background:rgba(0,0,0,.3);color:var(--sv-white);font-size:18px;cursor:pointer;transition:.3s var(--sv-ease)}
+.sv-arrows button:hover{background:var(--sv-red);border-color:var(--sv-red);transform:scale(1.06)}
+.sv-hero__tag{position:absolute;z-index:4;right:var(--sv-gut);top:clamp(100px,14vh,130px);display:flex;flex-direction:column;align-items:flex-end;gap:6px;text-align:right;color:var(--sv-white)}
+.sv-hero__tag b{font:800 clamp(2.2rem,4vw,3.4rem)/1 var(--sv-disp);font-stretch:84%;color:var(--sv-white);transition:opacity .5s,transform .6s}
+.sv-hero__tag small{font-size:13px;font-weight:600;letter-spacing:.06em;color:#d0d4da;transition:opacity .5s,transform .6s}
+.sv-live{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--sv-white)}
+.sv-live__dot{width:10px;height:10px;border-radius:50%;background:#ff5a67;animation:sv-blip 2s infinite}
+@keyframes sv-blip{0%{box-shadow:0 0 0 0 rgba(255,90,103,.8)}70%,100%{box-shadow:0 0 0 18px rgba(255,90,103,0)}}
+
+/* ===== SECTORS (accordion) ===== */
+.sv-sectors{background:var(--sv-paper);color:var(--sv-ink)}
+.sv-sectors .sv-title{color:var(--sv-ink)}
+.sv-sectors .sv-title em{font-style:normal;color:var(--sv-red)}
+.sv-acc{display:flex;gap:12px;height:min(640px,80vh)}
+.sv-panel{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:6px;background:var(--sv-ink);color:var(--sv-white);cursor:pointer;transition:flex .85s var(--sv-ease)}
+.sv-panel.is-open{flex:5.5}
+.sv-panel img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.45);transform:scale(1.2);transition:filter .9s,transform 1.8s var(--sv-ease)}
+.sv-panel.is-open img{filter:none;transform:scale(1)}
+.sv-panel::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(32,33,36,.6),transparent 35%,rgba(32,33,36,.94))}
+.sv-panel__tab{position:absolute;z-index:3;left:26px;top:24px;display:flex;align-items:baseline;gap:12px;background:none;border:0;padding:0;color:var(--sv-white);font:800 clamp(1.4rem,2.3vw,2.1rem)/1 var(--sv-disp);font-stretch:84%;cursor:pointer;text-align:left;transition:.6s var(--sv-ease)}
+.sv-panel__tab i{font:700 14px var(--sv-body);font-style:normal;color:var(--sv-pink)}
+.sv-panel:not(.is-open) .sv-panel__tab{writing-mode:vertical-rl;rotate:180deg;top:auto;bottom:24px;left:50%;translate:50% 0}
+.sv-panel__body{position:absolute;z-index:3;left:26px;right:26px;bottom:26px;max-width:560px;color:var(--sv-white);opacity:0;translate:0 24px;transition:opacity .5s,translate .8s var(--sv-ease);pointer-events:none}
+.sv-panel.is-open .sv-panel__body{opacity:1;translate:0 0;transition-delay:.35s;pointer-events:auto}
+.sv-panel__body p{color:#e3e5e9}
+.sv-panel__body ul{margin:16px 0 22px;display:grid;gap:8px}
+.sv-panel__body li{display:flex;gap:12px;font-size:15px;font-weight:600;color:var(--sv-white)}
+.sv-panel__body li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--sv-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+
+/* ===== LIFECYCLE TIMELINE (dark, scroll-driven) ===== */
+.sv-life{position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0;background:#202124 !important;color:#F3EEE8 !important;background-image:radial-gradient(70% 60% at 100% 0%,rgba(181,18,32,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) !important;background-size:auto,64px 64px,64px 64px !important}
+.sv-life .sv-kick{color:#ffb3b9 !important}
+.sv-life .sv-title{color:#ffffff !important}
+.sv-tl__meta{display:flex;flex-direction:column;align-items:flex-end;gap:14px;max-width:340px;text-align:right}
+.sv-life__lead{color:#c9ccd1 !important;font-size:15px;line-height:1.6}
+.sv-tl__count{font:800 clamp(2.4rem,4vw,3.4rem)/1 var(--sv-disp);font-stretch:84%;color:#ff4d5a !important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.sv-tl{--sv-p:0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
+.sv-tl__track,.sv-tl__fill{position:absolute;left:0;right:0;top:28px;height:2px}
+.sv-tl__track{background:rgba(255,255,255,.16)}
+.sv-tl__fill{width:calc(var(--sv-p) * 100%);background:linear-gradient(90deg,#B51220,#ff4d5a);box-shadow:0 0 18px rgba(181,18,32,.9);transition:width .15s linear}
+.sv-tl__orb{position:absolute;top:28px;left:calc(var(--sv-p) * 100%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(181,18,32,.35),0 0 26px #B51220;transition:left .15s linear}
+.sv-tl__item{position:relative;padding-top:74px}
+.sv-tl__node{position:absolute;top:0;left:0;right:0;margin:0 auto;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#202124;border:2px solid rgba(255,255,255,.35);transition:background .5s,border-color .5s,transform .6s var(--sv-ease)}
+.sv-tl__node svg{width:24px;height:24px;fill:none;stroke:#ffffff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv-tl__item.is-on .sv-tl__node{background:#B51220;border-color:#B51220;transform:scale(1.08);animation:sv-ring 2.4s infinite}
+@keyframes sv-ring{0%{box-shadow:0 0 0 0 rgba(181,18,32,.7)}100%{box-shadow:0 0 0 22px rgba(181,18,32,0)}}
+.sv-tl__card{position:relative;height:100%;min-height:250px;padding:28px 22px 26px;overflow:hidden;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));opacity:.4;transform:translateY(20px);transition:opacity .6s,transform .7s var(--sv-ease),border-color .4s,background .4s}
+.sv-tl__card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:#B51220;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--sv-ease)}
+.sv-tl__item.is-on .sv-tl__card{opacity:1;transform:none;border-color:rgba(181,18,32,.7);background:linear-gradient(180deg,rgba(181,18,32,.22),rgba(255,255,255,.03))}
+.sv-tl__item.is-on .sv-tl__card::before{transform:scaleX(1)}
+.sv-tl__item:hover .sv-tl__card{transform:translateY(-6px);opacity:1}
+.sv-tl__num{position:absolute;right:14px;top:4px;font:800 88px/1 var(--sv-disp);font-stretch:84%;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);pointer-events:none}
+.sv-tl__tag{display:inline-block;margin-bottom:16px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12);font:700 12px/1 var(--sv-body);letter-spacing:.06em;text-transform:uppercase;color:#ffd0d4 !important}
+.sv-tl__title{position:relative;margin-bottom:10px;font:800 clamp(1.6rem,2.2vw,2rem)/1 var(--sv-disp);font-stretch:84%;color:#ffffff !important}
+.sv-tl__text{position:relative;font-size:15px;line-height:1.6;color:#d6d9de !important}
+@media(max-width:900px){
+  .sv-tl__meta{align-items:flex-start;text-align:left}
+  .sv-tl{grid-template-columns:1fr;gap:22px;padding-left:64px;margin-top:10px}
+  .sv-tl__track,.sv-tl__fill{top:0;bottom:0;left:27px;right:auto;width:2px;height:auto}
+  .sv-tl__fill{width:2px;height:calc(var(--sv-p) * 100%)}
+  .sv-tl__orb{top:calc(var(--sv-p) * 100%);left:27px;margin:-8px 0 0 -7px}
+  .sv-tl__item{padding-top:0}
+  .sv-tl__node{left:-36px;right:auto;margin:0;top:0}
+  .sv-tl__card{min-height:0}
+  .sv-tl__num{font-size:64px}
+}
+/* ===== STATS (red) ===== */
+.sv-stat{position:relative;overflow:hidden;background:var(--sv-red);color:var(--sv-white);padding:clamp(70px,8vw,110px) 0}
+.sv-stat::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.06) 40px 41px);pointer-events:none}
+.sv-stat__grid{position:relative;display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(20px,4vw,60px);align-items:end}
+.sv-stat__quote{font:700 clamp(1.7rem,3vw,2.6rem)/1.15 var(--sv-disp);font-stretch:84%;max-width:20ch;color:var(--sv-white)}
+.sv-stat__item{border-top:3px solid var(--sv-white);padding-top:18px;color:var(--sv-white)}
+.sv-stat__num{display:block;font:800 clamp(4.6rem,11vw,10rem)/.85 var(--sv-disp);font-stretch:84%;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--sv-white)}
+.sv-stat__label{display:block;margin-top:12px;font-size:15px;font-weight:600;color:#ffe3e6}
+
+/* ===== REQUEST LIST (light) ===== */
+.sv-find{background:var(--sv-paper);color:var(--sv-ink)}
+.sv-find .sv-title{color:var(--sv-ink)}
+.sv-search{position:relative}
+.sv-search__bar{display:flex;align-items:center;gap:16px;min-height:70px;padding:0 24px;background:var(--sv-white);border-radius:6px;box-shadow:0 30px 60px -40px rgba(32,33,36,.5);transition:box-shadow .3s}
+.sv-search__bar:focus-within{box-shadow:0 0 0 3px var(--sv-red),0 30px 60px -40px rgba(32,33,36,.5)}
+.sv-search__bar svg{width:24px;height:24px;flex:none;fill:none;stroke:var(--sv-red);stroke-width:2}
+.sv-search__input{flex:1;min-width:0;height:66px;border:0;outline:0;background:transparent;font:inherit;font-size:18px;color:var(--sv-ink)}
+.sv-search__input::placeholder{color:#7a7f87}
+.sv-search__status{margin:12px 4px 0;min-height:22px;font-size:14px;color:var(--sv-mute)}
+.sv-list{margin-top:26px}
+.sv-item{position:relative;overflow:hidden;border-top:1px solid var(--sv-line)}
+.sv-item:last-child{border-bottom:1px solid var(--sv-line)}
+.sv-item[hidden]{display:none}
+.sv-item__link{position:relative;display:grid;grid-template-columns:76px 1fr auto 56px;gap:22px;align-items:center;padding:30px 8px;text-decoration:none;color:var(--sv-ink);transition:padding .5s var(--sv-ease),color .4s}
+.sv-item__link::before{content:"";position:absolute;inset:0;z-index:0;background:var(--sv-red);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--sv-ease)}
+.sv-item__link:hover::before{transform:scaleX(1)}
+.sv-item__link:hover{color:var(--sv-white);padding-inline:26px}
+.sv-item__link>*{position:relative;z-index:1}
+.sv-item__no{font:800 15px var(--sv-body);color:var(--sv-red);transition:color .4s}
+.sv-item__link:hover .sv-item__no{color:var(--sv-white)}
+.sv-item__name{display:block;font:800 clamp(1.7rem,3.2vw,2.9rem)/1.05 var(--sv-disp);font-stretch:84%;letter-spacing:-.01em;color:inherit}
+.sv-item__desc{display:block;margin-top:4px;font-size:15px;color:var(--sv-mute);transition:color .4s}
+.sv-item__link:hover .sv-item__desc{color:#ffe3e6}
+.sv-item__icon{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--sv-white);color:var(--sv-red);box-shadow:inset 0 0 0 1px var(--sv-line);transition:.45s var(--sv-ease)}
+.sv-item__icon svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv-item__link:hover .sv-item__icon{rotate:-16deg;scale:1.08}
+.sv-item__arrow{font-size:30px;font-weight:700;color:inherit;transition:translate .4s var(--sv-ease)}
+.sv-item__link:hover .sv-item__arrow{translate:8px 0}
+
+/* ===== BAND + CARDS ===== */
+.sv-band{position:relative;overflow:hidden;background:var(--sv-ink);color:var(--sv-white)}
+.sv-band__img{position:absolute;inset:0}
+.sv-band__img img{width:100%;height:118%;object-fit:cover;opacity:.45;will-change:transform}
+.sv-band__img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--sv-ink) 10%,rgba(32,33,36,.5) 70%)}
+.sv-band__in{position:relative;padding-block:clamp(100px,12vw,170px) clamp(150px,16vw,220px)}
+.sv-band .sv-kick{color:var(--sv-pink)}
+.sv-band .sv-title{font-size:clamp(2.7rem,6.4vw,6rem);max-width:11em;color:var(--sv-white)}
+.sv-cards{position:relative;z-index:2;margin-top:-120px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:clamp(80px,10vw,130px)}
+.sv-card{position:relative;display:flex;flex-direction:column;gap:14px;padding:34px;background:var(--sv-white);color:var(--sv-ink);border-radius:6px;border-bottom:5px solid var(--sv-red);box-shadow:0 40px 70px -40px rgba(32,33,36,.55);transform:perspective(1000px) rotateX(var(--sv-rx,0deg)) rotateY(var(--sv-ry,0deg));transition:transform .25s ease-out}
+.sv-card--dark{background:var(--sv-ink);color:var(--sv-white)}
+.sv-card h3{font-family:var(--sv-disp);font-stretch:84%;font-weight:800;font-size:1.9rem;line-height:1;color:inherit}
+.sv-card p{flex:1;font-size:15px;color:var(--sv-mute)}
+.sv-card--dark p{color:#d0d4da}
+.sv-card .sv-btn{align-self:flex-start;min-height:48px;font-size:14px}
+
+/* ===== TOAST / PROGRESS ===== */
+#sv-progress{position:fixed;left:0;top:0;z-index:2000;height:3px;width:100%;background:var(--sv-red);transform:scaleX(0);transform-origin:left}
+
+@media(max-width:1000px){
+  .sv-life__rail{grid-template-columns:1fr;gap:34px}
+  .sv-life__track,.sv-life__fill{display:none}
+  .sv-step{display:grid;grid-template-columns:88px 1fr;gap:0 22px;align-items:start}
+  .sv-step__node{margin-bottom:0}
+  .sv-step p{grid-column:2}
+  .sv-cards{grid-template-columns:1fr;margin-top:-80px}
+  .sv-stat__grid{grid-template-columns:1fr}
+  .sv-hero__tag{display:none}
+}
+@media(max-width:860px){
+  .sv-acc{flex-direction:column;height:auto}
+  .sv-panel{flex:none;height:86px}
+  .sv-panel.is-open{flex:none;height:540px}
+  .sv-panel:not(.is-open) .sv-panel__tab{writing-mode:horizontal-tb;rotate:0deg;translate:0 0;left:22px;top:28px;bottom:auto}
+  .sv-item__link{grid-template-columns:44px 1fr auto}
+  .sv-item__icon{display:none}
+  .sv-arrows{display:none}
+}
+@media(max-width:560px){.sv-hero__ctrl{bottom:22px}.sv-count{min-width:0}}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .sv-reveal{opacity:1;transform:none}
+}
 </style>
 </head>
-<body class="vs-page as">
+<body>
+<div id="sv-progress" aria-hidden="true"></div>
 <div id="navbar-placeholder"></div>
+
 <main>
-<header class="as-hero as-dk" aria-labelledby="ah">
-  <img class="as-hero__bg" src="./assets/images/aftersalebg.png" alt="" fetchpriority="high" onerror="this.style.display='none'">
-  <div class="as-hero__in">
-    <div>
-      <p class="as-lb"><i>[</i> Customer Care &amp; Support <i>]</i></p>
-      <h1 id="ah"><span class="as-ln"><span>After-Sales</span></span><span class="as-ln"><span>Support</span></span></h1>
-      <p class="as-hero__p">Healthcare, laboratory, industrial and HVAC support from Vishal Steel Products, throughout the lifecycle of your equipment.</p>
-    </div>
-    <aside class="as-tk" aria-label="Quick contact">
-      <small>Support desk</small>
-      <h2>Need immediate support?</h2>
-      <a class="ph" href="tel:+918387997777">+91 83879 97777</a>
-      <a class="em" href="mailto:sales@vishalsteelproducts.com">sales@vishalsteelproducts.com</a>
-      <p class="st"><i class="as-dot"></i>24/7 Emergency Support</p>
-      <div class="as-bar" aria-hidden="true"></div>
-    </aside>
-  </div>
-</header>
 
-<section class="as-in" aria-labelledby="ai">
-  <div class="as-archw"><div class="as-arch"><img src="./assets/images/aftersale1.png" alt="After-sales support across healthcare, laboratory, industrial, and HVAC sectors" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></div>
-  <div>
-    <p class="as-lb"><i>[</i> Customer Care &amp; Support <i>]</i></p>
-    <h2 id="ai" class="as-split">Comprehensive Multi-Industry After-Sales Support</h2>
-    <p class="as-cp">Part of the Chameza Group with 40+ years of excellence, Vishal Steel Products provides exceptional after-sales support across healthcare, laboratory, industrial, and HVAC sectors. Our dedicated support team ensures comprehensive assistance throughout the entire lifecycle of our multi-material manufacturing solutions.</p>
+<!-- HERO: three images, auto-advancing carousel -->
+<section class="sv-hero" id="sv-hero" aria-roledescription="carousel" aria-label="After-sales highlights">
+  <div class="sv-slide is-on" data-sv-slide aria-roledescription="slide"><img src="./assets/images/aftersale1.png" alt="After-sales service technician checking equipment" fetchpriority="high"></div>
+  <div class="sv-slide" data-sv-slide aria-roledescription="slide" aria-hidden="true"><img src="./assets/images/manufacturer1.png" alt="Steel and metal manufacturing team at work" loading="lazy"></div>
+  <div class="sv-slide" data-sv-slide aria-roledescription="slide" aria-hidden="true"><img src="./assets/images/laboratory-installation.png" alt="Laboratory installation with support team" loading="lazy"></div>
+  <div class="sv-hero__grid" aria-hidden="true"></div>
+
+  <div class="sv-hero__tag" aria-hidden="true">
+    <span class="sv-live"><i class="sv-live__dot"></i>24/7 emergency</span>
+    <b id="sv-tag-a">Installed right.</b>
+    <small id="sv-tag-b">Serviced for life.</small>
+  </div>
+
+  <div class="sv-hero__copy">
+    <p class="sv-hero__eye">After-sales support</p>
+    <h1 class="sv-title sv-hero__title">Service that stays <em>as long as the steel</em> does.</h1>
+    <p class="sv-hero__text" id="sv-hero-text">Healthcare, laboratory, industrial and HVAC equipment from Vishal Steel Products, backed by a support team for its entire working life.</p>
+    <div class="sv-hero__cta">
+      <a class="sv-btn" href="tel:+918387997777">Call +91 83879 97777</a>
+      <a class="sv-btn sv-btn--outline" href="mailto:sales@vishalsteelproducts.com">Email support</a>
+    </div>
+  </div>
+
+  <div class="sv-hero__ctrl">
+    <div class="sv-dots" id="sv-dots" role="group" aria-label="Choose slide">
+      <button class="sv-dot is-on" type="button" aria-label="Slide 1"><span class="sv-dot__bar"></span></button>
+      <button class="sv-dot" type="button" aria-label="Slide 2"><span class="sv-dot__bar"></span></button>
+      <button class="sv-dot" type="button" aria-label="Slide 3"><span class="sv-dot__bar"></span></button>
+    </div>
+    <span class="sv-count" id="sv-count">01 <span>/ 03</span></span>
+    <div class="sv-arrows">
+      <button type="button" id="sv-prev" aria-label="Previous slide">&larr;</button>
+      <button type="button" id="sv-next" aria-label="Next slide">&rarr;</button>
+    </div>
   </div>
 </section>
 
-<section class="as-sv as-dk" id="services" aria-labelledby="asv">
-  <div class="as-sv__h">
-    <div class="as-rv"><p class="as-lb"><i>[</i> Specialized Assistance <i>]</i></p><h2 id="asv"><span class="as-ln"><span>Industry-Specialized</span></span><span class="as-ln"><span>Support Services</span></span></h2></div>
-    <p>We understand that each industry has unique requirements. Our after-sales support is tailored to provide specialized assistance for healthcare furniture, laboratory fume hoods, industrial warehouse racks, HVAC systems, and commercial furniture solutions.</p>
+<!-- SECTORS -->
+<section class="sv-section sv-sectors" aria-labelledby="sv-sectors-title">
+  <div class="sv-wrap">
+    <div class="sv-head">
+      <div class="sv-reveal">
+        <p class="sv-kick sv-kick--red">Support by sector</p>
+        <h2 class="sv-title" id="sv-sectors-title">Pick your floor. <em>See what we cover.</em></h2>
+      </div>
+      <p class="sv-reveal" style="--sv-d:.1s">Tap or hover a panel to open it. Each one shows what our team handles for that sector.</p>
+    </div>
+    <div class="sv-acc sv-reveal" id="sv-acc" role="tablist" aria-label="Sectors"></div>
   </div>
-  <div class="as-sv__st">
-    <nav class="as-sv__nav" aria-label="Support services"><i></i></nav>
-    <div class="as-sv__l">
-      <article data-t="Healthcare &amp; Laboratory">
-        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.1-7-9.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 15.9 12 20 12 20Z"/><path d="M3 12h4l2-3 3.5 6 2-3H21"/></svg></span>
-        <h3>Healthcare &amp; Laboratory Equipment Support</h3>
-        <p>Specialized support for hospital beds, medical trolleys, and laboratory fume hoods with safety compliance standards. Our healthcare support team understands critical environment requirements and provides rapid response for medical equipment maintenance and safety certifications.</p>
+</section>
+
+<!-- LIFECYCLE -->
+<section class="sv-section sv-life" aria-labelledby="sv-life-title">
+  <div class="sv-wrap">
+    <div class="sv-head">
+      <div class="sv-reveal">
+        <p class="sv-kick">Lifecycle support</p>
+        <h2 class="sv-title" id="sv-life-title">One partner from day one to year ten.</h2>
+      </div>
+      <div class="sv-reveal sv-tl__meta" style="--sv-d:.1s">
+        <p class="sv-life__lead">Follow the path from first install to renewal. Scroll to walk it.</p>
+        <span class="sv-tl__count" id="sv-tl-count">01 / 05</span>
+      </div>
+    </div>
+
+    <div class="sv-tl" id="sv-tl">
+      <div class="sv-tl__track" aria-hidden="true"></div>
+      <div class="sv-tl__fill" aria-hidden="true"></div>
+      <div class="sv-tl__orb" aria-hidden="true"></div>
+
+      <article class="sv-tl__item">
+        <span class="sv-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V10l6-5 6 5v10M10 20v-5h4v5"/></svg></span>
+        <div class="sv-tl__card"><span class="sv-tl__num" aria-hidden="true">01</span><span class="sv-tl__tag">Day 1</span><h3 class="sv-tl__title">Install</h3><p class="sv-tl__text">Site check, fitting and handover by our own team.</p></div>
       </article>
-      <article data-t="Industrial &amp; HVAC">
-        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20h16M6 20V9l6-5 6 5v11"/><path d="M9 20v-6h6v6M4 10h16"/><circle cx="18" cy="6" r="2"/></svg></span>
-        <h3>Industrial &amp; HVAC System Support</h3>
-        <p>Comprehensive support for warehouse racks, workbenches, and complete HVAC turnkey systems. Our industrial support includes preventive maintenance, system optimization, and emergency repair services to minimize operational downtime.</p>
+      <article class="sv-tl__item">
+        <span class="sv-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2V5Z"/><path d="M8 7h6M8 11h6"/></svg></span>
+        <div class="sv-tl__card"><span class="sv-tl__num" aria-hidden="true">02</span><span class="sv-tl__tag">Week 1</span><h3 class="sv-tl__title">Train</h3><p class="sv-tl__text">Hands-on training on correct use, care and safety.</p></div>
       </article>
-      <article data-t="Technical Consultation">
-        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19.5V5.8a1.8 1.8 0 0 1 1.8-1.8h12.4A1.8 1.8 0 0 1 20 5.8v13.7"/><path d="M8 8h8M8 12h8M8 16h4M3 20h18"/></svg></span>
-        <h3>Multi-Material Technical Consultation</h3>
-        <p>Expert technical guidance for steel, metal, and wood products across all industries. Our consultation services include installation support, maintenance protocols, and performance optimization strategies tailored to your specific manufacturing requirements.</p>
+      <article class="sv-tl__item">
+        <span class="sv-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg></span>
+        <div class="sv-tl__card"><span class="sv-tl__num" aria-hidden="true">03</span><span class="sv-tl__tag">Monthly</span><h3 class="sv-tl__title">Maintain</h3><p class="sv-tl__text">Preventive visits that keep downtime close to zero.</p></div>
       </article>
-      <article data-t="Warranty &amp; Training">
-        <span class="as-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4M8 7.5h8"/></svg></span>
-        <h3>Comprehensive Warranty &amp; Training Programs</h3>
-        <p>Industry-specific warranty coverage and training programs for all our manufacturing solutions. We provide comprehensive education on proper usage, maintenance best practices, and safety protocols for healthcare, laboratory, industrial, and commercial applications.</p>
+      <article class="sv-tl__item">
+        <span class="sv-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/></svg></span>
+        <div class="sv-tl__card"><span class="sv-tl__num" aria-hidden="true">04</span><span class="sv-tl__tag">As needed</span><h3 class="sv-tl__title">Repair</h3><p class="sv-tl__text">Fast fixes and replacement parts, including emergencies.</p></div>
+      </article>
+      <article class="sv-tl__item">
+        <span class="sv-tl__node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg></span>
+        <div class="sv-tl__card"><span class="sv-tl__num" aria-hidden="true">05</span><span class="sv-tl__tag">Year 10</span><h3 class="sv-tl__title">Renew</h3><p class="sv-tl__text">Warranty claims and upgrades when the time comes.</p></div>
       </article>
     </div>
   </div>
 </section>
 
-<section class="as-mq" id="mq" aria-labelledby="amq">
-  <div class="as-mq__h as-rv"><p class="as-lb"><i>[</i> Across Every Industry <i>]</i></p><h2 id="amq"><span class="as-ln"><span>Multi-Industry Service Excellence</span></span></h2></div>
-  <ul class="as-pills">
-    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7-4.1-7-9.2A4.3 4.3 0 0 1 12 8a4.3 4.3 0 0 1 7 2.8C19 15.9 12 20 12 20Z"/><path d="M3 12h4l2-3 3.5 6 2-3H21"/></svg>Healthcare Equipment Support</li>
-    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3h6M10 3v6l-5 9a2 2 0 0 0 1.8 3h10.4a2 2 0 0 0 1.8-3l-5-9V3"/><path d="M8 15h8M10 11h4"/></svg>Laboratory Safety Compliance</li>
-    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v3m0 12v3M3 12h3m12 0h3"/><circle cx="12" cy="12" r="6"/><path d="M12 8v4l3 2"/></svg>HVAC System Maintenance</li>
-    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V8l8-5 8 5v12M8 20v-6h8v6M4 10h16"/></svg>Industrial Equipment Service</li>
-    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3.5 2M4.5 4.5 3 6m16.5-1.5L21 6"/></svg>24/7 Emergency Support</li>
-    <li class="as-pl"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM8 5v14m8-14v14M4 10h16m-16 4h16"/></svg>Multi-Material Expertise</li>
-  </ul>
-</section>
-
-<section class="as-cm" aria-labelledby="acm">
-  <div class="as-cm__h as-as">
-    <div class="as-rv"><p class="as-lb"><i>[</i> Long-Term Partnership <i>]</i></p><h2 id="acm"><span class="as-ln"><span>Chameza Group</span></span><span class="as-ln"><span>Service Commitment</span></span></h2></div>
-    <p>With 40+ years of manufacturing excellence and 500+ projects delivered across multiple industries, our after-sales support reflects the Chameza Group's commitment to long-term customer relationships.</p>
-  </div>
-  <div class="as-nums" aria-hidden="true">
-    <div><b class="as-num" data-n="40">40+</b><span>Years of excellence</span></div>
-    <div><b class="as-num" data-n="500">500+</b><span>Projects delivered</span></div>
-  </div>
-  <div class="as-cm__b">
-    <p class="as-cm__a">We don't just sell products &mdash; we provide comprehensive solutions with ongoing support that adapts to your evolving business needs.</p>
-    <div class="as-cm__c">
-      <p>Our multi-industry expertise allows us to understand the unique challenges of healthcare facilities, research laboratories, industrial operations, and commercial spaces. This specialized knowledge enables us to provide targeted support that goes beyond generic customer service.</p>
-      <div class="as-fts" aria-label="Service commitment features"><div>Industry-Specific Expertise</div><div>Proactive Maintenance Programs</div><div>Nationwide Service Network</div></div>
-      <p class="as-cl">Choose Vishal Steel Products and experience after-sales support that matches the quality of our manufacturing. Our commitment extends far beyond delivery &mdash; we're your long-term partner in success across healthcare, laboratory, industrial, and commercial applications.</p>
-    </div>
+<!-- STATS -->
+<section class="sv-stat" aria-label="Service record">
+  <div class="sv-wrap sv-stat__grid">
+    <p class="sv-stat__quote sv-reveal">Part of the Chameza Group. Support built on decades of making things that last.</p>
+    <div class="sv-stat__item sv-reveal"><b class="sv-stat__num" data-sv-count="40">40+</b><span class="sv-stat__label">Years of manufacturing</span></div>
+    <div class="sv-stat__item sv-reveal" style="--sv-d:.1s"><b class="sv-stat__num" data-sv-count="500">500+</b><span class="sv-stat__label">Projects delivered</span></div>
   </div>
 </section>
 
-<section class="as-dr" id="support-directory" aria-labelledby="ads">
-  <div class="as-dr__g">
-    <div>
-      <p class="as-lb"><i>[</i> Customer Care <i>]</i></p>
-      <h2 class="as-big" id="ads">Search Support</h2>
-      <form class="as-sf" role="search" action="#support-services" method="get" data-support-search>
-        <label for="as-q">Search Support</label>
-        <div class="as-sf__f"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg><input id="as-q" name="support" type="search" placeholder="Search support topics" autocomplete="off" aria-controls="as-list"></div>
-        <p class="as-ss" data-support-status role="status" aria-live="polite">All support services are shown.</p>
-      </form>
+<!-- REQUEST LIST -->
+<section class="sv-section sv-find" id="sv-request" aria-labelledby="sv-find-title">
+  <div class="sv-wrap">
+    <div class="sv-head">
+      <div class="sv-reveal">
+        <p class="sv-kick sv-kick--red">Request help</p>
+        <h2 class="sv-title" id="sv-find-title">What do you need today?</h2>
+      </div>
+      <p class="sv-reveal" style="--sv-d:.1s">Choose a request type and it opens a pre-filled email to our support desk. Equipment details and photos help us answer faster.</p>
     </div>
-    <div class="as-sl" id="support-services">
-      <h3>Support Services</h3>
-      <ul id="as-list">
-        <li data-support-item data-support-text="warranty claims"><a href="mailto:sales@vishalsteelproducts.com?subject=Warranty%20Claims"><span>Warranty Claims</span><span aria-hidden="true">&nearr;</span></a></li>
-        <li data-support-item data-support-text="technical support"><a href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support"><span>Technical Support</span><span aria-hidden="true">&nearr;</span></a></li>
-        <li data-support-item data-support-text="product replacement"><a href="mailto:sales@vishalsteelproducts.com?subject=Product%20Replacement"><span>Product Replacement</span><span aria-hidden="true">&nearr;</span></a></li>
-        <li data-support-item data-support-text="training resources"><a href="mailto:sales@vishalsteelproducts.com?subject=Training%20Resources"><span>Training Resources</span><span aria-hidden="true">&nearr;</span></a></li>
-        <li data-support-item data-support-text="customer feedback"><a href="mailto:sales@vishalsteelproducts.com?subject=Customer%20Feedback"><span>Customer Feedback</span><span aria-hidden="true">&nearr;</span></a></li>
-      </ul>
-    </div>
+    <form class="sv-search sv-reveal" role="search" onsubmit="return false">
+      <label for="sv-q" style="position:absolute;left:-9999px">Search support topics</label>
+      <div class="sv-search__bar">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+        <input class="sv-search__input" id="sv-q" type="search" placeholder="Try “warranty” or “training”" autocomplete="off">
+      </div>
+      <p class="sv-search__status" id="sv-search-status" role="status" aria-live="polite">Showing all 5 support services.</p>
+    </form>
+    <ul class="sv-list" id="sv-list">
+      <li class="sv-item" data-sv-item data-sv-text="warranty claims repair cover"><a class="sv-item__link" href="mailto:sales@vishalsteelproducts.com?subject=Warranty%20Claims"><span class="sv-item__no">01</span><span><strong class="sv-item__name">Warranty claims</strong><span class="sv-item__desc">Report a defect and start a claim</span></span><span class="sv-item__icon"><svg viewBox="0 0 24 24"><path d="M12 3 19 6v5c0 4.8-3 8-7 10-4-2-7-5.2-7-10V6l7-3Z"/><path d="m9 12 2 2 4-4"/></svg></span><span class="sv-item__arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li class="sv-item" data-sv-item data-sv-text="technical support help fault"><a class="sv-item__link" href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support"><span class="sv-item__no">02</span><span><strong class="sv-item__name">Technical support</strong><span class="sv-item__desc">Fix, maintenance and installation questions</span></span><span class="sv-item__icon"><svg viewBox="0 0 24 24"><path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2.5-.5-.5-2.5 2.5-2.5Z"/></svg></span><span class="sv-item__arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li class="sv-item" data-sv-item data-sv-text="product replacement spare parts"><a class="sv-item__link" href="mailto:sales@vishalsteelproducts.com?subject=Product%20Replacement"><span class="sv-item__no">03</span><span><strong class="sv-item__name">Product replacement</strong><span class="sv-item__desc">Swap a unit or order spare parts</span></span><span class="sv-item__icon"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg></span><span class="sv-item__arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li class="sv-item" data-sv-item data-sv-text="training resources guides learn"><a class="sv-item__link" href="mailto:sales@vishalsteelproducts.com?subject=Training%20Resources"><span class="sv-item__no">04</span><span><strong class="sv-item__name">Training resources</strong><span class="sv-item__desc">Usage, care and safety guidance</span></span><span class="sv-item__icon"><svg viewBox="0 0 24 24"><path d="M4 19.5V5.8A1.8 1.8 0 0 1 5.8 4h12.4A1.8 1.8 0 0 1 20 5.8v13.7"/><path d="M8 8h8M8 12h8M8 16h4M3 20h18"/></svg></span><span class="sv-item__arrow" aria-hidden="true">&rarr;</span></a></li>
+      <li class="sv-item" data-sv-item data-sv-text="customer feedback suggestion complaint"><a class="sv-item__link" href="mailto:sales@vishalsteelproducts.com?subject=Customer%20Feedback"><span class="sv-item__no">05</span><span><strong class="sv-item__name">Customer feedback</strong><span class="sv-item__desc">Tell us what to do better</span></span><span class="sv-item__icon"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4V5Z"/></svg></span><span class="sv-item__arrow" aria-hidden="true">&rarr;</span></a></li>
+    </ul>
   </div>
 </section>
 
-<section class="as-so" aria-labelledby="aso">
-  <p class="as-lb"><i>[</i> Support Across Sectors <i>]</i></p>
-  <h2 class="as-big as-rv" id="aso"><span class="as-ln"><span>Multi-Industry</span></span><span class="as-ln"><span>Support Excellence</span></span></h2>
-  <div class="as-so__g">
-    <div class="as-so__m"><div class="as-so__f"><img src="./assets/images/aftersalebg.png" alt="Multi-industry after-sales support for healthcare, laboratory, industrial, and HVAC solutions" loading="lazy" decoding="async" onerror="this.style.display='none'"></div></div>
-    <div>
-      <article class="as-it"><h3>Healthcare &amp; Laboratory Support</h3><p>Specialized support for hospital beds, medical trolleys, and laboratory fume hoods with safety compliance. Our healthcare support team ensures critical equipment meets stringent medical standards.</p><a class="as-btn" href="./hospital-essentials.html">Healthcare Solutions <span aria-hidden="true">&nearr;</span></a></article>
-      <article class="as-it"><h3>Industrial &amp; HVAC Solutions</h3><p>Comprehensive support for warehouse racks, workbenches, and complete HVAC turnkey systems. Expert maintenance and optimization services for industrial operations.</p><a class="as-btn" href="./Industry-Steel-Furniture.html">Industrial Solutions <span aria-hidden="true">&nearr;</span></a></article>
-      <article class="as-it"><h3>Multi-Material Technical Expertise</h3><p>Expert technical support for steel, metal, and wood manufacturing solutions. Comprehensive training, maintenance protocols, and performance optimization across all industries.</p><a class="as-btn" href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support">Technical Support <span aria-hidden="true">&nearr;</span></a></article>
-    </div>
+<!-- BAND + CARDS -->
+<section class="sv-band" aria-labelledby="sv-band-title">
+  <div class="sv-band__img" aria-hidden="true"><img id="sv-band-img" src="./assets/images/fabrication1.png" alt="" loading="lazy" decoding="async" onerror="this.style.display='none'"></div>
+  <div class="sv-wrap sv-band__in">
+    <p class="sv-kick sv-reveal">Support across sectors</p>
+    <h2 class="sv-title sv-reveal" id="sv-band-title">Specialists for every kind of floor.</h2>
   </div>
 </section>
+<div class="sv-wrap">
+  <div class="sv-cards">
+    <article class="sv-card sv-reveal"><h3>Healthcare &amp; laboratory</h3><p>Hospital beds, medical trolleys and laboratory fume hoods, serviced to meet safety and compliance standards.</p><a class="sv-btn" href="./hospital-essentials.html">See healthcare solutions</a></article>
+    <article class="sv-card sv-card--dark sv-reveal" style="--sv-d:.1s"><h3>Industrial &amp; HVAC</h3><p>Warehouse racks, workbenches and turnkey HVAC systems, with preventive maintenance and emergency repair.</p><a class="sv-btn" href="./Industry-Steel-Furniture.html">See industrial solutions</a></article>
+    <article class="sv-card sv-reveal" style="--sv-d:.2s"><h3>Steel, metal &amp; wood</h3><p>Technical advice on installation, maintenance routines and getting more life from multi-material products.</p><a class="sv-btn sv-btn--dark" href="mailto:sales@vishalsteelproducts.com?subject=Technical%20Support">Ask an expert</a></article>
+  </div>
+</div>
 
-<section class="as-ct as-dk" id="immediate-support" aria-labelledby="act">
-  <p class="as-lb"><i>[</i> We're Here to Help <i>]</i></p>
-  <h2 id="act"><span class="as-ln"><span>Need Immediate</span></span><span class="as-ln"><span>Support?</span></span></h2>
-  <div class="as-ct__g">
-    <div class="as-ct__m">
-      <div><span class="as-ct__lab"><i class="as-dot"></i>Customer Support Helpline</span><a class="as-ct__v" href="tel:+918387997777">+91 83879 97777</a></div>
-      <div><span class="as-ct__lab">Email Support</span><a class="as-ct__v" href="mailto:sales@vishalsteelproducts.com">sales@vishalsteelproducts.com</a></div>
-      <div><span class="as-ct__lab">WhatsApp Support</span>
-        <a class="as-wa" data-whatsapp-support aria-disabled="true" tabindex="-1" aria-label="WhatsApp Support is not configured"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11.6a8 8 0 0 1-11.8 7L4 20l1.4-4A8 8 0 1 1 20 11.6Z"/><path d="M9 8.5c.3-.5.7-.5 1-.1l1 1.4c.2.3.2.6 0 .9l-.5.6c.6 1.1 1.4 1.8 2.5 2.4l.6-.6c.2-.2.5-.3.8-.1l1.5.8c.4.2.5.6.3 1-.3.7-1 1.1-1.8 1.1-2.7-.1-6.5-3.5-6.7-6.2-.1-.5.4-1 .9-1.2Z"/></svg><span>WhatsApp Support</span><span aria-hidden="true">&nearr;</span></a>
-        <p class="as-wst" data-whatsapp-status role="status">WhatsApp support is not configured with an official project link yet.</p></div>
-    </div>
-    <div class="as-soc">
-      <h2>Follow Us</h2>
-      <ul aria-label="Social media icons">
-        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3h-3.1V8.1c0-.9.3-1.5 1.6-1.5h1.7V3.9c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3V10H7.3v3h2.8v8h3.4Z" fill="currentColor"/></svg></span></li>
-        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6.5 8.5a1.8 1.8 0 1 0 0-3.6 1.8 1.8 0 0 0 0 3.6ZM5 10h3v9H5v-9Zm5 0h2.9v1.2h.1c.4-.7 1.3-1.5 2.8-1.5 3 0 3.5 2 3.5 4.5V19h-3v-4.3c0-1 0-2.3-1.5-2.3s-1.8 1.1-1.8 2.2V19h-3v-9Z" fill="currentColor"/></svg></span></li>
-        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="3.6" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.5" cy="6.8" r="1" fill="currentColor"/></svg></span></li>
-        <li><span aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 7.2a2.5 2.5 0 0 0-1.8-1.8C17.6 5 12 5 12 5s-5.6 0-7.2.4A2.5 2.5 0 0 0 3 7.2 26 26 0 0 0 2.6 12 26 26 0 0 0 3 16.8a2.5 2.5 0 0 0 1.8 1.8C6.4 19 12 19 12 19s5.6 0 7.2-.4a2.5 2.5 0 0 0 1.8-1.8 26 26 0 0 0 .4-4.8 26 26 0 0 0-.4-4.8ZM10 15.1V8.9l5.2 3.1-5.2 3.1Z" fill="currentColor"/></svg></span></li>
-      </ul>
-      <p>Social media icons are shown from the existing site design. Profile links are not configured in the project.</p>
-    </div>
-  </div>
-</section>
 </main>
 <div id="footer-placeholder"></div>
 
 <script>
-(()=>{
-const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const WHATSAPP_SUPPORT_URL="";
-let L=null;
-/* WhatsApp: set WHATSAPP_SUPPORT_URL above to enable the button */
-(()=>{const st=document.querySelector('[data-whatsapp-status]');
-document.querySelectorAll('[data-whatsapp-support]').forEach(a=>{
-  if(!WHATSAPP_SUPPORT_URL){a.removeAttribute('href');a.setAttribute('aria-disabled','true');a.setAttribute('tabindex','-1');return}
-  a.href=WHATSAPP_SUPPORT_URL;a.target='_blank';a.rel='noopener noreferrer';a.removeAttribute('aria-disabled');a.removeAttribute('tabindex');a.removeAttribute('aria-label')});
-if(st&&WHATSAPP_SUPPORT_URL)st.hidden=true})();
-/* support search */
-(()=>{const f=document.querySelector('[data-support-search]'),i=f&&f.querySelector('input'),st=document.querySelector('[data-support-status]'),items=[...document.querySelectorAll('[data-support-item]')];
-if(!f||!i||!st)return;f.addEventListener('submit',e=>e.preventDefault());
-i.addEventListener('input',()=>{const q=i.value.trim().toLocaleLowerCase();let n=0;
-items.forEach(it=>{const ok=!q||(it.dataset.supportText||it.textContent).toLocaleLowerCase().includes(q);it.hidden=!ok;if(ok)n++});
-st.textContent=n?(q?'Matching support services are shown.':'All support services are shown.'):'No matching support services.'})})();
-document.querySelectorAll('.as-split').forEach(el=>{el.innerHTML=el.textContent.trim().split(/\s+/).map(w=>`<span class="as-w">${w}</span>`).join(' ')});
-/* marquee of industry strengths */
-if(!rm){const sec=document.querySelector('.as-mq'),ul=sec&&sec.querySelector('.as-pills');
-if(ul){const wrap=(rev)=>{const r=document.createElement('div');r.className='as-mq__r'+(rev?' rv':'');const t=document.createElement('div');t.className='as-mq__t';
-for(let k=0;k<2;k++){const c=ul.cloneNode(true);if(rev)[...c.children].reverse().forEach(x=>c.appendChild(x));if(k||rev)c.setAttribute('aria-hidden','true');t.appendChild(c)}
-r.appendChild(t);return r};
-const a=wrap(false),b=wrap(true);ul.replaceWith(a);a.after(b)}}
-function go(){
-  if(rm||!window.gsap||!window.ScrollTrigger)return;
-  const {gsap,ScrollTrigger}=window;gsap.registerPlugin(ScrollTrigger);
-  if(window.Lenis){L=new Lenis({lerp:.085,smoothWheel:true});L.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>L.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-  // hero
-  gsap.from('.as-hero h1 .as-ln>span',{yPercent:110,duration:1.2,stagger:.12,ease:'power4.out'});
-  gsap.from('.as-hero .as-lb,.as-hero__p',{opacity:0,y:20,duration:.9,stagger:.12,delay:.5});
-  gsap.from('.as-hero__bg',{scale:1.15,duration:2.2,ease:'power2.out'});
-  gsap.from('.as-tk',{y:-140,rotate:-8,opacity:0,duration:1.4,delay:.7,ease:'elastic.out(1,.6)'});
-  gsap.from('.as-tk>*',{opacity:0,y:12,duration:.7,stagger:.07,delay:1.2});
-  gsap.to('.as-hero__bg',{yPercent:-8,ease:'none',scrollTrigger:{trigger:'.as-hero',start:'top top',end:'bottom top',scrub:true}});
-  gsap.to('.as-tk',{y:-60,ease:'none',scrollTrigger:{trigger:'.as-hero',start:'top top',end:'bottom top',scrub:true}});
-  // intro
-  gsap.from('.as-arch',{clipPath:'inset(100% 0% 0% 0%)',duration:1.4,ease:'power3.inOut',scrollTrigger:{trigger:'.as-in',start:'top 70%',once:true}});
-  gsap.fromTo('.as-arch img',{yPercent:0},{yPercent:-12,ease:'none',scrollTrigger:{trigger:'.as-arch',start:'top bottom',end:'bottom top',scrub:true}});
-  gsap.fromTo('.as-split .as-w',{opacity:.12},{opacity:1,stagger:.1,ease:'none',scrollTrigger:{trigger:'.as-split',start:'top 85%',end:'bottom 50%',scrub:true}});
-  gsap.from('.as-in .as-cp,.as-in .as-lb',{opacity:0,y:24,duration:.9,stagger:.1,scrollTrigger:{trigger:'.as-in',start:'top 65%',once:true}});
-  // headings
-  gsap.utils.toArray('.as-rv').forEach(b=>{
-    gsap.from(b.querySelectorAll('.as-ln>span'),{yPercent:110,duration:1.1,stagger:.1,ease:'power4.out',scrollTrigger:{trigger:b,start:'top 88%',once:true}});
-    const lb=b.querySelector('.as-lb');if(lb)gsap.from(lb,{opacity:0,x:-20,duration:.8,scrollTrigger:{trigger:b,start:'top 90%',once:true}});
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => [...c.querySelectorAll(s)];
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+
+  /* ----- Hero carousel ----- */
+  const slides = $$('[data-sv-slide]'), dots = $$('#sv-dots .sv-dot');
+  const countEl = $('#sv-count'), tagA = $('#sv-tag-a'), tagB = $('#sv-tag-b'), heroText = $('#sv-hero-text');
+  const copy = [
+    { a: 'Installed right.', b: 'Serviced for life.', p: 'Healthcare, laboratory, industrial and HVAC equipment from Vishal Steel Products, backed by a support team for its entire working life.' },
+    { a: 'Built to last.', b: 'Supported daily.', p: 'Steel, metal and wood products engineered for demanding floors, with preventive care that keeps them running.' },
+    { a: 'Fast when it matters.', b: 'Around the clock.', p: 'Emergency response for critical equipment, from a fault report to a repaired unit with minimal downtime.' }
+  ];
+  const DUR = 6000;
+  let cur = 0, timer = null, touchX = null;
+  dots.forEach((d) => d.style.setProperty('--sv-dur', DUR + 'ms'));
+
+  const restart = () => { clearInterval(timer); if (!reduced) timer = setInterval(() => show(cur + 1), DUR); };
+  const show = (i) => {
+    cur = (i + slides.length) % slides.length;
+    slides.forEach((s, k) => { s.classList.toggle('is-on', k === cur); s.setAttribute('aria-hidden', String(k !== cur)); });
+    dots.forEach((d, k) => {
+      d.classList.toggle('is-on', k === cur);
+      d.classList.toggle('is-done', k < cur);
+      const bar = d.querySelector('.sv-dot__bar'); bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = '';
+    });
+    countEl.innerHTML = `${String(cur + 1).padStart(2, '0')} <span>/ 0${slides.length}</span>`;
+    const c = copy[cur];
+    [tagA, tagB, heroText].forEach((el) => { el.style.opacity = 0; el.style.transform = 'translateY(10px)'; });
+    setTimeout(() => {
+      tagA.textContent = c.a; tagB.textContent = c.b; heroText.textContent = c.p;
+      [tagA, tagB, heroText].forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
+    }, 320);
+    restart();
+  };
+  dots.forEach((d, i) => d.addEventListener('click', () => show(i)));
+  $('#sv-next').addEventListener('click', () => show(cur + 1));
+  $('#sv-prev').addEventListener('click', () => show(cur - 1));
+  const hero = $('#sv-hero');
+  hero.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1); });
+  hero.addEventListener('touchstart', (e) => { touchX = e.touches[0].clientX; }, { passive: true });
+  hero.addEventListener('touchend', (e) => { if (touchX === null) return; const dx = e.changedTouches[0].clientX - touchX; if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1)); touchX = null; });
+  document.addEventListener('visibilitychange', () => document.hidden ? clearInterval(timer) : restart());
+  show(0);
+
+  /* ----- Sector accordion ----- */
+  const sectors = [
+    { t: 'Healthcare', p: 'Hospital beds, medical trolleys and ward furniture kept safe, clean and ready for patients.', l: ['Rapid response for critical areas', 'Safety checks and certification support', 'Spare parts for beds and trolleys'], i: 'hospital1.png' },
+    { t: 'Laboratory', p: 'Fume hoods and lab furniture that stay compliant with the safety standards your work depends on.', l: ['Fume hood performance checks', 'Compliance and safety documentation', 'Staff training on safe use'], i: 'laboratory-installation.png' },
+    { t: 'Industrial', p: 'Warehouse racks and workbenches that keep your operation moving without surprise stops.', l: ['Preventive maintenance schedules', 'Load and layout optimisation advice', 'Emergency repair to cut downtime'], i: 'manufacturer1.png' },
+    { t: 'HVAC', p: 'Complete heating, ventilation and cooling systems serviced from commissioning onward.', l: ['Scheduled servicing and tuning', 'Performance optimisation', 'Breakdown support around the clock'], i: 'aftersale1.png' }
+  ];
+  const acc = $('#sv-acc');
+  acc.innerHTML = sectors.map((s, k) => `
+    <article class="sv-panel${k ? '' : ' is-open'}">
+      <img src="./assets/images/${s.i}" alt="" loading="lazy">
+      <button type="button" class="sv-panel__tab" role="tab" id="sv-tab-${k}" aria-selected="${!k}" aria-controls="sv-body-${k}"><i>0${k + 1}</i>${s.t}</button>
+      <div class="sv-panel__body" id="sv-body-${k}" role="tabpanel" aria-labelledby="sv-tab-${k}">
+        <p>${s.p}</p>
+        <ul>${s.l.map((x) => `<li>${x}</li>`).join('')}</ul>
+        <a class="sv-btn" href="mailto:sales@vishalsteelproducts.com?subject=${encodeURIComponent('Support: ' + s.t)}">Request support</a>
+      </div>
+    </article>`).join('');
+  const panels = $$('.sv-panel', acc);
+  const openPanel = (i, focus) => {
+    panels.forEach((p, k) => {
+      p.classList.toggle('is-open', k === i);
+      const b = $('.sv-panel__tab', p); b.setAttribute('aria-selected', String(k === i)); b.tabIndex = k === i ? 0 : -1;
+    });
+    if (focus) $('.sv-panel__tab', panels[i]).focus();
+  };
+  panels.forEach((p, i) => {
+    p.addEventListener('click', (e) => { if (!e.target.closest('a')) openPanel(i); });
+    if (fine) p.addEventListener('pointerenter', () => { if (innerWidth > 860) openPanel(i); });
+    $('.sv-panel__tab', p).addEventListener('keydown', (e) => {
+      const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+      if (d) { e.preventDefault(); openPanel((i + d + panels.length) % panels.length, true); }
+    });
   });
-  gsap.from('.as-ct h2 .as-ln>span',{yPercent:110,duration:1.2,stagger:.12,ease:'power4.out',scrollTrigger:{trigger:'.as-ct',start:'top 70%',once:true}});
-  // services: scroll advances the active service on desktop
-  const mm=gsap.matchMedia();
-  mm.add('(min-width:901px)',()=>{
-    const sv=document.querySelector('.as-sv'),items=[...sv.querySelectorAll('.as-sv__l article')],nav=sv.querySelector('.as-sv__nav'),bar=nav.querySelector('i'),n=items.length;
-    document.documentElement.classList.add('tabs');
-    const btns=items.map((a,i)=>{const b=document.createElement('button');b.type='button';b.innerHTML=`<em>0${i+1}</em><span>${a.dataset.t}</span>`;nav.appendChild(b);return b});
-    let cur=-1;const set=i=>{if(i===cur)return;cur=i;items.forEach((a,k)=>a.classList.toggle('on',k===i));btns.forEach((b,k)=>b.classList.toggle('on',k===i));bar.style.transform=`translateY(${i*100}%)`};
-    set(0);
-    const st=ScrollTrigger.create({trigger:sv,start:'top top',end:'+=300%',pin:true,anticipatePin:1,onUpdate:s=>set(Math.min(n-1,Math.floor(s.progress*n)))});
-    btns.forEach((b,i)=>b.addEventListener('click',()=>{const y=st.start+(i+.5)/n*(st.end-st.start);L?L.scrollTo(y):scrollTo({top:y,behavior:'smooth'})}));
-    return()=>{document.documentElement.classList.remove('tabs');btns.forEach(b=>b.remove())};
+  openPanel(0);
+
+  /* ----- Lifecycle timeline: orb and steps follow the scroll ----- */
+  const tl = $('#sv-tl'), tlItems = $$('.sv-tl__item'), tlCount = $('#sv-tl-count');
+  const updateTl = () => {
+    if (!tl) return;
+    const r = tl.getBoundingClientRect();
+    const p = reduced ? 1 : clamp((innerHeight * .7 - r.top) / (r.height + innerHeight * .1));
+    tl.style.setProperty('--sv-p', p.toFixed(3));
+    let last = 1;
+    tlItems.forEach((it, i) => {
+      const on = reduced || p >= i / tlItems.length + .05;
+      it.classList.toggle('is-on', on);
+      if (on) last = i + 1;
+    });
+    tlCount.textContent = `${String(last).padStart(2, '0')} / 0${tlItems.length}`;
+  };
+
+  /* ----- Search filter ----- */
+  const q = $('#sv-q'), status = $('#sv-search-status'), items = $$('[data-sv-item]');
+  q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase(); let n = 0;
+    items.forEach((it) => {
+      const ok = !v || (it.dataset.svText + ' ' + it.textContent).toLowerCase().includes(v);
+      it.hidden = !ok; if (ok) n++;
+    });
+    status.textContent = n ? `Showing ${n} of ${items.length} support services.` : 'No match. Try a different word, or call us on +91 83879 97777.';
   });
-  // counters
-  gsap.utils.toArray('.as-num').forEach(el=>{const o={v:0},n=+el.dataset.n;
-    ScrollTrigger.create({trigger:el,start:'top 85%',once:true,onEnter:()=>gsap.to(o,{v:n,duration:2.2,ease:'power2.out',onUpdate:()=>{el.textContent=Math.round(o.v)+'+'}})});el.textContent='0+'});
-  gsap.from('.as-fts div',{opacity:0,y:30,duration:.8,stagger:.12,scrollTrigger:{trigger:'.as-fts',start:'top 88%',once:true}});
-  gsap.from('.as-cm__a,.as-cm__c>p',{opacity:0,y:30,duration:.9,stagger:.12,scrollTrigger:{trigger:'.as-cm__b',start:'top 82%',once:true}});
-  // directory + solutions
-  gsap.from('.as-sl li',{x:30,opacity:0,duration:.7,stagger:.09,scrollTrigger:{trigger:'.as-sl',start:'top 82%',once:true}});
-  gsap.from('.as-so__f',{clipPath:'inset(0% 100% 0% 0%)',duration:1.3,ease:'power3.inOut',scrollTrigger:{trigger:'.as-so__g',start:'top 75%',once:true}});
-  gsap.from('.as-so__f img',{scale:1.3,duration:1.6,ease:'power2.out',scrollTrigger:{trigger:'.as-so__g',start:'top 75%',once:true}});
-  gsap.utils.toArray('.as-it').forEach(e=>gsap.from(e,{opacity:0,y:36,duration:.9,scrollTrigger:{trigger:e,start:'top 86%',once:true}}));
-  gsap.from('.as-ct__m>div,.as-soc',{opacity:0,y:28,duration:.8,stagger:.12,scrollTrigger:{trigger:'.as-ct__g',start:'top 88%',once:true}});
-  addEventListener('load',()=>ScrollTrigger.refresh(),{once:true});
-}
-document.readyState==='loading'?document.addEventListener('DOMContentLoaded',go,{once:true}):go();
+
+  /* ----- Reveals and counters ----- */
+  const reveals = $$('.sv-reveal');
+  const counters = $$('[data-sv-count]');
+  const runCount = (el) => {
+    const n = +el.dataset.svCount, t0 = performance.now();
+    const tick = (t) => { const p = clamp((t - t0) / 1800); el.textContent = Math.round(n * (1 - Math.pow(1 - p, 3))) + '+'; if (p < 1) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  if (reduced || !('IntersectionObserver' in window)) {
+    reveals.forEach((el) => el.classList.add('is-in'));
+    counters.forEach((el) => el.textContent = el.dataset.svCount + '+');
+  } else {
+    const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      e.target.classList.add('is-in'); io.unobserve(e.target);
+      if (e.target.matches('[data-sv-count]')) runCount(e.target);
+    }), { threshold: .18 });
+    reveals.forEach((el) => io.observe(el));
+    counters.forEach((el) => io.observe(el));
+  }
+
+  /* ----- Scroll: progress, band parallax, rail ----- */
+  const progress = $('#sv-progress'), bandImg = $('#sv-band-img'), band = $('.sv-band');
+  let ticking = false;
+  const onFrame = () => {
+    ticking = false;
+    const max = document.documentElement.scrollHeight - innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+    updateTl();
+    if (!reduced && bandImg && band) {
+      const r = band.getBoundingClientRect();
+      bandImg.style.translate = `0 ${(((r.top + r.height / 2 - innerHeight / 2) / innerHeight) * -14).toFixed(1)}%`;
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onFrame); } }, { passive: true });
+  addEventListener('resize', onFrame);
+  onFrame();
+
+  /* ----- Card tilt and magnetic buttons (mouse only) ----- */
+  if (fine && !reduced) {
+    $$('.sv-card').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--sv-ry', ((e.clientX - r.left) / r.width - .5) * 8 + 'deg');
+        el.style.setProperty('--sv-rx', (.5 - (e.clientY - r.top) / r.height) * 6 + 'deg');
+      });
+      el.addEventListener('pointerleave', () => { el.style.setProperty('--sv-rx', '0deg'); el.style.setProperty('--sv-ry', '0deg'); });
+    });
+    $$('.sv-btn').forEach((b) => {
+      b.addEventListener('pointermove', (e) => {
+        const r = b.getBoundingClientRect();
+        b.style.translate = `${((e.clientX - r.left) / r.width - .5) * 12}px ${((e.clientY - r.top) / r.height - .5) * 8}px`;
+      });
+      b.addEventListener('pointerleave', () => { b.style.translate = ''; });
+    });
+  }
 })();
 </script>
 </body>

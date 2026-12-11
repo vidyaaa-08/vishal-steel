@@ -3,16 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Explore V STEEL's precision-engineered industrial, laboratory, electronics and modular workbench solutions.">
+<meta name="description" content="Explore V STEEL industrial, laboratory, electronics and modular workbenches engineered for durable, efficient workspaces.">
 <meta name="theme-color" content="#0F1115">
-<title>Steel Workbenches | V STEEL</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>Industrial &amp; Laboratory Workbenches | V STEEL</title>
+<link rel="canonical" href="https://www.vsteelproducts.com/workbench.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="V STEEL">
+<meta property="og:title" content="Industrial &amp; Laboratory Workbenches | V STEEL">
+<meta property="og:description" content="Explore V STEEL industrial, laboratory, electronics and modular workbenches engineered for durable, efficient workspaces.">
+<meta property="og:url" content="https://www.vsteelproducts.com/workbench.html">
+<meta property="og:image" content="https://www.vsteelproducts.com/assets/images/Workbenche.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Industrial &amp; Laboratory Workbenches | V STEEL">
+<meta name="twitter:description" content="Explore V STEEL industrial, laboratory, electronics and modular workbenches engineered for durable, efficient workspaces.">
+<meta name="twitter:image" content="https://www.vsteelproducts.com/assets/images/Workbenche.png">
 <link rel="preload" as="image" href="assets/images/workbanner1.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="./style.css">
 <style>
-/* Workbench page — every class starts with bx- so style.css does not collide */
+/* Workbench page: every class starts with bx- so style.css does not collide */
 .bx{--n:#0F1115;--r:#B51220;--s:#F4F5F7;--m:#646A73;--l:#E5E7EB;--g:clamp(18px,4vw,56px);--e:cubic-bezier(.2,.7,.2,1);font-family:'Manrope',Arial,sans-serif;color:var(--n);background:#fff;overflow-x:clip}
 .bx *{box-sizing:border-box}
 .bx :is(h1,h2,h3,p,figure){margin:0;padding:0}
@@ -28,29 +40,62 @@
 .bx .bx-h{font-size:clamp(2.3rem,5vw,4.6rem)}
 .bx .bx-head{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:20px;margin-bottom:clamp(32px,4vw,56px)}
 .bx .bx-head p{max-width:26em;color:var(--m)}
-.bx .bx-btn{display:inline-flex;align-items:center;gap:14px;padding:8px 8px 8px 24px;border:0;border-radius:99px!important;background:var(--r);color:#fff;font-weight:700;font-size:15px;letter-spacing:0!important;cursor:pointer;transition:background .3s,color .3s}
-.bx .bx-btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:var(--n);font-style:normal;transition:rotate .45s var(--e)}
-.bx .bx-btn:hover{background:var(--n);color:#fff}.bx .bx-btn:hover i{rotate:45deg}
+.bx :is(.bx-fig,.bx-card,.bx-more a,.bx-stage,.bx-ctl,.bx-cta,.bx-chip){border-radius:8px}
+
+/* scroll progress bar */
+.bx .bx-prog{position:fixed;left:0;top:0;right:0;height:3px;z-index:99;background:var(--r);transform:scaleX(0);transform-origin:left;pointer-events:none}
+
+/* buttons (magnetic) */
+.bx .bx-btn{display:inline-flex;align-items:center;justify-content:space-between;gap:14px;min-height:56px;padding:8px 8px 8px 22px;border:0;border-radius:6px;background:var(--r);color:#fff;font-weight:700;font-size:15px;letter-spacing:0!important;cursor:pointer;transition:background .3s,color .3s,translate .35s var(--e)}
+.bx .bx-btn i{display:grid;place-items:center;width:40px;height:40px;border-radius:4px;background:#fff;color:var(--n);font-style:normal;transition:rotate .45s var(--e)}
+.bx .bx-btn:hover{background:var(--n);box-shadow:inset 0 0 0 1.5px #fff}.bx .bx-btn:hover i{rotate:45deg}
 .bx .bx-btn.lt{background:#fff;color:var(--n)}.bx .bx-btn.lt i{background:var(--r);color:#fff}.bx .bx-btn.lt:hover{background:var(--r);color:#fff}
+body .bx a.bx-btn{background:var(--r)!important;color:#fff!important;border:0!important;border-radius:6px!important}
+body .bx a.bx-btn.lt{background:#fff!important;color:var(--n)!important}
+body .bx a.bx-btn:hover{background:var(--n)!important;color:#fff!important}
+body .bx a.bx-btn.lt:hover{background:var(--r)!important;color:#fff!important}
+body .bx a#wa{background:#1faa59!important;color:#fff!important}
+body .bx a#wa i{background:#fff;color:#1faa59}
+
+/* reveal + word-mask headings */
 .js .bx [data-r]{opacity:0;translate:0 40px;transition:opacity .9s,translate 1s var(--e)}
 .js .bx [data-r].in{opacity:1;translate:0 0}
+.bx .bx-wm{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .04em .1em;margin-bottom:-.1em}
+.bx .bx-wm>span{display:inline-block;translate:0 115%;rotate:6deg;transform-origin:0 100%;transition:translate 1.1s var(--e) calc(var(--d)*80ms),rotate 1.1s var(--e) calc(var(--d)*80ms)}
+.bx .in .bx-wm>span,.bx .bx-wm.in>span,.bx [data-sp].in .bx-wm>span{translate:0 0;rotate:0deg}
 
-/* hero: photo opens in vertical slats */
-.bx .bx-hero{position:relative;height:calc(100svh - var(--hh,0px));min-height:560px;overflow:hidden;background:var(--n);color:#fff}
-.bx .bx-slats{position:absolute;inset:0;display:grid;grid-template-columns:repeat(6,1fr)}
+/* hero */
+.bx .bx-hero{position:relative;height:calc(100svh - var(--hh,0px));min-height:560px;overflow:hidden;background:var(--n);color:#fff;--mx:70%;--my:40%;--sy:0}
+.bx .bx-slats{position:absolute;inset:-4% 0;display:grid;grid-template-columns:repeat(6,1fr);translate:0 calc(var(--sy)*90px);scale:calc(1 + var(--sy)*.08)}
 .bx .bx-slats span{position:relative;overflow:hidden;animation:bxslat 1.3s var(--e) calc(var(--i)*110ms) both}
 .bx .bx-slats img{position:absolute;top:0;left:calc(var(--i)*-100%);width:600%;max-width:none}
 @keyframes bxslat{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 -1px 0 0)}}
-.bx .bx-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,11,14,.86),rgba(10,11,14,.25) 70%),linear-gradient(transparent 55%,rgba(10,11,14,.8))}
-.bx .bx-htx{position:absolute;z-index:2;left:0;right:0;bottom:clamp(36px,9vh,90px);animation:bxup 1s .7s var(--e) both}
+.bx .bx-hero::after{content:"";position:absolute;inset:0;background:radial-gradient(420px at var(--mx) var(--my),rgba(229,48,63,.28),transparent 70%),linear-gradient(90deg,rgba(10,11,14,.86),rgba(10,11,14,.25) 70%),linear-gradient(transparent 55%,rgba(10,11,14,.8))}
+.bx .bx-htx{position:absolute;z-index:2;left:0;right:0;bottom:clamp(36px,9vh,90px)}
 .bx .bx-hero h1{font-size:clamp(3rem,9vw,8.6rem);line-height:.98}
-.bx .bx-hero p{max-width:30em;margin:18px 0 28px;color:#d7dae0;font-size:1.12rem}
+.bx .bx-hero p{max-width:30em;margin:18px 0 28px;color:#d7dae0;font-size:1.12rem;animation:bxup 1s .9s var(--e) both}
 .bx .bx-acts{display:flex;flex-wrap:wrap;gap:12px}
+.bx .bx-hero .bx-acts{animation:bxup 1s 1.05s var(--e) both}
 @keyframes bxup{from{opacity:0;translate:0 40px}}
+.bx .bx-badge{position:absolute;z-index:2;right:var(--g);top:clamp(24px,8vh,80px);width:clamp(96px,11vw,150px);color:#fff;animation:bxup 1s 1.2s var(--e) both}
+.bx .bx-badge text{fill:currentColor;font:700 9.4px 'Manrope',Arial,sans-serif;letter-spacing:.5px}
+.bx .bx-badge g{transform-origin:60px 60px;animation:bxspin 16s linear infinite}
+@keyframes bxspin{to{rotate:360deg}}
+.bx .bx-cue{position:absolute;z-index:2;right:var(--g);bottom:clamp(36px,9vh,90px);display:flex;flex-direction:column;align-items:center;gap:10px;font-size:12px;font-weight:800;letter-spacing:.2em!important;writing-mode:vertical-rl}
+.bx .bx-cue::after{content:"";width:2px;height:64px;background:linear-gradient(#fff 50%,rgba(255,255,255,.2) 50%) 0 0/2px 200%;animation:bxcue 1.6s linear infinite}
+@keyframes bxcue{to{background-position:0 -100%}}
+
+/* marquee (speeds up while you scroll) */
+.bx .bx-mq{overflow:hidden;padding:clamp(18px,3vw,34px) 0;background:var(--r);color:#fff;white-space:nowrap}
+.bx .bx-mq div{display:inline-flex;animation:bxmq 30s linear infinite}
+.bx .bx-mq span{font-size:clamp(1.6rem,4vw,3.4rem);font-weight:800;letter-spacing:-.03em!important;padding-right:.5em}
+.bx .bx-mq span:nth-child(even){color:transparent;-webkit-text-stroke:1.5px #fff}
+@keyframes bxmq{to{translate:-50% 0}}
 
 /* figures */
 .bx .bx-figs{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
-.bx .bx-fig{padding:32px 28px;border-radius:28px;background:var(--s)}
+.bx .bx-fig{padding:32px 28px;background:var(--s);transition:translate .5s var(--e),box-shadow .5s}
+.bx .bx-fig:hover{translate:0 -8px;box-shadow:0 26px 40px -28px rgba(0,0,0,.5)}
 .bx .bx-fig strong{display:block;font-size:clamp(2.2rem,4vw,3.8rem);font-weight:800;letter-spacing:-.05em;line-height:1.1}
 .bx .bx-fig p{margin-top:12px;color:var(--m);font-size:14.5px}
 .bx .bx-fig:first-child{background:var(--r);color:#fff}.bx .bx-fig:first-child p{color:#ffdadd}
@@ -59,57 +104,85 @@
 .bx .bx-dark{background:var(--n);color:#fff}
 .bx .bx-dark .bx-head p{color:#a3a9b3}
 .bx .bx-cfg{display:grid;grid-template-columns:8fr 4fr;gap:18px}
-.bx .bx-stage{position:relative;border-radius:32px;background:radial-gradient(ellipse at 50% 30%,#fff,#dde0e6);overflow:hidden;display:flex;align-items:center}
+.bx .bx-stage{position:relative;background:radial-gradient(ellipse at 50% 30%,#fff,#dde0e6);overflow:hidden;display:flex;align-items:center}
 .bx .bx-stage svg{display:block;width:100%;height:auto}
-.bx .bx-chip{position:absolute;left:22px;top:20px;padding:10px 18px;border-radius:99px;background:var(--n);color:#fff;font-weight:800}
+.bx .bx-chip{position:absolute;left:22px;top:20px;padding:10px 18px;background:var(--n);color:#fff;font-weight:800}
 .bx .bx-part{transition:opacity .45s,translate .6s var(--e)}
 .bx .bx-part.off{opacity:0;translate:0 -34px}
-.bx .bx-ctl{display:flex;flex-direction:column;gap:22px;padding:28px;border-radius:32px;background:#1A1D23}
+.bx .bx-ctl{display:flex;flex-direction:column;gap:22px;padding:28px;background:#1A1D23}
 .bx .bx-ctl b{display:block;margin-bottom:10px;font-size:14px;color:#a3a9b3}
 .bx .bx-ctl input{width:100%;accent-color:#e5303f;cursor:pointer}
 .bx .bx-opts{display:flex;flex-wrap:wrap;gap:8px}
-.bx .bx-opts button{padding:9px 15px;border:1.5px solid #3a3f49;border-radius:99px!important;background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:.25s}
+.bx .bx-opts button{padding:9px 15px;border:1.5px solid #3a3f49;border-radius:99px;background:transparent;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:.25s}
 .bx .bx-opts button[aria-pressed="true"]{background:#fff;border-color:#fff;color:var(--n)}
 .bx .bx-opts .bx-sw{width:38px;height:38px;padding:0;border:3px solid #1A1D23;box-shadow:0 0 0 1.5px #3a3f49;background:var(--c)}
 .bx .bx-opts .bx-sw[aria-pressed="true"]{background:var(--c);border-color:#1A1D23;box-shadow:0 0 0 2.5px #fff}
 .bx .bx-copy{border:0;background:none;color:#a3a9b3;text-decoration:underline;cursor:pointer;font-size:14px}
+.bx .bx-view{position:absolute;right:20px;top:20px;padding:10px 16px;border:1.5px solid var(--n);border-radius:6px;background:#fff;color:var(--n);font-weight:800;font-size:13px;cursor:pointer}
+.bx #dims{opacity:0;transition:opacity .4s}
+.bx #dims path{stroke:#fff;stroke-width:2}
+.bx #dims text{fill:#fff;font:800 20px 'Manrope',Arial,sans-serif}
+.bx .bx-stage.bp{background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/28px 28px,#10428a}
+.bx .bx-stage.bp svg :is(rect,circle,ellipse,path){fill:rgba(255,255,255,.04)!important;stroke:#dcebff;stroke-width:1.6}
+.bx .bx-stage.bp #dims{opacity:1}
 
 /* assembly film */
-.bx .bx-film{height:400vh;background:#08090b;color:#fff}
-.bx .bx-pin{position:sticky;top:var(--hh,0px);height:calc(100svh - var(--hh,0px));min-height:460px;overflow:hidden}
-.bx .bx-pin video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;clip-path:inset(var(--cy,16%) var(--cx,22%) round var(--cr,32px))}
-.bx .bx-ftop{position:absolute;z-index:2;left:0;right:0;top:clamp(18px,4vh,44px);pointer-events:none}
-.bx .bx-ftop h2{font-size:clamp(1.8rem,4vw,3.6rem);text-shadow:0 2px 20px rgba(0,0,0,.7)}
-.bx .bx-dial{position:absolute;z-index:2;right:var(--g);bottom:clamp(18px,4vh,40px);width:104px;height:104px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e5303f calc(var(--p,0)*1%),rgba(255,255,255,.18) 0)}
-.bx .bx-dial::before{content:"";position:absolute;inset:7px;border-radius:50%;background:#08090b}
-.bx .bx-dial span{position:relative;font-weight:800;font-size:1.3rem}
-.bx .bx-msg{position:absolute;z-index:3;left:0;right:0;top:50%;text-align:center}
+.bx .bx-film{height:520vh;background:#08090b;color:#fff}
+.bx .bx-pin{position:sticky;top:var(--hh,0px);height:calc(100svh - var(--hh,0px));min-height:540px;overflow:hidden;display:grid;grid-template-columns:minmax(260px,4fr) 8fr;gap:clamp(16px,3vw,48px);align-items:center;padding:clamp(86px,14vh,130px) var(--g) clamp(28px,5vh,52px);background:radial-gradient(900px 520px at 78% 50%,rgba(181,18,32,.24),transparent 70%),#08090b}
+.bx .bx-pin::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/44px 44px;mask-image:radial-gradient(ellipse at 60% 50%,#000,transparent 75%)}
+.bx .bx-big{position:absolute;left:0;bottom:-3vw;font-size:24vw;font-weight:800;letter-spacing:-.06em!important;line-height:1;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.08);will-change:translate;pointer-events:none}
+.bx .bx-ftop{position:absolute;z-index:3;left:var(--g);right:var(--g);top:clamp(20px,4vh,44px);display:flex;justify-content:space-between;align-items:end;gap:20px;pointer-events:none}
+.bx .bx-ftop h2{font-size:clamp(1.8rem,3.6vw,3.2rem)}
+.bx .bx-ftop em{font-style:normal;color:#e5303f}
+.bx .bx-ftop small{font-weight:700;font-size:13px;color:#a3a9b3;letter-spacing:.12em!important;text-transform:uppercase}
+.bx .bx-chap{position:relative;z-index:2;list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.bx .bx-chap button{display:block;width:100%;text-align:left;padding:14px 0 14px 22px;border:0;border-left:3px solid rgba(255,255,255,.14);background:none;color:#fff;cursor:pointer;opacity:.38;transition:opacity .4s,border-color .4s,padding .4s var(--e)}
+.bx .bx-chap button:hover{opacity:.7}
+.bx .bx-chap .no{display:block;font-weight:800;font-size:13px;letter-spacing:.14em!important;color:#e5303f}
+.bx .bx-chap h3{margin:4px 0 0;font-size:clamp(1.3rem,2.2vw,2rem);letter-spacing:-.03em!important}
+.bx .bx-chap p{max-height:0;overflow:hidden;margin:0;color:#c6cad2;font-size:15px;transition:max-height .6s var(--e),margin .4s}
+.bx .bx-chap .on button{opacity:1;border-color:#e5303f;padding-left:28px}
+.bx .bx-chap .on p{max-height:7em;margin-top:8px}
+.bx .bx-vstage{position:relative;z-index:1;width:100%;aspect-ratio:16/9;max-height:100%;margin-left:auto;border-radius:8px;overflow:hidden;background:#000;clip-path:inset(var(--cy,0%) var(--cx,0%) round 8px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 40px 90px -30px rgba(0,0,0,.9),0 0 120px -30px rgba(229,48,63,.35)}
+.bx .bx-vstage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bx .bx-scan{position:absolute;top:0;bottom:0;left:calc(var(--p,0)*1%);width:2px;background:#e5303f;box-shadow:0 0 26px 5px rgba(229,48,63,.75);pointer-events:none}
+.bx .bx-scan::after{content:"";position:absolute;top:0;bottom:0;right:2px;width:90px;background:linear-gradient(90deg,transparent,rgba(229,48,63,.16))}
+.bx .bx-co{position:absolute;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 10px;border-radius:99px;background:rgba(8,9,11,.78);backdrop-filter:blur(6px);font-weight:800;font-size:13px;opacity:0;translate:0 12px;transition:opacity .5s,translate .6s var(--e);pointer-events:none}
+.bx .bx-co::before{content:"";width:10px;height:10px;border-radius:50%;background:#e5303f;box-shadow:0 0 0 5px rgba(229,48,63,.3)}
+.bx .bx-co.on{opacity:1;translate:0 0}
+.bx .bx-rail{position:absolute;z-index:3;left:var(--g);right:calc(var(--g) + 120px);bottom:clamp(22px,4.5vh,46px);height:3px;background:rgba(255,255,255,.16)}
+.bx .bx-rail i{display:block;height:100%;background:#e5303f;transform-origin:left;transform:scaleX(var(--p01,0))}
+.bx .bx-dial{position:absolute;z-index:3;right:var(--g);bottom:clamp(14px,3vh,34px);width:92px;height:92px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#e5303f calc(var(--p,0)*1%),rgba(255,255,255,.18) 0)}
+.bx .bx-dial::before{content:"";position:absolute;inset:6px;border-radius:50%;background:#08090b}
+.bx .bx-dial span{position:relative;font-weight:800;font-size:1.15rem}
+.bx .bx-msg{position:absolute;z-index:4;left:0;right:0;top:50%;text-align:center}
 
-/* six ranges: cards stack on top of each other */
+/* six ranges: stacked cards with parallax photos */
 .bx .bx-stack{display:grid;gap:40px}
-.bx .bx-card{position:sticky;top:calc(var(--hh,0px) + 24px + var(--i)*14px);display:grid;grid-template-columns:5fr 7fr;height:min(520px,calc(100svh - var(--hh,0px) - 120px));min-height:400px;overflow:hidden;border-radius:36px;background:var(--s);box-shadow:0 -18px 40px -26px rgba(0,0,0,.4);transform-origin:50% 0}
+.bx .bx-card{position:sticky;top:calc(var(--hh,0px) + 24px + var(--i)*14px);display:grid;grid-template-columns:5fr 7fr;height:min(520px,calc(100svh - var(--hh,0px) - 120px));min-height:400px;overflow:hidden;border-radius:12px;background:var(--s);box-shadow:0 -18px 40px -26px rgba(0,0,0,.4);transform-origin:50% 0}
 .bx .bx-card:nth-child(3n+2){background:var(--n);color:#fff}
 .bx .bx-card:nth-child(3n){background:var(--r);color:#fff}
 .bx .bx-ctx{display:flex;flex-direction:column;justify-content:space-between;gap:16px;padding:clamp(24px,3.4vw,48px)}
 .bx .bx-ctx h3{font-size:clamp(2rem,3.8vw,3.4rem)}
 .bx .bx-no{font-weight:800;opacity:.6}
 .bx .bx-tags{display:flex;flex-wrap:wrap;gap:8px}
-.bx .bx-tags span{padding:8px 14px;border:1.5px solid currentColor;border-radius:99px;font-size:13.5px;font-weight:700}
-.bx .bx-card figure{position:relative}.bx .bx-card figure img{position:absolute;inset:0}
+.bx .bx-tags span{padding:8px 14px;border:1.5px solid currentColor;border-radius:99px;font-size:13.5px;font-weight:700;transition:background .3s,color .3s}
+.bx .bx-tags span:hover{background:#fff;color:var(--n)}
+.bx .bx-card figure{position:relative}
+.bx .bx-card figure img{position:absolute;inset:-9% 0;height:118%;transition:scale .9s var(--e)}
+.bx .bx-card:hover figure img{scale:1.06}
 
-/* process: square photos that come alive as the red line reaches them */
+/* process */
 .bx .bx-steps{display:grid;grid-template-columns:repeat(5,1fr);gap:18px;align-items:start}
 .bx .bx-line{height:4px;margin-bottom:30px;background:var(--l)}
 .bx .bx-line i{display:block;height:100%;background:var(--r);transform:scaleX(0);transform-origin:left}
-.bx .bx-step{position:relative;padding:12px 12px 24px;background:#fff;border:1px solid var(--l);transition:opacity .9s,translate .6s var(--e),box-shadow .4s,background .4s,color .4s}
+.bx .bx-step{position:relative;padding:12px 12px 24px;background:#fff;border:1px solid var(--l);transition:translate .6s var(--e),box-shadow .4s,background .4s,color .4s}
 .bx .bx-step:nth-child(even){margin-top:56px}
-.bx .bx-step figure{position:relative;aspect-ratio:1;border-radius:0;margin-bottom:20px;background:#fff}
+.bx .bx-step figure{position:relative;aspect-ratio:1;margin-bottom:20px;background:#fff}
 .bx .bx-step img{filter:grayscale(1);transition:filter .7s,scale .8s var(--e)}
 .bx .bx-step.fit img{object-fit:contain}
 .bx .bx-step.lit img{filter:none}
-.bx .bx-step figure::after{content:"";position:absolute;inset:0;background:var(--r);transform-origin:top;transition:transform .9s cubic-bezier(.7,0,.2,1)}
-.js .bx .bx-step:not(.lit) figure::after{transform:scaleY(1)}
-.bx .bx-step figure::after,.bx .bx-step.lit figure::after{transform:scaleY(0)}
+.bx .bx-step figure::after{content:"";position:absolute;inset:0;background:var(--r);transform:scaleY(0);transform-origin:top;transition:transform .9s cubic-bezier(.7,0,.2,1)}
 .js .bx .bx-step:not(.lit) figure::after{transform:scaleY(1)}
 .bx .bx-step b{position:absolute;left:0;top:0;z-index:2;display:grid;place-items:center;width:58px;height:58px;background:var(--n);color:#fff;font-size:1.4rem;transition:background .4s}
 .bx .bx-step.lit b{background:var(--r)}
@@ -119,26 +192,34 @@
 .bx .bx-step:hover p{color:#c6cad2}
 .bx .bx-step:hover img{scale:1.08}
 
-/* more products: strips that widen */
+/* more products */
 .bx .bx-more{display:flex;gap:12px;height:440px}
-.bx .bx-more a{position:relative;flex:1;min-width:0;overflow:hidden;border-radius:26px;color:#fff;background:#2a2d33;transition:flex-grow .7s var(--e)}
+.bx .bx-more a{position:relative;flex:1;min-width:0;overflow:hidden;color:#fff;background:#2a2d33;transition:flex-grow .7s var(--e)}
 .bx .bx-more a:hover,.bx .bx-more a:focus-visible{flex-grow:2.6}
-.bx .bx-more img{position:absolute;inset:0}
+.bx .bx-more img{position:absolute;inset:0;transition:scale 1s var(--e)}
+.bx .bx-more a:hover img{scale:1.08}
 .bx .bx-more a::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,rgba(10,11,14,.9))}
 .bx .bx-more span{position:absolute;z-index:2;left:20px;right:20px;bottom:20px;font-weight:800;font-size:1.2rem;line-height:1.25}
 
 /* contact */
-.bx .bx-cta{--x:50%;--y:100%;margin:0 14px 14px;padding:clamp(80px,12vw,160px) 20px;border-radius:40px;text-align:center;color:#fff;background:radial-gradient(560px at var(--x) var(--y),rgba(181,18,32,.9),transparent 75%),var(--n)}
+.bx .bx-cta{--x:50%;--y:100%;margin:0 14px 14px;padding:clamp(80px,12vw,160px) 20px;border-radius:12px;text-align:center;color:#fff;background:radial-gradient(560px at var(--x) var(--y),rgba(181,18,32,.9),transparent 75%),var(--n)}
 .bx .bx-cta h2{max-width:11em;margin:0 auto;font-size:clamp(2.7rem,7.4vw,6.8rem)}
 .bx .bx-cta p{max-width:30em;margin:22px auto 34px;color:#c6cad2}
 .bx .bx-cta .bx-acts{justify-content:center}
 
 @media(max-width:1000px){
  .bx .bx-cfg{grid-template-columns:minmax(0,1fr)}
- .bx .bx-figs{grid-template-columns:1fr 1fr}
- .bx .bx-steps{grid-template-columns:1fr 1fr}
+ .bx .bx-figs,.bx .bx-steps{grid-template-columns:1fr 1fr}
  .bx .bx-line{display:none}
+ .bx .bx-step:nth-child(even){margin-top:32px}
  .bx .bx-more{flex-direction:column;height:auto}.bx .bx-more a{flex:none;height:170px}
+}
+@media(max-width:900px){
+ .bx .bx-pin{grid-template-columns:1fr;align-content:center;gap:18px;padding-top:clamp(90px,14vh,120px)}
+ .bx .bx-chap li:not(.on){display:none}
+ .bx .bx-vstage{order:-1}
+ .bx .bx-ftop small,.bx .bx-dial,.bx .bx-badge,.bx .bx-cue{display:none}
+ .bx .bx-rail{right:var(--g)}
 }
 @media(max-width:700px){
  .bx .bx-card{position:relative;top:0;grid-template-columns:1fr;height:auto}
@@ -147,50 +228,39 @@
  .bx .bx-chip{left:12px;top:12px;padding:7px 12px;font-size:13px}
  .bx .bx-stage{min-height:280px}
 }
-@media(prefers-reduced-motion:reduce){.bx *{animation:none!important;transition:none!important}.bx .bx-film{height:auto}.bx .bx-pin{position:relative;top:0}.bx .bx-pin video{clip-path:none}.bx .bx-card{position:relative;top:0}}
-
-/* keep our buttons even when style.css styles links */
-body .bx a.bx-btn{border-radius:6px!important;background:var(--r)!important;color:#fff!important;border:0!important;justify-content:space-between;padding:8px 8px 8px 22px!important;min-height:56px;letter-spacing:0!important}
-body .bx a.bx-btn.lt{background:#fff!important;color:var(--n)!important}
-body .bx a.bx-btn:hover{background:var(--n)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px #fff}
-body .bx a.bx-btn.lt:hover{background:var(--r)!important}
-body .bx a.bx-btn i{border-radius:4px}
-body .bx a#wa{background:#1faa59!important;color:#fff!important}
-body .bx a#wa i{background:#fff;color:#1faa59}
-.bx :is(.bx-fig,.bx-card,.bx-more a,.bx-stage,.bx-ctl,.bx-cta,.bx-chip){border-radius:8px}
-.bx .bx-pin video{--cr:0px}
-.bx .bx-view{position:absolute;right:20px;top:20px;padding:10px 16px;border:1.5px solid var(--n);border-radius:6px!important;background:#fff;color:var(--n);font-weight:800;font-size:13px;cursor:pointer}
-.bx #dims{opacity:0;transition:opacity .4s}
-.bx #dims path{stroke:#fff;stroke-width:2}
-.bx #dims text{fill:#fff;font:800 20px 'Manrope',Arial,sans-serif}
-.bx .bx-stage.bp{background:linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/28px 28px,#10428a}
-.bx .bx-stage.bp svg :is(rect,circle,ellipse,path){fill:rgba(255,255,255,.04)!important;stroke:#dcebff;stroke-width:1.6}
-.bx .bx-stage.bp #dims{opacity:1}
-@media(max-width:1000px){.bx .bx-steps{grid-template-columns:1fr 1fr}.bx .bx-step:nth-child(even){margin-top:32px}}
 @media(max-width:520px){.bx .bx-steps{grid-template-columns:1fr}.bx .bx-step:nth-child(even){margin-top:0}.bx .bx-view{right:12px;top:12px;padding:7px 10px}}
+@media(prefers-reduced-motion:reduce){.bx *{animation:none!important;transition:none!important}.bx .bx-wm>span{translate:0 0;rotate:0deg}.bx .bx-film{height:auto}.bx .bx-pin{position:relative;top:0;height:auto;padding-block:80px}.bx .bx-vstage{clip-path:none}.bx .bx-scan{display:none}.bx .bx-card{position:relative;top:0}}
 </style>
 <script defer src="./chatbot.js"></script>
 <script defer src="./includes.js"></script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vsteelproducts.com/index.html"},{"@type":"ListItem","position":2,"name":"Workbenches","item":"https://www.vsteelproducts.com/workbench.html"}]},{"@type":"Product","name":"Industrial and Laboratory Workbenches","description":"Industrial, laboratory, electronics and modular workbenches engineered for durable workspaces.","url":"https://www.vsteelproducts.com/workbench.html","image":"https://www.vsteelproducts.com/assets/images/Workbenche.png","brand":{"@type":"Brand","name":"V STEEL"},"category":"Industrial workbenches"}]}
+</script>
 </head>
 <body class="vs-page vs-page--workbench">
 <div id="navbar-placeholder"></div>
 <main class="bx">
+<i class="bx-prog" id="prog" aria-hidden="true"></i>
 
-<section class="bx-hero" aria-labelledby="bx-title">
+<section class="bx-hero" id="hero" aria-labelledby="bx-title">
   <div class="bx-slats" id="slats" aria-hidden="true"></div>
+  <svg class="bx-badge" viewBox="0 0 120 120" aria-hidden="true"><defs><path id="bc" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><g><text><textPath href="#bc" textLength="285">ENGINEERED IN STEEL • BUILT TO LAST • </textPath></text></g><circle cx="60" cy="60" r="22" fill="#B51220"/><path d="M50 60h20M63 53l7 7-7 7" fill="none" stroke="#fff" stroke-width="3"/></svg>
+  <span class="bx-cue" aria-hidden="true">SCROLL</span>
   <div class="bx-htx"><div class="bx-w">
-    <h1 id="bx-title">Steel Workbenches</h1>
+    <h1 id="bx-title" data-sp>Steel Workbenches</h1>
     <p>Engineered for the way you work. Industrial and laboratory furniture solutions designed for demanding workspaces.</p>
     <div class="bx-acts"><a class="bx-btn" href="#build">Build your bench <i>↓</i></a><a class="bx-btn lt" href="#ranges">See the ranges <i>↓</i></a></div>
   </div></div>
 </section>
 
+<div class="bx-mq" aria-hidden="true"><div id="mq"><span>Industrial</span><span>Laboratory</span><span>Electronics</span><span>Medical</span><span>Modular</span><span>Industrial</span><span>Laboratory</span><span>Electronics</span><span>Medical</span><span>Modular</span></div></div>
+
 <section class="bx-sec" id="wb-solutions">
   <div class="bx-w">
-    <div class="bx-head" data-r><h2 class="bx-h">High-performance steel for serious work.</h2><p>Vishal Steel Products</p></div>
+    <div class="bx-head" data-r><h2 class="bx-h" data-sp>High-performance steel for serious work.</h2><p>Vishal Steel Products</p></div>
     <div class="bx-figs" data-r>
-      <div class="bx-fig"><strong>6</strong><p>Workbench ranges for industry, labs and electronics</p></div>
-      <div class="bx-fig"><strong>4–8 ft</strong><p>Standard lengths, custom sizes on request</p></div>
+      <div class="bx-fig"><strong><span data-n="6">6</span></strong><p>Workbench ranges for industry, labs and electronics</p></div>
+      <div class="bx-fig"><strong><span data-n="4">4</span>–<span data-n="8">8</span> ft</strong><p>Standard lengths, custom sizes on request</p></div>
       <div class="bx-fig"><strong>ISO</strong><p>Certified manufacturing and design processes</p></div>
       <div class="bx-fig"><strong>Powder coat</strong><p>Corrosion-resistant, high load-bearing finish</p></div>
     </div>
@@ -199,7 +269,7 @@ body .bx a#wa i{background:#fff;color:#1faa59}
 
 <section class="bx-sec bx-dark" id="build" aria-labelledby="build-t">
   <div class="bx-w">
-    <div class="bx-head" data-r><h2 class="bx-h" id="build-t">Build your own bench.</h2><p>Choose the length, top and add-ons. Watch it take shape, then send us your design.</p></div>
+    <div class="bx-head" data-r><h2 class="bx-h" id="build-t" data-sp>Build your own bench.</h2><p>Choose the length, top and add-ons. Watch it take shape, then send us your design.</p></div>
     <div class="bx-cfg" data-r>
       <div class="bx-stage" id="stagebox">
         <span class="bx-chip" id="chip">6 ft</span>
@@ -240,23 +310,38 @@ body .bx a#wa i{background:#fff;color:#1faa59}
 
 <section class="bx-film" id="film" aria-label="Workbench assembly film">
   <div class="bx-pin" id="pin">
-    <video id="vid" muted playsinline preload="auto" poster="assets/images/workbanner1.png" src="assets/images/workbench-video.mp4"></video>
-    <p class="bx-msg" id="msg" role="status"></p>
-    <div class="bx-ftop"><div class="bx-w"><h2>Built, frame by frame. Scroll to assemble.</h2></div></div>
+    <span class="bx-big" id="big" aria-hidden="true">BUILD · BUILD · BUILD</span>
+    <div class="bx-ftop"><h2>Built, frame by frame. <em>Scroll to assemble.</em></h2><small>V STEEL · Assembly film</small></div>
+    <ol class="bx-chap" id="chap">
+      <li><button type="button"><span class="no">01</span><h3>Steel frame</h3><p>Legs, rails and posts come together as a rigid, load-bearing structure.</p></button></li>
+      <li><button type="button"><span class="no">02</span><h3>Drawer modules</h3><p>Storage modules slide into the frame, ready for tools and components.</p></button></li>
+      <li><button type="button"><span class="no">03</span><h3>Work top</h3><p>The work surface is fitted on top, levelled and secured.</p></button></li>
+      <li><button type="button"><span class="no">04</span><h3>Ready to ship</h3><p>The finished bench, inspected and ready for your workspace.</p></button></li>
+    </ol>
+    <div class="bx-vstage" id="vstage">
+      <video id="vid" muted playsinline preload="auto" poster="assets/images/workbanner1.png" src="assets/images/workbench-video.mp4"></video>
+      <i class="bx-scan" aria-hidden="true"></i>
+      <span class="bx-co" style="left:6%;top:62%">Steel frame</span>
+      <span class="bx-co" style="left:34%;top:46%">Drawer modules</span>
+      <span class="bx-co" style="left:60%;top:20%">Work top</span>
+      <span class="bx-co" style="left:38%;top:8%">Ready to ship</span>
+      <p class="bx-msg" id="msg" role="status"></p>
+    </div>
+    <div class="bx-rail" aria-hidden="true"><i></i></div>
     <div class="bx-dial" id="dial" aria-hidden="true"><span id="pct">0%</span></div>
   </div>
 </section>
 
 <section class="bx-sec" id="ranges" aria-labelledby="rng-t">
   <div class="bx-w">
-    <div class="bx-head" data-r><h2 class="bx-h" id="rng-t">Six ways to work.</h2></div>
+    <div class="bx-head" data-r><h2 class="bx-h" id="rng-t" data-sp>Six ways to work.</h2></div>
     <div class="bx-stack" id="stack"></div>
   </div>
 </section>
 
 <section class="bx-sec" aria-labelledby="prc-t" style="padding-top:0">
   <div class="bx-w">
-    <div class="bx-head" data-r><h2 class="bx-h" id="prc-t">How it comes together.</h2><p>Five stages take a workspace from idea to installation.</p></div>
+    <div class="bx-head" data-r><h2 class="bx-h" id="prc-t" data-sp>How it comes together.</h2><p>Five stages take a workspace from idea to installation.</p></div>
     <div class="bx-line" aria-hidden="true"><i id="line"></i></div>
     <div class="bx-steps" id="steps"></div>
   </div>
@@ -264,14 +349,14 @@ body .bx a#wa i{background:#fff;color:#1faa59}
 
 <section class="bx-sec" aria-labelledby="more-t" style="padding-top:0">
   <div class="bx-w">
-    <div class="bx-head" data-r><h2 class="bx-h" id="more-t">Complete the workspace.</h2></div>
+    <div class="bx-head" data-r><h2 class="bx-h" id="more-t" data-sp>Complete the workspace.</h2></div>
     <div class="bx-more" id="more" data-r></div>
   </div>
 </section>
 
 <section class="bx-cta" id="contact" aria-labelledby="cta-t">
+  <h2 id="cta-t" data-sp>Let's build a better workspace.</h2>
   <div data-r>
-    <h2 id="cta-t">Let's build a better workspace.</h2>
     <p>Discuss your laboratory furniture and industrial storage requirements with V STEEL.</p>
     <div class="bx-acts"><a class="bx-btn" href="./contact.html">Enquire now <i>→</i></a><a class="bx-btn lt" href="https://wa.me/91XXXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp <i>→</i></a></div>
   </div>
@@ -281,7 +366,7 @@ body .bx a#wa i{background:#fff;color:#1faa59}
 
 <script>
 (() => {
-  const WA = "91XXXXXXXXXX"; /* put the real WhatsApp number here (also in the contact section) */
+  const WA = "91XXXXXXXXXX"; /* put the real WhatsApp number here (also in the two links above) */
   const H = document.documentElement, I = "assets/images/";
   const $ = id => document.getElementById(id);
   const all = s => [...document.querySelectorAll(s)];
@@ -299,11 +384,18 @@ body .bx a#wa i{background:#fff;color:#1faa59}
     return Math.round(h);
   };
 
+  /* word-mask headings */
+  if (!rm) all("[data-sp]").forEach(el => {
+    const t = el.textContent.trim(); let n = 0;
+    el.setAttribute("aria-label", t);
+    el.innerHTML = t.split(" ").map(w => `<span class="bx-wm" aria-hidden="true"><span style="--d:${n++}">${w}</span></span>`).join(" ");
+  });
+
   $("slats").innerHTML = [0,1,2,3,4,5].map(i => `<span style="--i:${i}"><img src="${I}workbanner1.png" alt=""></span>`).join("");
 
   const RANGES = [
-    ["Industrial Precision", "workbe1.png", ["Heavy-duty steel construction", "Maximum load-bearing capacity", "Ergonomic design", "Customizable configuration"]],
-    ["Laboratory Research", "workbe2.png", ["Chemical-resistant surfaces", "Anti-static properties", "Specialized compartments", "Sterile environment compatibility"]],
+    ["Industrial Precision", "workbe1.jpg", ["Heavy-duty steel construction", "Maximum load-bearing capacity", "Ergonomic design", "Customizable configuration"]],
+    ["Laboratory Research", "workbe2.jpg", ["Chemical-resistant surfaces", "Anti-static properties", "Specialized compartments", "Sterile environment compatibility"]],
     ["Technical Assembly", "workbe3.png", ["Integrated power outlets", "ESD protection", "Precision tool storage", "Modular workspace design"]],
     ["Electronics Assembly", "workbe4.png", ["Static-free surfaces", "Precision alignment features", "Component protection", "Integrated cable management"]],
     ["Medical Research", "workbe5.png", ["Antimicrobial surfaces", "Sterile workspace design", "Contamination prevention", "Ergonomic instrument layout"]],
@@ -312,10 +404,10 @@ body .bx a#wa i{background:#fff;color:#1faa59}
   $("stack").innerHTML = RANGES.map((r, i) => `<article class="bx-card" style="--i:${i}"><div class="bx-ctx"><span class="bx-no">${i + 1} of 6</span><h3>${r[0]}</h3><div class="bx-tags">${r[2].map(t => `<span>${t}</span>`).join("")}</div></div><figure>${img(r[1], r[0])}</figure></article>`).join("");
 
   const STEPS = [
-    ["Design and planning", "workbe1.png", "Requirements and workspace layout are reviewed before work begins."],
-    ["Steel fabrication", "fabrication3.png", "Steel is cut, formed and joined into the workbench frame."],
-    ["Assembly and finishing", "workbe3.png", "Components are assembled and given a powder-coated finish."],
-    ["Quality inspection", "workbe5.png", "Each unit is inspected before dispatch."],
+    ["Design and planning", "Design and planning.png", "Requirements and workspace layout are reviewed before work begins."],
+    ["Steel fabrication", "Steel fabrication.png", "Steel is cut, formed and joined into the workbench frame."],
+    ["Assembly and finishing", "Assembly and finishing.png", "Components are assembled and given a powder-coated finish."],
+    ["Quality inspection", "Quality inspection.jpg", "Each unit is inspected before dispatch."],
     ["Final installation", "installation1.png", "Workbenches are delivered and installed at your site."]
   ];
   $("steps").innerHTML = STEPS.map((s, i) => `<article class="bx-step${i === 0 || i === 2 ? " fit" : ""}"><figure>${img(s[1], s[0])}</figure><b aria-label="Step ${i + 1}">${i + 1}</b><h3>${s[0]}</h3><p>${s[2]}</p></article>`).join("");
@@ -380,36 +472,69 @@ body .bx a#wa i{background:#fff;color:#1faa59}
   $("copy").onclick = () => { navigator.clipboard ? navigator.clipboard.writeText(text()).then(() => $("copy").textContent = "Copied", () => $("copy").textContent = text()) : $("copy").textContent = text(); };
   update();
 
-  /* ===== scroll: assembly film, stacked cards, process line ===== */
-  const vid = $("vid"), film = $("film"), pin = $("pin");
-  let target = 0, blobTried = false, queued = false;
+  /* ===== assembly film: smooth (lerped) scrub ===== */
+  const film = $("film"), pin = $("pin"), vid = $("vid"), vs = $("vstage");
+  const chs = all("#chap li"), cos = all(".bx-co");
+  let tp = 0, cur = 0, running = false, lastCh = -1, blobTried = false;
   vid.pause();
   vid.addEventListener("error", () => $("msg").textContent = "Assembly video could not be loaded.");
-  /* some servers do not allow seeking, so load the whole file once */
-  vid.addEventListener("loadedmetadata", async () => {
+  vid.addEventListener("loadedmetadata", async () => {   /* load whole file once so seeking is smooth */
     const s = vid.seekable;
     if (blobTried || (s.length && s.end(s.length - 1) >= vid.duration - .05)) return;
     blobTried = true;
     try { const r = await fetch(vid.currentSrc); if (r.ok) vid.src = URL.createObjectURL(await r.blob()); } catch (e) {}
   });
   if (rm) vid.controls = true;
-  const seek = () => { if (vid.duration && !vid.seeking && Math.abs(target - vid.currentTime) > .035) vid.currentTime = target; };
-  vid.addEventListener("seeked", seek);
-  const cards = all(".bx-card");
+  const paint = p => {
+    const open = 1 - clamp(p / .1);
+    vs.style.setProperty("--cx", open * 14 + "%"); vs.style.setProperty("--cy", open * 12 + "%");
+    pin.style.setProperty("--p", (p * 100).toFixed(2)); pin.style.setProperty("--p01", p.toFixed(4));
+    $("pct").textContent = Math.round(p * 100) + "%";
+    $("big").style.translate = (-p * 34) + "vw 0";
+    const ci = Math.min(chs.length - 1, Math.floor(p * chs.length));
+    if (ci !== lastCh) { lastCh = ci; chs.forEach((li, i) => li.classList.toggle("on", i === ci)); cos.forEach((c, i) => c.classList.toggle("on", i === ci)); }
+    if (vid.duration && !vid.seeking) {
+      const t = Math.min(vid.duration * p, vid.duration - .05);
+      if (Math.abs(t - vid.currentTime) > .02) vid.currentTime = Math.max(0, t);
+    }
+  };
+  const tick = () => {
+    cur += (tp - cur) * .14;
+    if (Math.abs(tp - cur) < .0004) cur = tp;
+    paint(cur);
+    if (cur !== tp) requestAnimationFrame(tick); else running = false;
+  };
+  chs.forEach((li, i) => li.querySelector("button").addEventListener("click", () => {
+    const y = scrollY + film.getBoundingClientRect().top - hh() + (film.offsetHeight - pin.offsetHeight) * ((i + .5) / chs.length);
+    scrollTo({ top: y, behavior: rm ? "auto" : "smooth" });
+  }));
+
+  /* ===== scroll engine ===== */
+  const cards = all(".bx-card"), mq = $("mq"), hero = $("hero");
+  let queued = false, ly = scrollY, mqT = 0;
   const frame = () => {
     queued = false;
-    H.style.setProperty("--hh", hh() + "px");
+    const top = hh(), y = scrollY, dy = Math.abs(y - ly); ly = y;
+    H.style.setProperty("--hh", top + "px");
+    $("prog").style.transform = `scaleX(${clamp(y / Math.max(1, H.scrollHeight - innerHeight))})`;
     if (rm) { all(".bx-step").forEach(el => el.classList.add("lit")); return; }
-    const f = film.getBoundingClientRect(), p = clamp((hh() - f.top) / (f.height - pin.offsetHeight));
-    const open = 1 - clamp(p / .2);
-    pin.style.setProperty("--cx", open * 22 + "%"); pin.style.setProperty("--cy", open * 16 + "%"); pin.style.setProperty("--cr", "0px");
-    $("dial").style.setProperty("--p", p * 100); $("pct").textContent = Math.round(p * 100) + "%";
-    target = Math.max(0, (vid.duration || 0) * p - .04); seek();
+    hero.style.setProperty("--sy", clamp(y / innerHeight).toFixed(3));
+    /* marquee speeds up while scrolling */
+    const a = mq.getAnimations()[0];
+    if (a) { a.playbackRate = 1 + Math.min(dy / 4, 10); clearTimeout(mqT); mqT = setTimeout(() => { a.playbackRate = 1; }, 140); }
+    /* film */
+    const f = film.getBoundingClientRect();
+    tp = clamp((top - f.top) / (f.height - pin.offsetHeight));
+    if (!running) { running = true; requestAnimationFrame(tick); }
+    /* cards: stack scale + photo parallax */
     cards.forEach((c, i) => {
-      const next = cards[i + 1];
-      const k = next && innerWidth > 700 ? clamp(1 - (next.getBoundingClientRect().top - c.getBoundingClientRect().top) / c.offsetHeight) : 0;
+      const next = cards[i + 1], cr = c.getBoundingClientRect();
+      const k = next && innerWidth > 700 ? clamp(1 - (next.getBoundingClientRect().top - cr.top) / c.offsetHeight) : 0;
       c.style.scale = 1 - k * .06; c.style.filter = k ? `brightness(${1 - k * .2})` : "";
+      const im = c.querySelector("figure img");
+      if (im) im.style.translate = `0 ${(cr.top + cr.height / 2 - innerHeight / 2) * -.07}px`;
     });
+    /* process line */
     const prog = clamp((innerHeight * .85 - $("steps").getBoundingClientRect().top) / (innerHeight * .55));
     $("line").style.transform = `scaleX(${prog})`;
     all(".bx-step").forEach((el, i) => { if (innerWidth > 1000 ? prog > i / 5 + .02 : el.getBoundingClientRect().top < innerHeight * .8) el.classList.add("lit"); });
@@ -418,14 +543,34 @@ body .bx a#wa i{background:#fff;color:#1faa59}
   addEventListener("scroll", onScroll, { passive: true });
   addEventListener("resize", onScroll);
   addEventListener("load", onScroll);
+  vid.addEventListener("loadedmetadata", onScroll);
   if (nav && window.ResizeObserver) new ResizeObserver(onScroll).observe(nav);
   frame();
 
+  /* ===== reveal, headings, count-up ===== */
+  const countUp = el => {
+    const n = +el.dataset.n, t0 = performance.now();
+    const s = t => { const k = clamp((t - t0) / 1300); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(s); };
+    el.textContent = 0; s(t0);
+  };
   if (!rm && "IntersectionObserver" in window) {
     H.classList.add("js");
-    const io = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .1 });
-    all(".bx [data-r]").forEach(x => io.observe(x));
+    const io = new IntersectionObserver(l => l.forEach(x => {
+      if (!x.isIntersecting) return;
+      x.target.classList.add("in");
+      x.target.querySelectorAll("[data-n]").forEach(countUp);
+      io.unobserve(x.target);
+    }), { threshold: .12 });
+    all(".bx [data-r],.bx [data-sp]").forEach(x => io.observe(x));
+    requestAnimationFrame(() => $("bx-title").classList.add("in"));
   }
+
+  /* ===== hero spotlight, magnetic buttons, cta glow ===== */
+  hero.addEventListener("pointermove", e => { const r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", e.clientX - r.left + "px"); hero.style.setProperty("--my", e.clientY - r.top + "px"); });
+  if (!rm && matchMedia("(hover:hover)").matches) all(".bx-btn").forEach(b => {
+    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); b.style.translate = `${(e.clientX - r.left - r.width / 2) * .16}px ${(e.clientY - r.top - r.height / 2) * .3}px`; });
+    b.addEventListener("pointerleave", () => b.style.translate = "");
+  });
   const cta = $("contact");
   cta.addEventListener("pointermove", e => { const r = cta.getBoundingClientRect(); cta.style.setProperty("--x", e.clientX - r.left + "px"); cta.style.setProperty("--y", e.clientY - r.top + "px"); });
 })();

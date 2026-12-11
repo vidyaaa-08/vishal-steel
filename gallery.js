@@ -75,7 +75,7 @@
       description: "Workbench solutions for industrial precision, laboratory research, and technical assembly.",
       href: "./workbench.html",
       images: [
-        ["workbe1.png", "Industrial precision workbench"],
+        ["workbe1.jpg", "Industrial precision workbench"],
         ["workbe2.png", "Laboratory research workbench", "laboratory"],
         ["workbe3.png", "Electronics assembly workbench"],
         ["workbe4.png", "Industrial steel workbench"],

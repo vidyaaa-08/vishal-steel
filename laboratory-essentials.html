@@ -3,9 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Laboratory furniture, fume hoods, workstations and custom laboratory solutions from Vishal Steel Products.">
+  <meta name="description" content="Explore laboratory furniture, fume hoods, workstations, storage and custom laboratory equipment engineered for safe, clean workflows.">
   <meta name="theme-color" content="#F3EEE8">
-  <title>Laboratory Essentials | V STEEL</title>
+  <meta name="robots" content="noindex,nofollow,noarchive">
+  <title>Laboratory Furniture &amp; Fume Hoods | V STEEL</title>
+  <link rel="canonical" href="https://www.vsteelproducts.com/laboratory-essentials.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="V STEEL">
+  <meta property="og:title" content="Laboratory Furniture &amp; Fume Hoods | V STEEL">
+  <meta property="og:description" content="Explore laboratory furniture, fume hoods, workstations, storage and custom laboratory equipment engineered for safe, clean workflows.">
+  <meta property="og:url" content="https://www.vsteelproducts.com/laboratory-essentials.html">
+  <meta property="og:image" content="https://www.vsteelproducts.com/assets/images/Laboratory.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Laboratory Furniture &amp; Fume Hoods | V STEEL">
+  <meta name="twitter:description" content="Explore laboratory furniture, fume hoods, workstations, storage and custom laboratory equipment engineered for safe, clean workflows.">
+  <meta name="twitter:image" content="https://www.vsteelproducts.com/assets/images/Laboratory.jpg">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -288,6 +300,9 @@ html body.lab-page main.q .q-stat:hover span{color:#fff!important}
 .q .q-info figure{position:relative}.q .q-info figure img{position:absolute;inset:0}
 @media(max-width:700px){.q-tabs button:last-child{grid-column:1/-1}}
   </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.vsteelproducts.com/index.html"},{"@type":"ListItem","position":2,"name":"Laboratory Furniture","item":"https://www.vsteelproducts.com/laboratory-essentials.html"}]},{"@type":"Product","name":"Laboratory Furniture and Fume Hoods","description":"Laboratory workstations, fume hoods, storage and custom laboratory equipment.","url":"https://www.vsteelproducts.com/laboratory-essentials.html","image":"https://www.vsteelproducts.com/assets/images/Laboratory.jpg","brand":{"@type":"Brand","name":"V STEEL"},"category":"Laboratory furniture"}]}
+</script>
 </head>
 <body class="vs-page lab-page">
   <!-- Opening intro overlay (original, unchanged) -->
@@ -663,14 +678,11 @@ html body.lab-page main.q .q-stat:hover span{color:#fff!important}
         const cols = $$(".q-col");
         cols.forEach((c) => ["pointerenter", "focus", "click"].forEach((e) => c.addEventListener(e, () => cols.forEach((x) => x.classList.toggle("on", x === c)))));
 
-        const GAL = [["customsteel3", "Custom laboratory fabrication"], ["Equipment3", "Laboratory workstations"], ["Equipment4", "Laboratory safety equipment"], ["Equipment2", "Stainless steel lab equipment"], ["Equipment5", "Multi industry manufacturing"], ["Equipment1", "Laboratory and industrial solutions"]];
-        $("#mosaic").innerHTML = GAL.map((g) => `<figure>${img(g[0], g[1])}<span>${g[1]}</span></figure>`).join("");
-
         const SOLS = [
           ["Laboratory Furniture & Fume Hoods", ZONES[0][1], "Equipment4"],
           ["Industrial Workbenches & Storage", "Heavy-duty workbenches, tool trolleys, and warehouse racking systems for manufacturing environments.", "Equipment3"],
           ["Office Furniture Solutions", "Modern office desks, filing cabinets, storage compactors, and ergonomic furniture for professional workspaces.", "Equipment2"],
-          ["HVAC Turnkey Solutions", ZONES[4][1], "Equipment5"]
+          ["HVAC Turnkey Solutions", ZONES[4][1], "HVAC Turnkey Solutions"]
         ];
         $("#sols").innerHTML = SOLS.map((s) => `<article class="q-sol" data-r><figure>${img(s[2], s[0])}</figure><div><h3>${s[0]}</h3><p>${s[1]}</p><a class="q-btn lt" href="./contact.html">Contact us <i>↗</i></a></div></article>`).join("");
       }
