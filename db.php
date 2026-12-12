@@ -4,23 +4,28 @@ declare(strict_types=1);
 ini_set('display_errors', '0');
 ini_set('log_errors', '1');
 
-$databaseHost = getenv('DB_HOST');
-$databaseName = getenv('DB_NAME');
-$databaseUser = getenv('DB_USER');
-$databasePassword = getenv('DB_PASS');
+$envPath = __DIR__ . '/.env';
+$env = is_file($envPath)
+    ? parse_ini_file($envPath, false, INI_SCANNER_RAW)
+    : false;
 
-if ($databaseHost === false) {
-    $databaseHost = 'localhost';
+if ($env === false) {
+    throw new RuntimeException('Database configuration file .env is missing or invalid.');
 }
-if ($databaseName === false) {
-    $databaseName = 'chameza_contact_db';
-}
-if ($databaseUser === false) {
-    $databaseUser = 'root';
-}
-if ($databasePassword === false) {
-    $databasePassword = '';
-}
+
+$environmentValue = static function (string $key, string $fallback) use ($env): string {
+    $environmentValue = getenv($key);
+    if ($environmentValue !== false && $environmentValue !== '') {
+        return $environmentValue;
+    }
+
+    return isset($env[$key]) && is_string($env[$key]) ? $env[$key] : $fallback;
+};
+
+$databaseHost = $environmentValue('DB_HOST', 'localhost');
+$databaseName = $environmentValue('DB_NAME', 'chameza_contact_db');
+$databaseUser = $environmentValue('DB_USER', 'root');
+$databasePassword = $environmentValue('DB_PASS', '');
 
 $dsn = sprintf(
     'mysql:host=%s;dbname=%s;charset=utf8mb4',

@@ -91,7 +91,7 @@
       images: [
         ["trolly1.png", "Scientific mobility trolley"],
         ["trolly2.png", "Healthcare equipment trolley"],
-        ["trolly3.png", "Industrial steel trolley"],
+        ["trolly3.", "Industrial steel trolley"],
         ["trolly4.png", "Steel trolley solution"],
         ["trolly5.png", "Mobile product trolley"]
       ]

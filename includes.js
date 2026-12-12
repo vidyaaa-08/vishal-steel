@@ -16,6 +16,15 @@
   const currentScript = document.currentScript;
   const scriptUrl = currentScript?.src || window.location.href;
 
+  function loadScrollAnimations() {
+    if (document.querySelector("script[data-vs-scroll-animations]")) return;
+
+    const scrollAnimationScript = document.createElement("script");
+    scrollAnimationScript.src = new URL("scroll-animations.js", scriptUrl).href;
+    scrollAnimationScript.dataset.vsScrollAnimations = "true";
+    document.body.appendChild(scrollAnimationScript);
+  }
+
   function loadChatbot() {
     if (document.querySelector('script[data-vs-chatbot-script]')) return;
 
@@ -678,6 +687,7 @@
   initializeBackToTop();
   initializeScrollProgress();
   initializeImageZoom();
+  loadScrollAnimations();
   loadChatbot();
 
   initializeSharedComponents().catch((error) => {

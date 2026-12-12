@@ -98,43 +98,46 @@ ul{list-style:none}
 .sv-panel__body li{display:flex;gap:12px;font-size:15px;font-weight:600;color:var(--sv-white)}
 .sv-panel__body li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;background:var(--sv-red) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 12.5 4 4 8-9' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
 
-/* ===== LIFECYCLE TIMELINE (dark, scroll-driven) ===== */
-.sv-life{position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0;background:#202124 !important;color:#F3EEE8 !important;background-image:radial-gradient(70% 60% at 100% 0%,rgba(181,18,32,.28),transparent 60%),linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px) !important;background-size:auto,64px 64px,64px 64px !important}
-.sv-life .sv-kick{color:#ffb3b9 !important}
-.sv-life .sv-title{color:#ffffff !important}
+/* ===== LIFECYCLE TIMELINE (site texture background, black text) ===== */
+.sv-life{position:relative;overflow:hidden;padding:clamp(80px,10vw,140px) 0;color:#111 !important}
+.sv-life .sv-wrap{position:relative;z-index:2}
+.sv-life .sv-kick{color:#B51220 !important}
+.sv-life .sv-title{color:#111 !important}
 .sv-tl__meta{display:flex;flex-direction:column;align-items:flex-end;gap:14px;max-width:340px;text-align:right}
-.sv-life__lead{color:#c9ccd1 !important;font-size:15px;line-height:1.6}
-.sv-tl__count{font:800 clamp(2.4rem,4vw,3.4rem)/1 var(--sv-disp);font-stretch:84%;color:#ff4d5a !important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.sv-life__lead{color:#111 !important;font-size:15px;line-height:1.6}
+.sv-tl__count{font:800 clamp(2.4rem,4vw,3.4rem)/1 var(--sv-disp);font-stretch:84%;color:#B51220 !important;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
 .sv-tl{--sv-p:0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:20px}
 .sv-tl__track,.sv-tl__fill{position:absolute;left:0;right:0;top:28px;height:2px}
-.sv-tl__track{background:rgba(255,255,255,.16)}
-.sv-tl__fill{width:calc(var(--sv-p) * 100%);background:linear-gradient(90deg,#B51220,#ff4d5a);box-shadow:0 0 18px rgba(181,18,32,.9);transition:width .15s linear}
-.sv-tl__orb{position:absolute;top:28px;left:calc(var(--sv-p) * 100%);width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#fff;box-shadow:0 0 0 6px rgba(181,18,32,.35),0 0 26px #B51220;transition:left .15s linear}
+.sv-tl__track{background:rgba(17,17,17,.22)}
+.sv-tl__fill{width:calc(var(--sv-p) * 100%);background:linear-gradient(90deg,#B51220,#ff4d5a);box-shadow:0 0 12px rgba(181,18,32,.6);transition:width .15s linear}
+.sv-tl__orb{position:absolute;top:28px;left:calc(var(--sv-p) * 100%);width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:#B51220;box-shadow:0 0 0 4px #ffffff,0 0 0 8px rgba(181,18,32,.3);transition:left .15s linear}
 .sv-tl__item{position:relative;padding-top:74px}
-.sv-tl__node{position:absolute;top:0;left:0;right:0;margin:0 auto;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#202124;border:2px solid rgba(255,255,255,.35);transition:background .5s,border-color .5s,transform .6s var(--sv-ease)}
-.sv-tl__node svg{width:24px;height:24px;fill:none;stroke:#ffffff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sv-tl__node{position:absolute;top:0;left:0;right:0;margin:0 auto;width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:#ffffff;border:2px solid rgba(17,17,17,.35);transition:background .5s,border-color .5s,transform .6s var(--sv-ease)}
+.sv-tl__node svg{width:24px;height:24px;fill:none;stroke:#111;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sv-tl__item.is-on .sv-tl__node{background:#B51220;border-color:#B51220;transform:scale(1.08);animation:sv-ring 2.4s infinite}
-@keyframes sv-ring{0%{box-shadow:0 0 0 0 rgba(181,18,32,.7)}100%{box-shadow:0 0 0 22px rgba(181,18,32,0)}}
-.sv-tl__card{position:relative;height:100%;min-height:250px;padding:28px 22px 26px;overflow:hidden;border-radius:8px;border:1px solid rgba(255,255,255,.14);background:linear-gradient(180deg,rgba(255,255,255,.08),rgba(255,255,255,.02));opacity:.4;transform:translateY(20px);transition:opacity .6s,transform .7s var(--sv-ease),border-color .4s,background .4s}
+.sv-tl__item.is-on .sv-tl__node svg{stroke:#ffffff}
+@keyframes sv-ring{0%{box-shadow:0 0 0 0 rgba(181,18,32,.6)}100%{box-shadow:0 0 0 22px rgba(181,18,32,0)}}
+.sv-tl__card{position:relative;height:100%;min-height:250px;padding:28px 22px 26px;overflow:hidden;border-radius:8px;border:1px solid rgba(17,17,17,.14);background:rgba(255,255,255,.72);opacity:.7;transform:translateY(20px);transition:opacity .6s,transform .7s var(--sv-ease),border-color .4s,background .4s}
 .sv-tl__card::before{content:"";position:absolute;left:0;top:0;right:0;height:3px;background:#B51220;transform:scaleX(0);transform-origin:left;transition:transform .8s var(--sv-ease)}
-.sv-tl__item.is-on .sv-tl__card{opacity:1;transform:none;border-color:rgba(181,18,32,.7);background:linear-gradient(180deg,rgba(181,18,32,.22),rgba(255,255,255,.03))}
+.sv-tl__item.is-on .sv-tl__card{opacity:1;transform:none;border-color:#B51220;background:#ffffff}
 .sv-tl__item.is-on .sv-tl__card::before{transform:scaleX(1)}
 .sv-tl__item:hover .sv-tl__card{transform:translateY(-6px);opacity:1}
-.sv-tl__num{position:absolute;right:14px;top:4px;font:800 88px/1 var(--sv-disp);font-stretch:84%;color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.22);pointer-events:none}
-.sv-tl__tag{display:inline-block;margin-bottom:16px;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.12);font:700 12px/1 var(--sv-body);letter-spacing:.06em;text-transform:uppercase;color:#ffd0d4 !important}
-.sv-tl__title{position:relative;margin-bottom:10px;font:800 clamp(1.6rem,2.2vw,2rem)/1 var(--sv-disp);font-stretch:84%;color:#ffffff !important}
-.sv-tl__text{position:relative;font-size:15px;line-height:1.6;color:#d6d9de !important}
+.sv-tl__num{position:absolute;right:14px;top:4px;font:800 88px/1 var(--sv-disp);font-stretch:84%;color:transparent;-webkit-text-stroke:1.5px rgba(17,17,17,.28);pointer-events:none}
+.sv-tl__tag{display:inline-block;margin-bottom:16px;padding:6px 11px;border-radius:99px;background:rgba(181,18,32,.1);font:700 12px/1 var(--sv-body);letter-spacing:.06em;text-transform:uppercase;color:#B51220 !important}
+.sv-tl__title{position:relative;margin-bottom:10px;font:800 clamp(1.6rem,2.2vw,2rem)/1 var(--sv-disp);font-stretch:84%;color:#111 !important}
+.sv-tl__text{position:relative;font-size:15px;line-height:1.6;color:#111 !important}
 @media(max-width:900px){
   .sv-tl__meta{align-items:flex-start;text-align:left}
   .sv-tl{grid-template-columns:1fr;gap:22px;padding-left:64px;margin-top:10px}
   .sv-tl__track,.sv-tl__fill{top:0;bottom:0;left:27px;right:auto;width:2px;height:auto}
   .sv-tl__fill{width:2px;height:calc(var(--sv-p) * 100%)}
-  .sv-tl__orb{top:calc(var(--sv-p) * 100%);left:27px;margin:-8px 0 0 -7px}
+  .sv-tl__orb{top:calc(var(--sv-p) * 100%);left:27px;margin:-9px 0 0 -8px}
   .sv-tl__item{padding-top:0}
   .sv-tl__node{left:-36px;right:auto;margin:0;top:0}
   .sv-tl__card{min-height:0}
   .sv-tl__num{font-size:64px}
 }
+
 /* ===== STATS (red) ===== */
 .sv-stat{position:relative;overflow:hidden;background:var(--sv-red);color:var(--sv-white);padding:clamp(70px,8vw,110px) 0}
 .sv-stat::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(115deg,transparent 0 40px,rgba(255,255,255,.06) 40px 41px);pointer-events:none}
@@ -319,14 +322,7 @@ ul{list-style:none}
   </div>
 </section>
 
-<!-- STATS -->
-<section class="sv-stat" aria-label="Service record">
-  <div class="sv-wrap sv-stat__grid">
-    <p class="sv-stat__quote sv-reveal">Part of the Chameza Group. Support built on decades of making things that last.</p>
-    <div class="sv-stat__item sv-reveal"><b class="sv-stat__num" data-sv-count="40">40+</b><span class="sv-stat__label">Years of manufacturing</span></div>
-    <div class="sv-stat__item sv-reveal" style="--sv-d:.1s"><b class="sv-stat__num" data-sv-count="500">500+</b><span class="sv-stat__label">Projects delivered</span></div>
-  </div>
-</section>
+
 
 <!-- REQUEST LIST -->
 <section class="sv-section sv-find" id="sv-request" aria-labelledby="sv-find-title">
@@ -342,7 +338,7 @@ ul{list-style:none}
       <label for="sv-q" style="position:absolute;left:-9999px">Search support topics</label>
       <div class="sv-search__bar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
-        <input class="sv-search__input" id="sv-q" type="search" placeholder="Try “warranty” or “training”" autocomplete="off">
+        <input class="sv-search__input" id="sv-q" type="search" placeholder="Try Ã¢â‚¬Å“warrantyÃ¢â‚¬Â or Ã¢â‚¬Å“trainingÃ¢â‚¬Â" autocomplete="off">
       </div>
       <p class="sv-search__status" id="sv-search-status" role="status" aria-live="polite">Showing all 5 support services.</p>
     </form>
@@ -425,8 +421,8 @@ ul{list-style:none}
 
   /* ----- Sector accordion ----- */
   const sectors = [
-    { t: 'Healthcare', p: 'Hospital beds, medical trolleys and ward furniture kept safe, clean and ready for patients.', l: ['Rapid response for critical areas', 'Safety checks and certification support', 'Spare parts for beds and trolleys'], i: 'hospital1.png' },
-    { t: 'Laboratory', p: 'Fume hoods and lab furniture that stay compliant with the safety standards your work depends on.', l: ['Fume hood performance checks', 'Compliance and safety documentation', 'Staff training on safe use'], i: 'laboratory-installation.png' },
+    { t: 'Healthcare', p: 'Hospital beds, medical trolleys and ward furniture kept safe, clean and ready for patients.', l: ['Rapid response for critical areas', 'Safety checks and certification support', 'Spare parts for beds and trolleys'], i: 'hospita5.png' },
+    { t: 'Laboratory', p: 'Fume hoods and lab furniture that stay compliant with the safety standards your work depends on.', l: ['Fume hood performance checks', 'Compliance and safety documentation', 'Staff training on safe use'], i: 'workshop.jpg' },
     { t: 'Industrial', p: 'Warehouse racks and workbenches that keep your operation moving without surprise stops.', l: ['Preventive maintenance schedules', 'Load and layout optimisation advice', 'Emergency repair to cut downtime'], i: 'manufacturer1.png' },
     { t: 'HVAC', p: 'Complete heating, ventilation and cooling systems serviced from commissioning onward.', l: ['Scheduled servicing and tuning', 'Performance optimisation', 'Breakdown support around the clock'], i: 'aftersale1.png' }
   ];

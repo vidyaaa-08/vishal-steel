@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.vsteelproducts.com/sitemap.xml
+Sitemap: https://new.vsteelproducts.com/sitemap.xml
